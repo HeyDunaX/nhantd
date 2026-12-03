@@ -1,0 +1,40 @@
+{
+  "published": true,
+  "short_title": "Typology-Aware NMT Augmentation",
+  "slug": "aaai-2026-lm4uc",
+  "title": "Not All Data Augmentation Works: A Typology-Aware Study for Low-Resource Neural Machine Translation in Vietnamese Ethnic Minority Languages",
+  "tier": "Workshop",
+  "venue": "AAAI 2026 Workshop (LM4UC)",
+  "venue_details": "AAAI 2026 Workshop · LM4UC",
+  "year": 2026,
+  "sort_order": 202601,
+  "authors": [
+    "Long Nguyen",
+    "Dat T. Truong",
+    "Nhan D. Tran",
+    "Quynh Vo",
+    "Quy Tran Nguyen",
+    "Tho Quan"
+  ],
+  "show_in_news": true,
+  "news_date": "JAN 2026",
+  "news_text": "was accepted to the AAAI 2026 Workshop on Language Models for Under-Represented Communities (LM4UC).",
+  "paper_url": "https://openreview.net/forum?id=XziOk4BTfv#discussion",
+  "code_url": "",
+  "artifact_description": "",
+  "project_page": {
+    "enabled": false,
+    "featured": false,
+    "affiliation": "",
+    "tagline": "",
+    "why_it_matters": "",
+    "stats": [],
+    "contributions": [],
+    "results_section_title": "",
+    "body": "",
+    "results_caption": "",
+    "highlights": [],
+    "takeaway": "",
+    "bibtex": ""
+  }
+}

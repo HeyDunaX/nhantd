@@ -56,8 +56,7 @@
             <section-title>News</section-title>
             <div class="news-scroller at-top at-bottom">
                 <ul class="news-list">
-                    <!-- <li><b>[FEB 2027]</b> Our paper <strong><i>Cross-Layer Residual Rewiring and Latent Semantic Regularization for Endangered-Language Translation: A Case Study on Amis-Mandarin</i></strong> was accepted at The 10th Workshop on Technologies for Machine Translation of Low-Resource Languages (LoResMT 2027, co-located with Top-tier NLP Conference), published in the ACL Anthology.</li> -->
-                    <li><b>[OCT 2026]</b> Our paper <strong><i>Mind the Morphology: Morphology-Aware Tokenizer Adaptation under Constrained Fine-Tuning</i></strong> was accepted to SOICT 2026 and will appear in the Springer CCIS proceedings.</li>
+                    <li><b>[OCT 2026]</b> Our paper <strong><i>Mind the Morphology: Morphology-Aware Tokenizer Adaptation under Constrained Fine-Tuning</i></strong> was accepted to SOICT 2026.</li>
                     <li><b>[JAN 2026]</b> Our paper <strong><i>Not All Data Augmentation Works: A Typology-Aware Study for Low-Resource Neural Machine Translation in Vietnamese Ethnic Minority Languages</i></strong> was accepted to the AAAI 2026 Workshop on Language Models for Under-Represented Communities (LM4UC).</li>
                 </ul>
             </div>
@@ -84,12 +83,6 @@
                 Long Nguyen, Dat T. Truong, <span class="author-me">Nhan D. Tran</span>, Quynh Vo, Quy Tran Nguyen and Tho Quan<br>
                 [<a href="https://openreview.net/forum?id=XziOk4BTfv#discussion" target="_blank" rel="noopener">paper</a>]
             </div>
-            <!-- <span class="year-tag">2027</span>
-            <div class="pub-card">
-                <span class="pub-title">Cross-Layer Residual Rewiring and Latent Semantic Regularization for Endangered-Language Translation: A Case Study on Amis-Mandarin</span>
-                <span class="pub-venue">LoResMT 2027 · Co-located with Top-tier NLP Conference · ACL Anthology</span><br>
-                Long Song Thien Nguyen, <span class="author-me">Nhan Tran</span>, Dat Truong, Tri Ho and Tho Quan
-            </div> -->
         </div>
 
         <div id="activities" class="tab-content">
@@ -118,7 +111,7 @@
 
             <section-title>Beyond Research</section-title>
             <ul>
-                <li><b>Vietnamese–Tày Machine Translation:</b> Co-developed a bilingual machine translation project with a friend to support the preservation of Vietnam's ethnic minority languages.</li>
+                <li><b>Vietnamese–Tày Machine Translation:</b> Co-developed a bilingual machine translation project with a friend to support the preservation of Vietnam&#39;s ethnic minority languages.</li>
                 <li><b>NIRV Community:</b> Building a small community for people who want to work and learn together. <a href="https://nirv.id.vn/vi" target="_blank" rel="noopener">Visit the community</a>.</li>
             </ul>
 
@@ -133,19 +126,36 @@
     </div>
 
     <script>
-        function openTab(evt, tabName) {
+        function activateTab(tabName) {
+            const target = document.getElementById(tabName);
+            if (!target || !target.classList.contains('tab-content')) return false;
             document.querySelectorAll('.tab-content').forEach(tab => {
                 tab.style.display = 'none';
                 tab.classList.remove('active');
             });
-            document.querySelectorAll('.tab-btn').forEach(button => button.classList.remove('active'));
-            document.getElementById(tabName).style.display = 'block';
-            document.getElementById(tabName).classList.add('active');
-            evt.currentTarget.classList.add('active');
+            document.querySelectorAll('.tab-btn').forEach(button => {
+                const isMatch = button.getAttribute('onclick')?.includes(`'${tabName}'`);
+                button.classList.toggle('active', Boolean(isMatch));
+            });
+            target.style.display = 'block';
+            target.classList.add('active');
+            return true;
+        }
+
+        function openTab(evt, tabName) {
+            activateTab(tabName);
+            if (evt && evt.currentTarget) evt.currentTarget.classList.add('active');
             if (window.innerWidth < 768) {
                 window.scrollTo({ top: document.querySelector('.tabs-nav').offsetTop - 10, behavior: 'smooth' });
             }
         }
+
+        function syncTabFromHash() {
+            const hashTab = window.location.hash.replace(/^#/, '');
+            if (hashTab) activateTab(hashTab);
+        }
+        syncTabFromHash();
+        window.addEventListener('hashchange', syncTabFromHash);
 
         const backToTop = document.getElementById('backToTop');
         window.onscroll = () => {

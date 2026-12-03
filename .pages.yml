@@ -1,0 +1,362 @@
+media:
+  input: files
+  output: /files
+
+content:
+  - name: papers
+    label: Papers & Projects
+    description: Add, edit, or hide papers. Saving automatically updates News, Publications, Open-Source Artifacts, Project Menu, and generates the Project Website.
+    type: collection
+    path: content/papers
+    format: json
+    filename: "{primary}.json"
+    view:
+      fields: [short_title, venue, tier, year, published]
+      primary: short_title
+      sort: [year, sort_order, short_title]
+      search: [short_title, title, venue]
+      default:
+        sort: year
+        order: desc
+    fields:
+      - name: published
+        label: Published (Show on Website)
+        description: Turn OFF to completely hide this paper from the live site (News, Publications, Project Menu, and Project Page).
+        type: boolean
+        default: true
+      - name: short_title
+        label: Short Name
+        description: Short label shown in Project Menu & Open-Source Artifacts (e.g. MorpheL). Also used as the default URL slug (/proj/<slug>.html).
+        type: string
+        required: true
+      - name: slug
+        label: Custom URL Slug (optional)
+        description: Leave blank to auto-generate from Short Name (lowercase, hyphens).
+        type: string
+      - name: title
+        label: Full Paper Title
+        type: string
+        required: true
+      - name: tier
+        label: Venue Tier
+        description: Once at least one Published A* project exists, Workshop/Unranked projects auto-hide from the Project Menu.
+        type: select
+        default: "A*"
+        required: true
+        options:
+          values:
+            - "A*"
+            - "Conference"
+            - "Workshop"
+            - "Unranked"
+      - name: venue
+        label: Short Venue
+        description: Used in Project Menu & default News text (e.g. ACL 2027, SOICT 2026, ComputEL-10).
+        type: string
+        required: true
+      - name: venue_details
+        label: Full Publication Venue Line
+        description: Shown in Publications & Project Hero (e.g. SOICT 2026 · Oral Presentation · Springer CCIS Proceedings). Defaults to Short Venue if blank.
+        type: string
+      - name: year
+        label: Year
+        type: number
+        default: 2026
+        required: true
+      - name: sort_order
+        label: Sort Priority
+        description: Higher number appears first within the same year & in News (e.g. 202611 for Nov 2026, 202610 for Oct 2026).
+        type: number
+        default: 0
+      - name: authors
+        label: Authors
+        description: Author names in order. Your name (configured in Site Settings) is highlighted automatically; add * for equal contribution.
+        type: string
+        list: true
+        required: true
+      - name: show_in_news
+        label: Show in News
+        type: boolean
+        default: true
+      - name: news_date
+        label: News Date Tag
+        description: e.g. OCT 2026, NOV 2026, FEB 2027
+        type: string
+      - name: news_text
+        label: Custom News Suffix (optional)
+        description: Text after paper title in News (e.g. "was accepted to SOICT 2026."). Defaults to "was accepted to <Short Venue>." if blank.
+        type: string
+      - name: paper_url
+        label: Paper Link (OpenReview / ACL Anthology / arXiv)
+        type: string
+      - name: code_url
+        label: GitHub Code Link
+        type: string
+      - name: artifact_description
+        label: Open-Source Artifact Description (optional)
+        description: If filled, this paper automatically appears under Activities -> Open-Source Artifacts.
+        type: text
+      - name: project_page
+        label: Project Website (/proj/<slug>.html)
+        type: object
+        fields:
+          - name: enabled
+            label: Generate Project Website
+            description: Turn ON to build /proj/<slug>.html and display [website] link + include in Project Menu.
+            type: boolean
+            default: false
+          - name: featured
+            label: Pin to Top Project Menu
+            description: Prioritize showing this project directly in the top navbar before the More dropdown.
+            type: boolean
+            default: true
+          - name: affiliation
+            label: Affiliation Line
+            type: string
+            default: "Posts and Telecommunications Institute of Technology"
+          - name: tagline
+            label: Short Subtitle (for Project Dropdown & SEO)
+            type: string
+          - name: why_it_matters
+            label: Why This Matters (Callout Box)
+            type: text
+          - name: stats
+            label: Research at a Glance (Metric Cards)
+            type: object
+            list:
+              collapsible:
+                collapsed: true
+                summary: "{value} — {label}"
+            fields:
+              - name: value
+                label: Metric Value
+                type: string
+              - name: label
+                label: Metric Label
+                type: string
+          - name: contributions
+            label: Key Contributions
+            type: object
+            list:
+              collapsible:
+                collapsed: true
+                summary: "{title}"
+            fields:
+              - name: title
+                label: Bold Lead-in
+                type: string
+              - name: detail
+                label: Explanation
+                type: text
+          - name: results_section_title
+            label: Main Results Heading (optional)
+            type: string
+          - name: body
+            label: Detailed Content / Tables / Figures
+            description: Rich-text editor for results tables, uploaded figures, and analysis sections.
+            type: rich-text
+            options:
+              format: html
+          - name: results_caption
+            label: Caption below Main Results (optional)
+            type: string
+          - name: highlights
+            label: Highlight Cards (2-Column Summary Boxes)
+            type: object
+            list:
+              collapsible:
+                collapsed: true
+                summary: "{title}: {metric}"
+            fields:
+              - name: title
+                label: Card Title
+                type: string
+              - name: metric
+                label: Headline Metric
+                type: string
+              - name: description
+                label: Summary Text
+                type: text
+              - name: breakdown
+                label: Breakdown Line (use **bold** for emphasis)
+                type: string
+          - name: takeaway
+            label: Takeaway Sentence
+            type: text
+          - name: bibtex
+            label: BibTeX Citation (optional)
+            description: If filled, shows a BibTeX citation box with a 1-click Copy button.
+            type: text
+
+  - name: profile
+    label: Profile & Bio
+    description: Edit personal info, bio, research interests, awards, contact, and miscellaneous sections.
+    type: file
+    path: content/profile.json
+    format: json
+    fields:
+      - name: site_title
+        label: Browser Tab Title
+        type: string
+        required: true
+      - name: meta_description
+        label: SEO Description
+        type: text
+      - name: meta_keywords
+        label: SEO Keywords
+        type: string
+      - name: name
+        label: Full Name
+        type: string
+        required: true
+      - name: short_name
+        label: Short Name (Project Navbar)
+        type: string
+        required: true
+      - name: portrait
+        label: Portrait Photo
+        type: image
+      - name: role_prefix
+        label: Role Prefix
+        type: string
+      - name: role_org_name
+        label: Role Organization Name
+        type: string
+      - name: role_org_url
+        label: Role Organization URL
+        type: string
+      - name: bio_intro_before_link
+        label: Bio Intro (Before Institution Link)
+        type: string
+      - name: institution_name
+        label: Institution Name
+        type: string
+      - name: institution_url
+        label: Institution URL
+        type: string
+      - name: bio_second_paragraph
+        label: Bio Second Paragraph
+        type: text
+      - name: social_links
+        label: Social Links
+        type: object
+        list:
+          collapsible:
+            collapsed: true
+            summary: "{label}"
+        fields:
+          - name: label
+            label: Label
+            type: string
+          - name: url
+            label: URL
+            type: string
+      - name: research_interests
+        label: Research Interests
+        type: object
+        list:
+          collapsible:
+            collapsed: true
+            summary: "{title}"
+        fields:
+          - name: title
+            label: Topic
+            type: string
+          - name: description
+            label: Description
+            type: text
+      - name: contact_institution
+        label: Contact Institution
+        type: string
+      - name: contact_emails
+        label: Contact Emails
+        type: string
+        list: true
+      - name: awards
+        label: Honors & Awards
+        type: object
+        list:
+          collapsible:
+            collapsed: true
+            summary: "{title}"
+        fields:
+          - name: title
+            label: Prize / Medal
+            type: string
+          - name: detail
+            label: Competition & Organizer
+            type: text
+      - name: languages
+        label: Languages
+        type: string
+        list: true
+      - name: beyond_research
+        label: Beyond Research
+        type: object
+        list:
+          collapsible:
+            collapsed: true
+            summary: "{title}"
+        fields:
+          - name: title
+            label: Title
+            type: string
+          - name: description
+            label: Description
+            type: text
+          - name: link_label
+            label: Optional Link Text
+            type: string
+          - name: link_url
+            label: Optional Link URL
+            type: string
+      - name: exploring_next
+        label: Exploring Next
+        type: object
+        list:
+          collapsible:
+            collapsed: true
+            summary: "{title}"
+        fields:
+          - name: title
+            label: Topic
+            type: string
+          - name: description
+            label: Description
+            type: text
+      - name: footer_year
+        label: Footer Copyright Year
+        type: number
+
+  - name: settings
+    label: Site & Menu Settings
+    description: Configure Project Menu overflow caps, A* auto-graduation rule, and author highlight aliases.
+    type: file
+    path: content/settings.json
+    format: json
+    fields:
+      - name: auto_hide_lower_tiers_when_a_star_exists
+        label: Auto-hide Unranked & Workshop Projects once A* Exists
+        description: Keep ON so lower-tier projects disappear automatically from the Project Menu as soon as you publish your first A* project.
+        type: boolean
+        default: true
+      - name: max_pinned_desktop
+        label: Max Pinned Projects on Desktop Navbar
+        type: number
+        default: 4
+      - name: max_pinned_tablet
+        label: Max Pinned Projects on Tablet Navbar
+        type: number
+        default: 2
+      - name: search_threshold
+        label: Enable Dropdown Search When Projects Exceed
+        type: number
+        default: 5
+      - name: equal_contribution_note
+        label: Publications Note
+        type: string
+        default: "* denotes equal contribution."
+      - name: my_author_names
+        label: My Author Name Variations (Auto-Highlighted)
+        type: string
+        list: true

@@ -1,0 +1,591 @@
+/* Shared Project Page Navigation, Adaptive Dropdown & Theme Styles
+ * Designed to scale cleanly from 1 project to 20+ A* projects without overflow.
+ */
+
+:root {
+    --pnav-height: 56px;
+    --pnav-bg: rgba(255, 255, 255, 0.9);
+    --pnav-surface: #ffffff;
+    --pnav-surface-hover: #f3f5f8;
+    --pnav-border: #e5e7eb;
+    --pnav-text: #1f2937;
+    --pnav-text-muted: #6b7280;
+    --pnav-accent: #2563eb;
+    --pnav-accent-soft: rgba(37, 99, 235, 0.1);
+    --pnav-shadow: 0 12px 32px rgba(15, 23, 42, 0.12), 0 2px 6px rgba(15, 23, 42, 0.06);
+}
+
+html[data-theme="dark"] {
+    --pnav-bg: rgba(28, 31, 36, 0.9);
+    --pnav-surface: #23272e;
+    --pnav-surface-hover: #2d333c;
+    --pnav-border: #363c46;
+    --pnav-text: #e6e8eb;
+    --pnav-text-muted: #9ca3af;
+    --pnav-accent: #8fc7ff;
+    --pnav-accent-soft: rgba(143, 199, 255, 0.14);
+    --pnav-shadow: 0 14px 36px rgba(0, 0, 0, 0.45), 0 2px 8px rgba(0, 0, 0, 0.3);
+}
+
+/* Shared inline icon helpers */
+.inline-icon {
+    width: 1em;
+    height: 1em;
+    display: inline-block;
+    vertical-align: -0.12em;
+    fill: currentColor;
+}
+
+/* Sticky zero-overflow project navbar */
+.proj-nav {
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    background: var(--pnav-bg);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--pnav-border);
+    font-family: 'Google Sans', 'Noto Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    color: var(--pnav-text);
+}
+
+.proj-nav-inner {
+    max-width: 1120px;
+    height: var(--pnav-height);
+    margin: 0 auto;
+    padding: 0 1rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+}
+
+/* Left: Home / back to portfolio */
+.proj-nav-brand {
+    flex: 0 0 auto;
+    display: flex;
+    align-items: center;
+}
+
+.proj-nav-home {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0.4rem 0.65rem;
+    border-radius: 8px;
+    color: var(--pnav-text);
+    text-decoration: none;
+    font-size: 0.92rem;
+    font-weight: 600;
+    line-height: 1;
+    transition: background-color 140ms ease, color 140ms ease;
+    white-space: nowrap;
+}
+
+.proj-nav-home:hover {
+    background: var(--pnav-surface-hover);
+    color: var(--pnav-accent);
+}
+
+.proj-nav-home svg {
+    width: 1.15rem;
+    height: 1.15rem;
+    fill: currentColor;
+    flex-shrink: 0;
+}
+
+/* Center: Pinned project links + adaptive overflow dropdown */
+.proj-nav-center {
+    flex: 1 1 0;
+    min-width: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.proj-nav-list {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+    max-width: 100%;
+    position: relative;
+}
+
+.proj-nav-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    max-width: 180px;
+    padding: 0.42rem 0.75rem;
+    border-radius: 8px;
+    color: var(--pnav-text-muted);
+    text-decoration: none;
+    font-size: 0.92rem;
+    font-weight: 500;
+    line-height: 1.2;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    flex-shrink: 0;
+    transition: background-color 140ms ease, color 140ms ease;
+}
+
+.proj-nav-link:hover {
+    background: var(--pnav-surface-hover);
+    color: var(--pnav-text);
+}
+
+.proj-nav-link.is-active {
+    color: var(--pnav-accent);
+    background: var(--pnav-accent-soft);
+    font-weight: 700;
+}
+
+.proj-nav-link-text {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+/* Dropdown wrapper & trigger */
+.proj-nav-more-wrap {
+    position: relative;
+    flex-shrink: 0;
+}
+
+.proj-nav-more-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    max-width: 210px;
+    padding: 0.42rem 0.75rem;
+    border: 1px solid var(--pnav-border);
+    border-radius: 8px;
+    background: var(--pnav-surface);
+    color: var(--pnav-text);
+    font-family: inherit;
+    font-size: 0.88rem;
+    font-weight: 600;
+    line-height: 1.2;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease;
+}
+
+.proj-nav-more-btn:hover,
+.proj-nav-more-btn[aria-expanded="true"] {
+    background: var(--pnav-surface-hover);
+    border-color: var(--pnav-accent);
+    color: var(--pnav-accent);
+}
+
+.proj-nav-more-label {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.proj-nav-count {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 1.3rem;
+    height: 1.2rem;
+    padding: 0 0.35rem;
+    border-radius: 999px;
+    background: var(--pnav-accent-soft);
+    color: var(--pnav-accent);
+    font-size: 0.75rem;
+    font-weight: 700;
+    flex-shrink: 0;
+}
+
+.proj-nav-chevron {
+    width: 0.9rem;
+    height: 0.9rem;
+    flex-shrink: 0;
+    transition: transform 160ms ease;
+}
+
+.proj-nav-more-btn[aria-expanded="true"] .proj-nav-chevron {
+    transform: rotate(180deg);
+}
+
+/* Floating dropdown panel */
+.proj-nav-dropdown {
+    position: absolute;
+    top: calc(100% + 10px);
+    right: 0;
+    width: 340px;
+    max-width: calc(100vw - 24px);
+    background: var(--pnav-surface);
+    border: 1px solid var(--pnav-border);
+    border-radius: 12px;
+    box-shadow: var(--pnav-shadow);
+    overflow: hidden;
+    z-index: 60;
+    text-align: left;
+    opacity: 0;
+    transform: translate(var(--pnav-shift, 0px), -4px) scale(0.98);
+    pointer-events: none;
+    transition: opacity 140ms ease, transform 140ms ease;
+}
+
+.proj-nav-dropdown.is-open {
+    opacity: 1;
+    transform: translate(var(--pnav-shift, 0px), 0) scale(1);
+    pointer-events: auto;
+}
+
+.proj-nav-dropdown.is-centered {
+    left: 50%;
+    right: auto;
+    transform: translate(calc(-50% + var(--pnav-shift, 0px)), -4px) scale(0.98);
+}
+
+.proj-nav-dropdown.is-centered.is-open {
+    transform: translate(calc(-50% + var(--pnav-shift, 0px)), 0) scale(1);
+}
+
+.proj-nav-dropdown-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.65rem 0.9rem;
+    border-bottom: 1px solid var(--pnav-border);
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--pnav-text-muted);
+}
+
+.proj-nav-search-wrap {
+    padding: 0.55rem 0.75rem;
+    border-bottom: 1px solid var(--pnav-border);
+}
+
+.proj-nav-search {
+    width: 100%;
+    padding: 0.45rem 0.65rem;
+    border: 1px solid var(--pnav-border);
+    border-radius: 7px;
+    background: transparent;
+    color: var(--pnav-text);
+    font-family: inherit;
+    font-size: 0.85rem;
+    outline: none;
+    transition: border-color 140ms ease;
+}
+
+.proj-nav-search:focus {
+    border-color: var(--pnav-accent);
+}
+
+.proj-nav-search::placeholder {
+    color: var(--pnav-text-muted);
+}
+
+.proj-nav-dropdown-list {
+    max-height: min(56vh, 360px);
+    overflow-y: auto;
+    padding: 0.35rem;
+    overscroll-behavior: contain;
+}
+
+.proj-nav-item {
+    display: block;
+    padding: 0.55rem 0.7rem;
+    border-radius: 8px;
+    color: var(--pnav-text);
+    text-decoration: none;
+    transition: background-color 120ms ease;
+}
+
+.proj-nav-item:hover {
+    background: var(--pnav-surface-hover);
+    color: var(--pnav-text);
+}
+
+.proj-nav-item.is-active {
+    background: var(--pnav-accent-soft);
+}
+
+.proj-nav-item-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+}
+
+.proj-nav-item-title {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--pnav-text);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.proj-nav-item.is-active .proj-nav-item-title {
+    color: var(--pnav-accent);
+}
+
+.proj-nav-venue {
+    flex-shrink: 0;
+    padding: 0.12rem 0.45rem;
+    border-radius: 999px;
+    border: 1px solid var(--pnav-border);
+    font-size: 0.72rem;
+    font-weight: 600;
+    color: var(--pnav-text-muted);
+    white-space: nowrap;
+}
+
+.proj-nav-item.is-active .proj-nav-venue {
+    border-color: transparent;
+    background: var(--pnav-accent-soft);
+    color: var(--pnav-accent);
+}
+
+.proj-nav-item-sub {
+    margin-top: 0.18rem;
+    font-size: 0.78rem;
+    color: var(--pnav-text-muted);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.proj-nav-empty {
+    padding: 1.1rem 0.75rem;
+    text-align: center;
+    font-size: 0.84rem;
+    color: var(--pnav-text-muted);
+}
+
+.proj-nav-dropdown-footer {
+    border-top: 1px solid var(--pnav-border);
+    padding: 0.5rem 0.75rem;
+    background: var(--pnav-surface-hover);
+}
+
+.proj-nav-all-link {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: var(--pnav-accent);
+    text-decoration: none;
+    padding: 0.15rem 0.15rem;
+}
+
+.proj-nav-all-link:hover {
+    text-decoration: underline;
+}
+
+/* Right: Integrated theme toggle */
+.proj-nav-actions {
+    flex: 0 0 auto;
+    display: flex;
+    align-items: center;
+}
+
+#theme-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    padding: 0;
+    border: 1px solid transparent;
+    border-radius: 8px;
+    background: transparent;
+    color: var(--pnav-text);
+    cursor: pointer;
+    transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease;
+}
+
+#theme-toggle:hover {
+    background: var(--pnav-surface-hover);
+    border-color: var(--pnav-border);
+    color: var(--pnav-accent);
+}
+
+#theme-toggle svg {
+    display: block;
+}
+
+/* Shared Dark Mode for Bulma-based Project Pages */
+html[data-theme="dark"] body {
+    background: #17191c;
+    color: #e6e8eb;
+}
+
+html[data-theme="dark"] .hero,
+html[data-theme="dark"] .section {
+    background: #17191c;
+    color: #e6e8eb;
+}
+
+html[data-theme="dark"] .title,
+html[data-theme="dark"] .subtitle,
+html[data-theme="dark"] .content,
+html[data-theme="dark"] .publication-authors {
+    color: #e6e8eb;
+}
+
+html[data-theme="dark"] .content strong,
+html[data-theme="dark"] .content b,
+html[data-theme="dark"] .content h1,
+html[data-theme="dark"] .content h2,
+html[data-theme="dark"] .content h3,
+html[data-theme="dark"] .content h4 {
+    color: #f3f4f6;
+}
+
+html[data-theme="dark"] .box,
+html[data-theme="dark"] .notification.is-light {
+    background: #24282e;
+    color: #e6e8eb;
+}
+
+html[data-theme="dark"] .table {
+    background: #24282e;
+    color: #e6e8eb;
+}
+
+html[data-theme="dark"] .table thead th,
+html[data-theme="dark"] .table td {
+    color: #e6e8eb;
+    border-color: #41464d;
+}
+
+html[data-theme="dark"] .table.is-hoverable tbody tr:not(.is-selected):hover {
+    background-color: #2d333c;
+}
+
+html[data-theme="dark"] .footer {
+    background: #202328;
+    color: #c7cbd1;
+}
+
+html[data-theme="dark"] a:not(.button):not(.proj-nav-home):not(.proj-nav-link):not(.proj-nav-item):not(.proj-nav-all-link) {
+    color: #8fc7ff;
+}
+
+/* Rich CMS body images & BibTeX block */
+.proj-rich-body img {
+    display: block;
+    max-width: 100%;
+    height: auto;
+    margin: 1rem auto;
+    border-radius: 8px;
+}
+
+.proj-bibtex-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    margin-bottom: 0.75rem;
+}
+
+.proj-copy-btn {
+    padding: 0.35rem 0.75rem;
+    border: 1px solid var(--pnav-border);
+    border-radius: 7px;
+    background: var(--pnav-surface);
+    color: var(--pnav-text);
+    font-family: inherit;
+    font-size: 0.82rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease;
+}
+
+.proj-copy-btn:hover {
+    background: var(--pnav-surface-hover);
+    border-color: var(--pnav-accent);
+    color: var(--pnav-accent);
+}
+
+.proj-bibtex-pre {
+    padding: 1rem 1.15rem;
+    border: 1px solid var(--pnav-border);
+    border-radius: 10px;
+    background: var(--pnav-surface-hover);
+    color: var(--pnav-text);
+    font-size: 0.85rem;
+    line-height: 1.55;
+    overflow-x: auto;
+}
+
+.proj-bibtex-pre code {
+    background: transparent;
+    color: inherit;
+    padding: 0;
+}
+
+/* Shared Responsive Rules for Project Pages */
+@media (max-width: 768px) {
+    .proj-nav-inner {
+        padding: 0 0.75rem;
+        gap: 0.5rem;
+    }
+
+    .hero .title.publication-title {
+        font-size: 1.55rem;
+        line-height: 1.25;
+    }
+
+    .publication-authors {
+        font-size: 0.95rem !important;
+        line-height: 1.45;
+    }
+
+    .section {
+        padding-left: 1rem;
+        padding-right: 1rem;
+    }
+
+    .table {
+        font-size: 0.84rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .proj-nav-home-label {
+        display: none;
+    }
+
+    .proj-nav-link {
+        max-width: 155px;
+    }
+
+    .hero-body {
+        padding: 2rem 1rem;
+    }
+
+    .hero .title.publication-title {
+        font-size: 1.3rem;
+    }
+
+    .publication-links .button {
+        margin: 0.2rem;
+    }
+
+    .box {
+        padding: 1rem;
+    }
+
+    .table {
+        font-size: 0.76rem;
+    }
+
+    .table th,
+    .table td {
+        padding: 0.5rem 0.35rem;
+    }
+}

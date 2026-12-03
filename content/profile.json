@@ -1,0 +1,107 @@
+{
+  "site_title": "Nhan Tran - Research Portfolio",
+  "meta_description": "Nhan Tran is a second-year Information Technology student researching neural machine translation for morphologically rich and low-resource languages.",
+  "meta_keywords": "Nhan Tran, Nhan Duy Tran, neural machine translation, morphology, low-resource languages, PTIT",
+  "name": "Nhan Duy Tran",
+  "short_name": "Nhan Tran",
+  "portrait": "/files/portrait-studio.png",
+  "role_prefix": "Research Collaborator @",
+  "role_org_name": "URA Research Group, HCMUT",
+  "role_org_url": "https://ura.hcmut.edu.vn/",
+  "bio_intro_before_link": "I am a second-year Information Technology student at the",
+  "institution_name": "Posts and Telecommunications Institute of Technology (PTIT)",
+  "institution_url": "https://ptit.edu.vn/",
+  "bio_second_paragraph": "My research focuses on neural machine translation for morphologically rich languages, low-resource languages, and ethnic minority languages.",
+  "social_links": [
+    {
+      "label": "Google Scholar",
+      "url": "https://scholar.google.com/citations?user=SgZL230AAAAJ&hl=vi"
+    },
+    {
+      "label": "GitHub",
+      "url": "https://github.com/HeyDunaX"
+    },
+    {
+      "label": "LinkedIn",
+      "url": "https://www.linkedin.com/in/tranduynhan/"
+    },
+    {
+      "label": "ORCID",
+      "url": "https://orcid.org/0009-0001-0243-3550"
+    }
+  ],
+  "research_interests": [
+    {
+      "title": "Neural Machine Translation",
+      "description": "Building and evaluating translation systems for languages with limited supervision."
+    },
+    {
+      "title": "Morphology-Aware NLP",
+      "description": "Understanding how morphological structure can improve tokenization and model adaptation."
+    },
+    {
+      "title": "Low-Resource and Ethnic Minority Languages",
+      "description": "Developing inclusive language technologies for Vietnamese ethnic minority communities."
+    }
+  ],
+  "contact_institution": "Posts and Telecommunications Institute of Technology",
+  "contact_emails": [
+    "nhantd@stu.ptit.edu.vn",
+    "nhantd.rs@gmail.com"
+  ],
+  "awards": [
+    {
+      "title": "First Prize, Regional Round",
+      "detail": "31st National Youth Informatics Contest, Table D3 (2025), Center for Science, Technology and Young Talent Development."
+    },
+    {
+      "title": "Encouragement Prize, National Final Round",
+      "detail": "31st National Youth Informatics Contest, Table D3 (2025), Central Youth Union."
+    },
+    {
+      "title": "Second Prize",
+      "detail": "34th Ho Chi Minh City Youth Informatics Contest, Table D3 (2025), Ho Chi Minh City Youth Union."
+    },
+    {
+      "title": "Second Prize",
+      "detail": "Ho Chi Minh City Science and Engineering Fair, Software Systems category (2025), Department of Education and Training of Ho Chi Minh City."
+    },
+    {
+      "title": "Bronze Medal",
+      "detail": "13th Ho Chi Minh City Design, Fabrication and Application Competition, Table A (2025), Ho Chi Minh City Youth Union."
+    },
+    {
+      "title": "Bronze Medal",
+      "detail": "11th Ho Chi Minh City Design, Fabrication and Application Competition (2023), awarded in 2024 by the Ho Chi Minh City Youth Union."
+    }
+  ],
+  "languages": [
+    "Vietnamese",
+    "English"
+  ],
+  "beyond_research": [
+    {
+      "title": "Vietnamese–Tày Machine Translation",
+      "description": "Co-developed a bilingual machine translation project with a friend to support the preservation of Vietnam's ethnic minority languages.",
+      "link_label": "",
+      "link_url": ""
+    },
+    {
+      "title": "NIRV Community",
+      "description": "Building a small community for people who want to work and learn together.",
+      "link_label": "Visit the community",
+      "link_url": "https://nirv.id.vn/vi"
+    }
+  ],
+  "exploring_next": [
+    {
+      "title": "Computer Vision",
+      "description": "Learning how computers perceive and understand visual objects."
+    },
+    {
+      "title": "Current topics",
+      "description": "AI ethics, machine translation, and information retrieval."
+    }
+  ],
+  "footer_year": 2026
+}

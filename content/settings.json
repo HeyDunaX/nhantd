@@ -1,0 +1,12 @@
+{
+  "auto_hide_lower_tiers_when_a_star_exists": true,
+  "max_pinned_desktop": 4,
+  "max_pinned_tablet": 2,
+  "search_threshold": 5,
+  "equal_contribution_note": "* denotes equal contribution.",
+  "my_author_names": [
+    "Nhan Tran",
+    "Nhan D. Tran",
+    "Nhan Duy Tran"
+  ]
+}

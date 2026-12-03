@@ -5,60 +5,38 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="description" content="MorpheL: Morphology-Aware Tokenizer Adaptation under Constrained Fine-Tuning.">
     <title>MorpheL | Nhan Tran</title>
+    <link rel="icon" href="../favicon.svg" type="image/svg+xml" sizes="any">
     <link href="https://fonts.googleapis.com/css?family=Google+Sans|Noto+Sans|Castoro" rel="stylesheet">
     <link rel="stylesheet" href="./static/css/bulma.min.css">
     <link rel="stylesheet" href="./static/css/index.css">
-    <style>
-        .inline-icon { width: 1em; height: 1em; display: inline-block; vertical-align: -0.12em; fill: currentColor; }
-        .home-icon { width: 1.2em; height: 1.2em; vertical-align: -0.18em; }
-        #theme-toggle { position: fixed; top: 1rem; right: 1.25rem; z-index: 30; border: 0; background: transparent; color: inherit; cursor: pointer; padding: .5rem; }
-        #theme-toggle svg { display: block; }
-        html[data-theme="dark"] body { background: #17191c; color: #e6e8eb; }
-        html[data-theme="dark"] .navbar { background: #202328; }
-        html[data-theme="dark"] .navbar-item, html[data-theme="dark"] .navbar-link { color: #e6e8eb; }
-        html[data-theme="dark"] .hero, html[data-theme="dark"] .section { background: #17191c; color: #e6e8eb; }
-        html[data-theme="dark"] .title, html[data-theme="dark"] .content, html[data-theme="dark"] .publication-authors { color: #e6e8eb; }
-        html[data-theme="dark"] .box, html[data-theme="dark"] .notification.is-light { background: #24282e; color: #e6e8eb; }
-        html[data-theme="dark"] .table { background: #24282e; color: #e6e8eb; }
-        html[data-theme="dark"] .table thead th, html[data-theme="dark"] .table td { color: #e6e8eb; border-color: #41464d; }
-        html[data-theme="dark"] .footer { background: #202328; color: #c7cbd1; }
-        html[data-theme="dark"] a { color: #8fc7ff; }
-        @media (max-width: 768px) {
-            .navbar-menu { display: block !important; box-shadow: none; padding: 0; }
-            .navbar-start { justify-content: center !important; }
-            .navbar-item { padding: .55rem .75rem; }
-            .hero .title.publication-title { font-size: 1.55rem; line-height: 1.25; }
-            .publication-authors { font-size: .95rem !important; line-height: 1.45; }
-            .section { padding-left: 1rem; padding-right: 1rem; }
-            .table { font-size: .84rem; }
+    <link rel="stylesheet" href="./static/css/project-nav.css">
+    <script>
+        if (localStorage.getItem('paper-theme') === 'dark') {
+            document.documentElement.setAttribute('data-theme', 'dark');
         }
-        @media (max-width: 480px) {
-            .hero-body { padding: 2rem 1rem; }
-            .hero .title.publication-title { font-size: 1.3rem; }
-            .publication-links .button { margin: .2rem; }
-            .box { padding: 1rem; }
-            .table { font-size: .76rem; }
-            .table th, .table td { padding: .5rem .35rem; }
-        }
-    </style>
+    </script>
 </head>
 <body>
-    <button id="theme-toggle" title="Toggle dark mode" aria-label="Toggle dark mode">
-        <svg id="sun-icon" style="display:none" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>
-        <svg id="moon-icon" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
-    </button>
-    <nav class="navbar" role="navigation" aria-label="main navigation">
-        <div class="navbar-brand">
-            <a class="navbar-item" href="../index.html" aria-label="Back to profile">
-                <span class="icon" aria-hidden="true"><svg class="inline-icon home-icon" viewBox="0 0 24 24"><path d="M3 10.8 12 3l9 7.8v9.2a1 1 0 0 1-1 1h-5.5v-6h-5v6H4a1 1 0 0 1-1-1v-9.2Zm2 1v7.2h2.5v-6h9v6H19v-7.2l-7-6.07L5 11.8Z"/></svg></span>
-            </a>
-        </div>
-        <div class="navbar-menu">
-            <div class="navbar-start" style="flex-grow: 1; justify-content: center;">
-                <a class="navbar-item" href="./morphel.html"><b>MorpheL</b></a>
-            </div>
-        </div>
-    </nav>
+    <div id="project-navbar" data-current-project="morphel">
+        <header class="proj-nav" role="banner">
+            <nav class="proj-nav-inner" aria-label="Project navigation">
+                <div class="proj-nav-brand">
+                    <a class="proj-nav-home" href="../index.html" aria-label="Back to profile">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.8 12 3l9 7.8v9.2a1 1 0 0 1-1 1h-5.5v-6h-5v6H4a1 1 0 0 1-1-1v-9.2Zm2 1v7.2h2.5v-6h9v6H19v-7.2l-7-6.07L5 11.8Z"/></svg>
+                        <span class="proj-nav-home-label">Nhan Tran</span>
+                    </a>
+                </div>
+                <div class="proj-nav-center">
+                    <div class="proj-nav-list">
+                        <a class="proj-nav-link is-active" href="./morphel.html" aria-current="page"><span class="proj-nav-link-text">MorpheL</span></a>
+                    </div>
+                </div>
+                <div class="proj-nav-actions"></div>
+            </nav>
+        </header>
+    </div>
+    <script src="./static/js/projects-data.js"></script>
+    <script src="./static/js/projects-nav.js"></script>
 
     <section class="hero">
         <div class="hero-body">
@@ -123,15 +101,8 @@
     <section class="section pt-0">
         <div class="container is-max-desktop">
             <h2 class="title is-3 has-text-centered">Where MorpheL helps most</h2>
-            <div class="table-container">
-                <table class="table is-fullwidth is-hoverable">
-                    <thead><tr><th>Language</th><th>Accuracy gain</th><th>Macro-F1 gain</th><th>Setting</th></tr></thead>
-                    <tbody>
-                        <tr><td><b>Turkish</b></td><td>+1.27</td><td><b>+2.80</b></td><td>Constrained adaptation</td></tr>
-                        <tr><td><b>Swahili</b></td><td>+0.49</td><td><b>+3.01</b></td><td>Constrained adaptation</td></tr>
-                        <tr><td><b>Russian</b></td><td>+0.47</td><td><b>+1.23</b></td><td>Constrained adaptation</td></tr>
-                    </tbody>
-                </table>
+            <div class="proj-rich-body">
+                <div class="table-container"><table class="table is-fullwidth is-hoverable"><thead><tr><th>Language</th><th>Accuracy gain</th><th>Macro-F1 gain</th><th>Setting</th></tr></thead><tbody><tr><td><b>Turkish</b></td><td>+1.27</td><td><b>+2.80</b></td><td>Constrained adaptation</td></tr><tr><td><b>Swahili</b></td><td>+0.49</td><td><b>+3.01</b></td><td>Constrained adaptation</td></tr><tr><td><b>Russian</b></td><td>+0.47</td><td><b>+1.23</b></td><td>Constrained adaptation</td></tr></tbody></table></div>
             </div>
             <p class="has-text-centered is-size-6">The strongest gains concentrate in morphologically richer languages, especially when the encoder has limited room to adapt.</p>
         </div>
@@ -169,28 +140,5 @@
     </section>
 
     <footer class="footer"><div class="container has-text-centered"><p>MorpheL · Nhan Tran · <a href="../index.html">Back to profile</a></p></div></footer>
-    <script>
-        const themeToggle = document.getElementById('theme-toggle');
-        const sunIcon = document.getElementById('sun-icon');
-        const moonIcon = document.getElementById('moon-icon');
-        if (localStorage.getItem('paper-theme') === 'dark') document.documentElement.setAttribute('data-theme', 'dark');
-        function updateThemeIcon() {
-            const dark = document.documentElement.getAttribute('data-theme') === 'dark';
-            sunIcon.style.display = dark ? 'block' : 'none';
-            moonIcon.style.display = dark ? 'none' : 'block';
-        }
-        updateThemeIcon();
-        themeToggle.addEventListener('click', () => {
-            const dark = document.documentElement.getAttribute('data-theme') === 'dark';
-            if (dark) {
-                document.documentElement.removeAttribute('data-theme');
-                localStorage.setItem('paper-theme', 'light');
-            } else {
-                document.documentElement.setAttribute('data-theme', 'dark');
-                localStorage.setItem('paper-theme', 'dark');
-            }
-            updateThemeIcon();
-        });
-    </script>
 </body>
 </html>

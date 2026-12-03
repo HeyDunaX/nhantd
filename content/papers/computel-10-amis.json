@@ -1,0 +1,39 @@
+{
+  "published": false,
+  "short_title": "Amis-Mandarin Rewiring",
+  "slug": "computel-10-amis",
+  "title": "Cross-Layer Residual Rewiring and Latent Semantic Regularization for Endangered-Language Translation: A Case Study on Amis-Mandarin",
+  "tier": "Workshop",
+  "venue": "ComputEL-10",
+  "venue_details": "ComputEL-10",
+  "year": 2026,
+  "sort_order": 202611,
+  "authors": [
+    "Long Song Thien Nguyen",
+    "Nhan Tran",
+    "Dat Truong",
+    "Tri Ho",
+    "Tho Quan"
+  ],
+  "show_in_news": true,
+  "news_date": "NOV 2026",
+  "news_text": "was accepted to the Tenth Workshop on the Use of Computational Methods in the Study of Endangered Languages (ComputEL-10).",
+  "paper_url": "",
+  "code_url": "",
+  "artifact_description": "",
+  "project_page": {
+    "enabled": false,
+    "featured": false,
+    "affiliation": "",
+    "tagline": "",
+    "why_it_matters": "",
+    "stats": [],
+    "contributions": [],
+    "results_section_title": "",
+    "body": "",
+    "results_caption": "",
+    "highlights": [],
+    "takeaway": "",
+    "bibtex": ""
+  }
+}

@@ -1,0 +1,80 @@
+{
+  "published": true,
+  "short_title": "MorpheL",
+  "slug": "morphel",
+  "title": "Mind the Morphology: Morphology-Aware Tokenizer Adaptation under Constrained Fine-Tuning",
+  "tier": "Unranked",
+  "venue": "SOICT 2026",
+  "venue_details": "SOICT 2026 · Oral Presentation · Springer CCIS Proceedings",
+  "year": 2026,
+  "sort_order": 202610,
+  "authors": [
+    "Nhan Tran",
+    "Hung To",
+    "Hai Nguyen Thi Tuyet"
+  ],
+  "show_in_news": true,
+  "news_date": "OCT 2026",
+  "news_text": "was accepted to SOICT 2026.",
+  "paper_url": "",
+  "code_url": "https://github.com/HeyDunaX/MorpheL",
+  "artifact_description": "A morphology-aware tokenizer adaptation method for multilingual models, with code and reproducibility artifacts released for the SOICT 2026 paper.",
+  "project_page": {
+    "enabled": true,
+    "featured": true,
+    "affiliation": "Posts and Telecommunications Institute of Technology",
+    "tagline": "Morphology-Aware Tokenizer Adaptation under Constrained Fine-Tuning",
+    "why_it_matters": "Tokenizers are often treated as fixed preprocessing. MorpheL makes tokenizer adaptation morphology-aware, helping multilingual models reuse meaningful pieces across inflected and derived word forms when the model cannot fully fine-tune.",
+    "stats": [
+      {
+        "value": "6",
+        "label": "XNLI languages evaluated"
+      },
+      {
+        "value": "4–8%",
+        "label": "lower fragmentation vs. WordPiece"
+      },
+      {
+        "value": "16.24",
+        "label": "English–Turkish BLEU"
+      }
+    ],
+    "contributions": [
+      {
+        "title": "Morpheme-aware adaptation without annotations",
+        "detail": "MorpheL uses language-specific candidate positions and corpus-level Mutual Information, without gold morpheme boundaries or an external morphological analyzer."
+      },
+      {
+        "title": "Controlled adaptation",
+        "detail": "The study isolates tokenizer quality across classifier-only, embeddings-plus-classifier, and full fine-tuning regimes using the same XLM-R backbone and 32K vocabulary budget."
+      },
+      {
+        "title": "Beyond classification",
+        "detail": "An English–Turkish OPUS-100 experiment tests whether the tokenizer transfers to neural machine translation."
+      },
+      {
+        "title": "Reproducible research",
+        "detail": "The implementation, configurations, and reproducibility artifacts are publicly available."
+      }
+    ],
+    "results_section_title": "Where MorpheL helps most",
+    "body": "<table><thead><tr><th>Language</th><th>Accuracy gain</th><th>Macro-F1 gain</th><th>Setting</th></tr></thead><tbody><tr><td><b>Turkish</b></td><td>+1.27</td><td><b>+2.80</b></td><td>Constrained adaptation</td></tr><tr><td><b>Swahili</b></td><td>+0.49</td><td><b>+3.01</b></td><td>Constrained adaptation</td></tr><tr><td><b>Russian</b></td><td>+0.47</td><td><b>+1.23</b></td><td>Constrained adaptation</td></tr></tbody></table>",
+    "results_caption": "The strongest gains concentrate in morphologically richer languages, especially when the encoder has limited room to adapt.",
+    "highlights": [
+      {
+        "title": "Machine translation",
+        "metric": "16.24 BLEU",
+        "description": "Highest English–Turkish BLEU on OPUS-100 among BPE, WordPiece, Unigram, and MorpheL.",
+        "breakdown": "**+1.20** over BPE · **+3.53** over WordPiece · **+1.08** over Unigram"
+      },
+      {
+        "title": "Mechanism evidence",
+        "metric": "35.95 → 36.04",
+        "description": "On Turkish, MI-guided selection rises far above random boundaries in Macro-F1; the full configuration adds the final improvement.",
+        "breakdown": "**31.93** random boundaries · **35.95** MI-only · **36.04** full MorpheL"
+      }
+    ],
+    "takeaway": "MorpheL shows that tokenizer design can be an actionable lever for low-resource multilingual adaptation—especially for morphologically rich languages under constrained fine-tuning.",
+    "bibtex": ""
+  }
+}
