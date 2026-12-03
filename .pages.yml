@@ -188,6 +188,41 @@ content:
             description: If filled, shows a BibTeX citation box with a 1-click Copy button.
             type: text
 
+  - name: news
+    label: News
+    description: Add custom announcements (awards, internships, talks, milestones). Paper acceptance news is also synced automatically from Papers & Projects (via Show in News inside each paper).
+    type: file
+    path: content/news.json
+    format: json
+    fields:
+      - name: items
+        label: Custom News Items
+        type: object
+        list:
+          collapsible:
+            collapsed: true
+            summary: "[{date}] {content}"
+        fields:
+          - name: published
+            label: Published (Show on Website)
+            type: boolean
+            default: true
+          - name: date
+            label: Date Tag
+            description: e.g. DEC 2026, JAN 2027
+            type: string
+            required: true
+          - name: sort_order
+            label: Sort Priority
+            description: Higher number appears higher in News (e.g. 202612 for Dec 2026, merged chronologically with papers).
+            type: number
+            default: 202612
+          - name: content
+            label: Announcement Text
+            description: Supports **bold**, *italic*, and [link text](https://...).
+            type: text
+            required: true
+
   - name: profile
     label: Profile & Bio
     description: Edit personal info, bio, research interests, awards, contact, and miscellaneous sections.

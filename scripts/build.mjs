@@ -77,6 +77,20 @@ function renderInlineBold(text) {
   return escapeHtml(text).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>');
 }
 
+function renderInlineMarkdown(text) {
+  let html = escapeHtml(text);
+  // Links [label](https://...) or [label](./...)
+  html = html.replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+|\.\/[^\s)]+|\/[^\s)]+)\)/g, (_, label, url) => {
+    const normalizedUrl = url.startsWith('/files/') ? `./${url.slice(1)}` : url;
+    const isExternal = /^https?:\/\//i.test(normalizedUrl);
+    const attrs = isExternal ? ' target="_blank" rel="noopener"' : '';
+    return `<a href="${normalizedUrl}"${attrs}>${label}</a>`;
+  });
+  html = html.replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
+  html = html.replace(/\*(.+?)\*/g, '<i>$1</i>');
+  return html;
+}
+
 function formatAuthors(authors, myAuthorNames, mode) {
   const list = Array.isArray(authors) ? authors.filter(Boolean) : [];
   const mySet = new Set(
@@ -168,7 +182,22 @@ function loadPapers() {
   return papers;
 }
 
-function renderIndexHtml(profile, settings, publishedPapers) {
+function loadCustomNews() {
+  const newsPath = path.join(ROOT, 'content', 'news.json');
+  if (!fs.existsSync(newsPath)) return [];
+  const data = readJson(newsPath);
+  const items = Array.isArray(data && data.items) ? data.items : [];
+  return items
+    .filter((item) => item && item.published !== false && item.content && String(item.content).trim())
+    .map((item, idx) => ({
+      date: String(item.date || '').trim(),
+      sort_order: Number(item.sort_order) || 0,
+      tieBreaker: idx,
+      html: renderInlineMarkdown(String(item.content).trim()),
+    }));
+}
+
+function renderIndexHtml(profile, settings, publishedPapers, customNewsItems) {
   const portraitSrc = normalizeAssetPath(profile.portrait || '/files/portrait-studio.png', './');
 
   const socialLinksHtml = (profile.social_links || [])
@@ -187,19 +216,38 @@ function renderIndexHtml(profile, settings, publishedPapers) {
     )
     .join('\n');
 
-  const newsPapers = publishedPapers.filter((p) => p.show_in_news);
+  const paperNewsEntries = publishedPapers
+    .filter((p) => p.show_in_news)
+    .map((p, idx) => {
+      const dateTag = escapeHtml(p.news_date || String(p.year || ''));
+      const suffix =
+        p.news_text && String(p.news_text).trim()
+          ? String(p.news_text).trim()
+          : `was accepted to ${p.venue}.`;
+      return {
+        sort_order: p.sort_order || p.year * 100,
+        tieBreaker: idx,
+        li: `                    <li><b>[${dateTag}]</b> Our paper <strong><i>${escapeHtml(p.title)}</i></strong> ${escapeHtml(suffix)}</li>`,
+      };
+    });
+
+  const customNewsEntries = (customNewsItems || []).map((item, idx) => {
+    const datePrefix = item.date ? `<b>[${escapeHtml(item.date)}]</b> ` : '';
+    return {
+      sort_order: item.sort_order,
+      tieBreaker: 1000 + idx,
+      li: `                    <li>${datePrefix}${item.html}</li>`,
+    };
+  });
+
+  const allNewsEntries = [...paperNewsEntries, ...customNewsEntries].sort((a, b) => {
+    if (b.sort_order !== a.sort_order) return b.sort_order - a.sort_order;
+    return a.tieBreaker - b.tieBreaker;
+  });
+
   const newsHtml =
-    newsPapers.length > 0
-      ? newsPapers
-          .map((p) => {
-            const dateTag = escapeHtml(p.news_date || String(p.year || ''));
-            const suffix =
-              p.news_text && String(p.news_text).trim()
-                ? String(p.news_text).trim()
-                : `was accepted to ${p.venue}.`;
-            return `                    <li><b>[${dateTag}]</b> Our paper <strong><i>${escapeHtml(p.title)}</i></strong> ${escapeHtml(suffix)}</li>`;
-          })
-          .join('\n')
+    allNewsEntries.length > 0
+      ? allNewsEntries.map((entry) => entry.li).join('\n')
       : '                    <li class="empty-state">Updates coming soon.</li>';
 
   const contactEmailsHtml = (profile.contact_emails || [])
@@ -792,6 +840,7 @@ function main() {
   const profile = readJson(path.join(ROOT, 'content', 'profile.json'));
   const settings = readJson(path.join(ROOT, 'content', 'settings.json'));
   const allPapers = loadPapers();
+  const customNewsItems = loadCustomNews();
   const publishedPapers = allPapers.filter((p) => p.published);
   const projectPapers = publishedPapers.filter((p) => p.project_page && p.project_page.enabled);
 
@@ -810,7 +859,7 @@ function main() {
   copyRecursive(path.join(ROOT, 'proj', 'static'), path.join(outDir, 'proj', 'static'));
 
   // Render generated files
-  const indexHtml = renderIndexHtml(profile, settings, publishedPapers);
+  const indexHtml = renderIndexHtml(profile, settings, publishedPapers, customNewsItems);
   const projectsDataJs = renderProjectsDataJs(profile, settings, publishedPapers);
 
   fs.writeFileSync(path.join(outDir, 'index.html'), indexHtml, 'utf8');
