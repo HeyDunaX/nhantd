@@ -12,6 +12,19 @@
   "institution_name": "Posts and Telecommunications Institute of Technology (PTIT)",
   "institution_url": "https://ptit.edu.vn/",
   "bio_second_paragraph": "My research focuses on neural machine translation for morphologically rich languages, low-resource languages, and ethnic minority languages.",
+  "featured_initiative": {
+    "enabled": true,
+    "nav_label": "LacViet",
+    "nav_icon": "vn-flag",
+    "kicker": "Featured Open Community Dataset",
+    "title": "LacViet-MT: Multilingual Parallel Corpus for Vietnamese Ethnic Languages",
+    "description": "102,263 open, script-aware, leakage-free pairs across 7 Vietnamese ethnic languages (Tày, Ê-đê, Hrê, Chăm Latin & Akhar Thrah, Khmer, H'Mông, Thái Đen). Built automatically — welcoming native-speaker evaluation & community contributions.",
+    "page_url": "./proj/lacviet.html",
+    "cta_label": "Explore Story →",
+    "secondary_label": "Hugging Face",
+    "secondary_url": "https://huggingface.co/datasets/HeyDunaX/LacViet-MT",
+    "artifact_description": "An open, deterministic, script-aware multilingual parallel corpus (102,263 open pairs across 7 languages and 4 scripts, plus 181,450 reproducible-only pairs) welcoming native-speaker review and community contributions."
+  },
   "social_links": [
     {
       "label": "Google Scholar",

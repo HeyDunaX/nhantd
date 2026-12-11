@@ -1,3 +1,10 @@
 {
-  "items": []
+  "items": [
+    {
+      "published": true,
+      "date": "DEC 2026",
+      "sort_order": 202612,
+      "content": "Released [**LacViet-MT**](./proj/lacviet.html) — an open community parallel corpus of **102,263** pairs across 7 Vietnamese ethnic languages & 4 scripts on [Hugging Face](https://huggingface.co/datasets/HeyDunaX/LacViet-MT), inviting native-speaker evaluation and community contributions."
+    }
+  ]
 }

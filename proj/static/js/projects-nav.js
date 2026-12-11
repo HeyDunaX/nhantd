@@ -34,6 +34,20 @@
 
     const FALLBACK_PROJECTS = [
         {
+            id: 'lacviet',
+            title: 'LacViet',
+            subtitle: 'Open Multilingual Parallel Corpus for Vietnamese Ethnic Languages',
+            venue: 'Open Dataset',
+            year: 2026,
+            tier: 'community',
+            href: './lacviet.html',
+            icon: 'vn-flag',
+            featured: true,
+            pinnedAlways: true,
+            highlight: true,
+            hidden: false,
+        },
+        {
             id: 'morphel',
             title: 'MorpheL',
             subtitle: 'Morphology-Aware Tokenizer Adaptation under Constrained Fine-Tuning',
@@ -67,6 +81,8 @@
 
     const HOME_ICON =
         '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.8 12 3l9 7.8v9.2a1 1 0 0 1-1 1h-5.5v-6h-5v6H4a1 1 0 0 1-1-1v-9.2Zm2 1v7.2h2.5v-6h9v6H19v-7.2l-7-6.07L5 11.8Z"/></svg>';
+    const VN_FLAG_ICON =
+        '<svg class="proj-nav-flag" viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" rx="2.5" fill="#da251d"/><polygon fill="#ffcd00" points="15,4.2 16.38,8.45 20.85,8.45 17.23,11.08 18.62,15.33 15,12.7 11.38,15.33 12.77,11.08 9.15,8.45 13.62,8.45"/></svg>';
     const CHEVRON_ICON =
         '<svg class="proj-nav-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>';
     const SUN_ICON =
@@ -83,6 +99,11 @@
             .replace(/'/g, '&#39;');
     }
 
+    function renderProjectIcon(project) {
+        if (project && project.icon === 'vn-flag') return VN_FLAG_ICON;
+        return '';
+    }
+
     function getVisibleProjects(projectsList, config) {
         const list = (projectsList || PROJECTS).filter(function (p) {
             return p && !p.hidden;
@@ -95,16 +116,18 @@
         const filtered =
             cfg.autoHideLowerTiersWhenAStarExists && hasAStar
                 ? list.filter(function (p) {
-                      return normalizeTier(p.tier) === 'a-star';
+                      return normalizeTier(p.tier) === 'a-star' || Boolean(p.pinnedAlways);
                   })
                 : list.slice();
 
-        // Keep featured projects first, then newest year first, preserving input order on ties.
+        // Keep permanently pinned items first, then featured, then newest year first.
         return filtered
             .map(function (item, idx) {
                 return { item: item, idx: idx };
             })
             .sort(function (a, b) {
+                const pinDiff = (b.item.pinnedAlways ? 1 : 0) - (a.item.pinnedAlways ? 1 : 0);
+                if (pinDiff !== 0) return pinDiff;
                 const featDiff = (b.item.featured ? 1 : 0) - (a.item.featured ? 1 : 0);
                 if (featDiff !== 0) return featDiff;
                 const yearDiff = (b.item.year || 0) - (a.item.year || 0);
@@ -116,11 +139,19 @@
             });
     }
 
-    function getTargetPinnedCount(totalCount, viewportWidth) {
+    function getTargetPinnedCount(visibleProjects, viewportWidth) {
+        const totalCount = visibleProjects.length;
         if (totalCount <= 1) return totalCount;
-        if (viewportWidth <= 640) return 0; // Compact single switcher pill on mobile
-        if (viewportWidth <= 1023) return Math.min(PROJECT_NAV_CONFIG.maxPinnedTablet, totalCount);
-        return Math.min(PROJECT_NAV_CONFIG.maxPinnedDesktop, totalCount);
+        const alwaysPinnedCount = visibleProjects.filter(function (p) {
+            return Boolean(p.pinnedAlways);
+        }).length;
+        if (viewportWidth <= 640) {
+            return Math.min(alwaysPinnedCount, 1); // Keep hero pinned community item visible beside compact More button
+        }
+        if (viewportWidth <= 1023) {
+            return Math.min(Math.max(PROJECT_NAV_CONFIG.maxPinnedTablet, alwaysPinnedCount), totalCount);
+        }
+        return Math.min(Math.max(PROJECT_NAV_CONFIG.maxPinnedDesktop, alwaysPinnedCount), totalCount);
     }
 
     function selectPinnedProjects(visibleProjects, pinnedCount, currentId) {
@@ -196,6 +227,7 @@
                 return (
                     '<a class="proj-nav-item' +
                     (isActive ? ' is-active' : '') +
+                    (p.highlight ? ' is-highlighted' : '') +
                     '" href="' +
                     escapeHtml(p.href) +
                     '"' +
@@ -203,8 +235,10 @@
                     '>' +
                     '<div class="proj-nav-item-top">' +
                     '<span class="proj-nav-item-title">' +
+                    renderProjectIcon(p) +
+                    '<span>' +
                     escapeHtml(p.title) +
-                    '</span>' +
+                    '</span></span>' +
                     venueHtml +
                     '</div>' +
                     subHtml +
@@ -228,13 +262,16 @@
                 return (
                     '<a class="proj-nav-link' +
                     (isActive ? ' is-active' : '') +
+                    (p.highlight ? ' is-highlighted' : '') +
                     '" href="' +
                     escapeHtml(p.href) +
                     '" title="' +
                     escapeHtml(p.title + (p.venue ? ' · ' + p.venue : '')) +
                     '"' +
                     (isActive ? ' aria-current="page"' : '') +
-                    '><span class="proj-nav-link-text">' +
+                    '>' +
+                    renderProjectIcon(p) +
+                    '<span class="proj-nav-link-text">' +
                     escapeHtml(p.title) +
                     '</span></a>'
                 );
@@ -423,7 +460,7 @@
                 return;
             }
 
-            let pinnedCount = getTargetPinnedCount(visibleProjects.length, width);
+            let pinnedCount = getTargetPinnedCount(visibleProjects, width);
             listWrap.innerHTML = buildCenterMarkup(visibleProjects, pinnedCount, currentId, isAStarOnly);
 
             // Runtime overflow guard: if pinned items still exceed available center space,

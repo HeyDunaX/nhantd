@@ -300,27 +300,72 @@ function renderIndexHtml(profile, settings, publishedPapers, customNewsItems) {
           .join('\n')
       : '            <p class="empty-state">Publications coming soon.</p>';
 
+  const artifactItems = [];
+  const featuredInit = profile.featured_initiative;
+  if (featuredInit && featuredInit.enabled && featuredInit.artifact_description && String(featuredInit.artifact_description).trim()) {
+    const fLinks = [];
+    if (featuredInit.page_url) {
+      fLinks.push(`[<a href="${escapeHtml(featuredInit.page_url)}">project page</a>]`);
+    }
+    if (featuredInit.secondary_url) {
+      fLinks.push(
+        `[<a href="${escapeHtml(featuredInit.secondary_url)}" target="_blank" rel="noopener">${escapeHtml(featuredInit.secondary_label || 'dataset')}</a>]`
+      );
+    }
+    const fLinksLine = fLinks.length > 0 ? `<br>\n                    ${fLinks.join(' ')}` : '';
+    artifactItems.push(
+      `                <li><b>${escapeHtml(featuredInit.nav_label || 'LacViet')}:</b> ${escapeHtml(featuredInit.artifact_description)}${fLinksLine}</li>`
+    );
+  }
+
   const artifactPapers = publishedPapers.filter(
     (p) => p.artifact_description && String(p.artifact_description).trim()
   );
+  for (const p of artifactPapers) {
+    const links = [];
+    if (p.code_url && String(p.code_url).trim()) {
+      links.push(
+        `[<a href="${escapeHtml(p.code_url)}" target="_blank" rel="noopener">GitHub</a>]`
+      );
+    }
+    if (p.project_page && p.project_page.enabled) {
+      links.push(`[<a href="./proj/${escapeHtml(p.slug)}.html">project website</a>]`);
+    }
+    const linksLine = links.length > 0 ? `<br>\n                    ${links.join(' ')}` : '';
+    artifactItems.push(
+      `                <li><b>${escapeHtml(p.short_title || p.title)}:</b> ${escapeHtml(p.artifact_description)}${linksLine}</li>`
+    );
+  }
   const artifactsHtml =
-    artifactPapers.length > 0
-      ? artifactPapers
-          .map((p) => {
-            const links = [];
-            if (p.code_url && String(p.code_url).trim()) {
-              links.push(
-                `[<a href="${escapeHtml(p.code_url)}" target="_blank" rel="noopener">GitHub</a>]`
-              );
-            }
-            if (p.project_page && p.project_page.enabled) {
-              links.push(`[<a href="./proj/${escapeHtml(p.slug)}.html">project website</a>]`);
-            }
-            const linksLine = links.length > 0 ? `<br>\n                    ${links.join(' ')}` : '';
-            return `                <li><b>${escapeHtml(p.short_title || p.title)}:</b> ${escapeHtml(p.artifact_description)}${linksLine}</li>`;
-          })
-          .join('\n')
+    artifactItems.length > 0
+      ? artifactItems.join('\n')
       : '                <li class="empty-state">Open-source artifacts coming soon.</li>';
+
+  const vnFlagSvg =
+    '<svg class="vn-flag-inline" viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" rx="2.5" fill="#da251d"/><polygon fill="#ffcd00" points="15,4.2 16.38,8.45 20.85,8.45 17.23,11.08 18.62,15.33 15,12.7 11.38,15.33 12.77,11.08 9.15,8.45 13.62,8.45"/></svg>';
+
+  const pinnedNavTabHtml =
+    featuredInit && featuredInit.enabled && featuredInit.page_url
+      ? `\n            <a class="tab-link-featured" href="${escapeHtml(featuredInit.page_url)}" title="${escapeHtml(featuredInit.title || featuredInit.nav_label || '')}">${featuredInit.nav_icon === 'vn-flag' ? vnFlagSvg : ''}<span>${escapeHtml(featuredInit.nav_label || 'LacViet')}</span><span aria-hidden="true">&#8599;</span></a>`
+      : '';
+
+  const featuredSpotlightHtml =
+    featuredInit && featuredInit.enabled && featuredInit.title
+      ? `            <div class="featured-spotlight">
+                <div class="featured-spotlight-body">
+                    <div class="featured-spotlight-kicker">${featuredInit.nav_icon === 'vn-flag' ? vnFlagSvg : ''}<span>${escapeHtml(featuredInit.kicker || 'Featured Community Dataset')}</span></div>
+                    <div class="featured-spotlight-title">${escapeHtml(featuredInit.title)}</div>
+                    <p class="featured-spotlight-desc">${escapeHtml(featuredInit.description || '')}</p>
+                </div>
+                <div class="featured-spotlight-actions">
+                    <a class="featured-spotlight-cta" href="${escapeHtml(featuredInit.page_url || './proj/lacviet.html')}">${escapeHtml(featuredInit.cta_label || 'Explore Story →')}</a>${
+                      featuredInit.secondary_url
+                        ? `\n                    <a class="featured-spotlight-secondary" href="${escapeHtml(featuredInit.secondary_url)}" target="_blank" rel="noopener">${escapeHtml(featuredInit.secondary_label || 'Hugging Face')}</a>`
+                        : ''
+                    }
+                </div>
+            </div>\n\n`
+      : '';
 
   const awardsHtml = (profile.awards || [])
     .filter((item) => item && item.title)
@@ -402,11 +447,11 @@ ${socialLinksHtml}
             <button class="tab-btn active" onclick="openTab(event, 'research')">Overview</button>
             <button class="tab-btn" onclick="openTab(event, 'publications')">Publications</button>
             <button class="tab-btn" onclick="openTab(event, 'activities')">Activities</button>
-            <button class="tab-btn" onclick="openTab(event, 'miscellaneous')">Miscellaneous</button>
+            <button class="tab-btn" onclick="openTab(event, 'miscellaneous')">Miscellaneous</button>${pinnedNavTabHtml}
         </nav>
 
         <div id="research" class="tab-content active">
-            <section-title>Research Interests</section-title>
+${featuredSpotlightHtml}            <section-title>Research Interests</section-title>
             <ul>
 ${researchInterestsHtml}
             </ul>
@@ -787,8 +832,27 @@ ${sections.join('\n\n')}
 }
 
 function renderProjectsDataJs(profile, settings, publishedPapers) {
-  const projectEntries = publishedPapers
-    .filter((p) => p.project_page && p.project_page.enabled)
+  const pinnedCustomEntries = (Array.isArray(settings.pinned_projects) ? settings.pinned_projects : [])
+    .filter((p) => p && !p.hidden && p.id && p.href)
+    .map((p) => ({
+      id: String(p.id),
+      title: String(p.title || p.id),
+      subtitle: String(p.subtitle || ''),
+      venue: String(p.venue || ''),
+      year: Number(p.year) || 0,
+      tier: normalizeTier(p.tier || 'community'),
+      href: String(p.href),
+      icon: p.icon ? String(p.icon) : '',
+      featured: p.featured !== false,
+      pinnedAlways: p.pinned_always !== false,
+      highlight: p.highlight !== false,
+      hidden: false,
+    }));
+
+  const pinnedIds = new Set(pinnedCustomEntries.map((p) => p.id));
+
+  const paperEntries = publishedPapers
+    .filter((p) => p.project_page && p.project_page.enabled && !pinnedIds.has(p.slug))
     .map((p) => ({
       id: p.slug,
       title: p.short_title || p.title,
@@ -800,6 +864,8 @@ function renderProjectsDataJs(profile, settings, publishedPapers) {
       featured: Boolean(p.project_page && p.project_page.featured),
       hidden: false,
     }));
+
+  const projectEntries = [...pinnedCustomEntries, ...paperEntries];
 
   const payload = {
     config: {
@@ -873,6 +939,18 @@ function main() {
   for (const paper of projectPapers) {
     const projHtml = renderProjectHtml(paper, profile, settings);
     fs.writeFileSync(path.join(outDir, 'proj', `${paper.slug}.html`), projHtml, 'utf8');
+  }
+
+  // Copy bespoke pinned custom project HTML pages (e.g. proj/lacviet.html) into output
+  const pinnedCustomPages = Array.isArray(settings.pinned_projects) ? settings.pinned_projects : [];
+  for (const customProj of pinnedCustomPages) {
+    if (!customProj || customProj.hidden || !customProj.href) continue;
+    const relHref = String(customProj.href).replace(/^\.\//, '');
+    if (!relHref.endsWith('.html') || relHref.includes('..') || /^https?:\/\//i.test(relHref)) continue;
+    const srcCustom = path.join(ROOT, 'proj', relHref);
+    if (fs.existsSync(srcCustom)) {
+      fs.copyFileSync(srcCustom, path.join(outDir, 'proj', relHref));
+    }
   }
 
   if (syncRoot) {

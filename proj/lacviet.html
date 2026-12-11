@@ -1,0 +1,760 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>LacViet-MT | Open Multilingual Corpus for Vietnamese Ethnic Languages</title>
+    <meta name="description" content="LacViet-MT is an open, script-aware, leakage-free multilingual parallel corpus for Vietnamese ethnic minority languages (102,263 open pairs across 7 languages and 4 scripts), built for community review and collaborative language preservation.">
+    <meta property="og:title" content="LacViet-MT — Vietnamese Ethnic Languages Open Dataset">
+    <meta property="og:description" content="102,263 open parallel pairs across 7 ethnic languages and 4 scripts of Vietnam, welcoming native-speaker evaluation and community contribution.">
+    <meta property="og:image" content="../files/lacviet-banner.png">
+    <link rel="icon" href="../favicon.svg" type="image/svg+xml" sizes="any">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;600&family=Noto+Sans+Cham:wght@400;600&family=Noto+Sans+Khmer:wght@400;600&family=Noto+Sans+Tai+Viet&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="./static/css/project-nav.css">
+    <link rel="stylesheet" href="./static/css/lacviet.css">
+    <script>
+        if (localStorage.getItem('paper-theme') === 'dark') {
+            document.documentElement.setAttribute('data-theme', 'dark');
+        }
+    </script>
+</head>
+<body class="lacviet-page">
+    <div id="project-navbar" data-current-project="lacviet">
+        <header class="proj-nav" role="banner">
+            <nav class="proj-nav-inner" aria-label="Project navigation">
+                <div class="proj-nav-brand">
+                    <a class="proj-nav-home" href="../index.html" aria-label="Back to profile">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.8 12 3l9 7.8v9.2a1 1 0 0 1-1 1h-5.5v-6h-5v6H4a1 1 0 0 1-1-1v-9.2Zm2 1v7.2h2.5v-6h9v6H19v-7.2l-7-6.07L5 11.8Z"/></svg>
+                        <span class="proj-nav-home-label">Nhan Tran</span>
+                    </a>
+                </div>
+                <div class="proj-nav-center">
+                    <div class="proj-nav-list">
+                        <a class="proj-nav-link is-highlighted is-active" href="./lacviet.html" aria-current="page">
+                            <svg class="proj-nav-flag" viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" rx="2.5" fill="#da251d"/><polygon fill="#ffcd00" points="15,4.2 16.38,8.45 20.85,8.45 17.23,11.08 18.62,15.33 15,12.7 11.38,15.33 12.77,11.08 9.15,8.45 13.62,8.45"/></svg>
+                            <span class="proj-nav-link-text">LacViet</span>
+                        </a>
+                    </div>
+                </div>
+                <div class="proj-nav-actions"></div>
+            </nav>
+        </header>
+    </div>
+    <script src="./static/js/projects-data.js"></script>
+    <script src="./static/js/projects-nav.js"></script>
+
+    <main class="lv-main">
+        <!-- ================================================================
+             HERO: GIAY DO / SON MAI + DONG SON BRONZE DRUM + OFFICIAL BANNER
+             ================================================================ -->
+        <section class="lv-hero">
+            <div class="lv-drum-backdrop" data-dongson-drum aria-hidden="true"></div>
+            <div class="lv-drum-backdrop lv-drum-backdrop-left" data-dongson-drum aria-hidden="true"></div>
+
+            <div class="lv-container lv-hero-inner">
+                <div class="lv-hero-topbar">
+                    <div class="lv-eyebrow-pill">
+                        <svg class="lv-flag-svg" viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" rx="2.5" fill="#da251d"/><polygon fill="#ffcd00" points="15,4.2 16.38,8.45 20.85,8.45 17.23,11.08 18.62,15.33 15,12.7 11.38,15.33 12.77,11.08 9.15,8.45 13.62,8.45"/></svg>
+                        <span data-i18n="eyebrow">Community Open Dataset · Vietnamese Ethnic Languages</span>
+                    </div>
+
+                    <div class="lv-lang-switch" role="group" aria-label="Switch page language">
+                        <button type="button" class="lv-lang-btn is-active" data-lang="en" aria-pressed="true">EN</button>
+                        <button type="button" class="lv-lang-btn" data-lang="vi" aria-pressed="false">Tiếng Việt</button>
+                    </div>
+                </div>
+
+                <div class="lv-hero-header">
+                    <h1 class="lv-title">
+                        <span class="lv-title-accent">LacViet</span>-MT
+                    </h1>
+                    <p class="lv-subtitle" data-i18n="subtitle">Multilingual Parallel Corpus for Vietnam&rsquo;s Ethnic Minority Languages</p>
+
+                    <div class="lv-manifesto">
+                        <!-- Lacquer Square Seal Stamp (An Trien Lac Viet) -->
+                        <svg class="lv-seal" viewBox="0 0 64 64" aria-hidden="true">
+                            <rect x="2" y="2" width="60" height="60" rx="6" fill="#8e1e1b" stroke="#d9a74e" stroke-width="2.2"/>
+                            <rect x="7" y="7" width="50" height="50" rx="3" fill="none" stroke="#f4d898" stroke-width="1" stroke-dasharray="3 2"/>
+                            <text x="32" y="29" text-anchor="middle" fill="#fff7e6" font-family="Playfair Display, Georgia, serif" font-size="13" font-weight="700" letter-spacing="1.2">LẠC</text>
+                            <text x="32" y="46" text-anchor="middle" fill="#f4d898" font-family="Playfair Display, Georgia, serif" font-size="12" font-weight="700" letter-spacing="1.2">VIỆT</text>
+                        </svg>
+                        <p class="lv-manifesto-quote" data-i18n="manifesto">&ldquo;Language is not merely text &mdash; it is the living memory of a community.&rdquo;</p>
+                    </div>
+
+                    <div class="lv-cta-row">
+                        <a class="lv-btn lv-btn-primary" href="https://huggingface.co/datasets/HeyDunaX/LacViet-MT" target="_blank" rel="noopener">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14c0 1.66 4.03 3 9 3s9-1.34 9-3V5"/><path d="M3 12c0 1.66 4.03 3 9 3s9-1.34 9-3"/></svg>
+                            <span data-i18n="ctaHf">Explore on Hugging Face</span>
+                        </a>
+                        <a class="lv-btn lv-btn-secondary" href="#languages">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+                            <span data-i18n="ctaExplore">Browse 7 Languages</span>
+                        </a>
+                        <a class="lv-btn lv-btn-secondary" href="#community">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                            <span data-i18n="ctaCommunity">Review &amp; Contribute</span>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="lv-banner-frame">
+                    <div class="lv-banner-inner">
+                        <img src="../files/lacviet-banner.png" alt="LacViet-MT Banner featuring Dong Son bronze drum, terraced highlands, and traditional woven brocade">
+                    </div>
+                </div>
+
+                <div class="lv-stats-grid">
+                    <div class="lv-stat-card">
+                        <div class="lv-stat-value">102,263</div>
+                        <div class="lv-stat-label" data-i18n="statPairsLabel">Open Parallel Pairs</div>
+                        <div class="lv-stat-sub" data-i18n="statPairsSub">69,051 Commercial · 33,212 Non-Commercial</div>
+                    </div>
+                    <div class="lv-stat-card">
+                        <div class="lv-stat-value">7 · 8</div>
+                        <div class="lv-stat-label" data-i18n="statLangLabel">7 Languages · 8 Subsets</div>
+                        <div class="lv-stat-sub" data-i18n="statLangSub">4 Language Families · 4 Writing Systems</div>
+                    </div>
+                    <div class="lv-stat-card">
+                        <div class="lv-stat-value">0</div>
+                        <div class="lv-stat-label" data-i18n="statLeakLabel">Cross-Split Overlaps</div>
+                        <div class="lv-stat-sub" data-i18n="statLeakSub">20,691 duplicates decontaminated · 17 checks</div>
+                    </div>
+                    <div class="lv-stat-card">
+                        <div class="lv-stat-value">+181,450</div>
+                        <div class="lv-stat-label" data-i18n="statReproLabel">Reproducible-Only Pairs</div>
+                        <div class="lv-stat-sub" data-i18n="statReproSub">9 restricted sources via SHA-256 scripts</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Seamless Woven Tho Cam Brocade Divider -->
+        <div class="lv-brocade-strip" aria-hidden="true"></div>
+
+        <!-- ================================================================
+             CHAPTER I: THE STORY & 54 ETHNIC GROUPS HORIZON
+             ================================================================ -->
+        <section class="lv-section lv-section-alt" id="story">
+            <div class="lv-container">
+                <div class="lv-chapter-head lv-reveal">
+                    <div class="lv-chapter-tag" data-i18n="ch1Tag">Chapter I · The Story</div>
+                    <h2 class="lv-chapter-title" data-i18n="ch1Title">A Humble First Step Across Vietnam&rsquo;s Linguistic Mosaic</h2>
+                    <p class="lv-chapter-lead" data-i18n="ch1Lead">Why we united scattered open bilingual resources into a single transparent, script-aware home.</p>
+                </div>
+
+                <div class="lv-story-grid lv-reveal">
+                    <div class="lv-heritage-frame lv-prose">
+                        <svg class="lv-corner lv-corner-tl" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 22V2h20M2 8h6V2M8 14v-4h4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
+                        <svg class="lv-corner lv-corner-tr" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 22V2h20M2 8h6V2M8 14v-4h4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
+                        <svg class="lv-corner lv-corner-bl" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 22V2h20M2 8h6V2M8 14v-4h4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
+                        <svg class="lv-corner lv-corner-br" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 22V2h20M2 8h6V2M8 14v-4h4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
+
+                        <p data-i18n-html="storyP1">Vietnam is home to <strong>54 officially recognized ethnic groups</strong> spanning <strong>five major language families</strong> (Austroasiatic, Austronesian, Kra-Dai, Hmong-Mien, and Sino-Tibetan) and multiple writing systems &mdash; from Latin-based orthographies to living traditional scripts such as Chăm <strong>Akhar Thrah</strong>, <strong>Tai Viet</strong>, and <strong>Khmer</strong>.</p>
+                        <p data-i18n-html="storyP2">While machine translation and LLMs have advanced rapidly for standard Vietnamese (<em>Quốc ngữ</em>), ethnic minority languages remain severely under-resourced and fragmented across separate dictionaries, community repos, and archives. <strong>LacViet-MT</strong> (named after <em>Lạc Việt</em>) is an open community effort to bring verifiable public corpora together cleanly with full provenance and zero synthetic translation.</p>
+                        <p data-i18n-html="storyP3">We want to be deeply honest about scope: <strong>today&rsquo;s release covers 7 open languages (8 subsets)</strong> &mdash; not yet all 54 ethnic groups. Think of LacViet-MT as an open foundation stone laid for researchers, educators, and ethnic communities to verify, grow, and carry forward together.</p>
+                    </div>
+
+                    <aside class="lv-milestone-card">
+                        <div class="lv-milestone-kicker" data-i18n="milestoneKicker">The Long Horizon · 54 Ethnic Groups</div>
+                        <h3 class="lv-milestone-title" data-i18n="milestoneTitle">7 Open Languages Packaged &mdash; 47+ Communities Still Ahead</h3>
+                        <p class="lv-milestone-text" data-i18n="milestoneText">Inspired by cultural preservation initiatives like Đồng Bào Việt Phục, LacViet-MT preserves linguistic heritage in the digital age. Beyond the 7 open languages, 9 additional restricted sources (including Ba Na, Gia Rai, Bru, Mường, Mnông, Pacoh) are documented with reproducible SHA-256 scripts.</p>
+                        <div class="lv-progress-meta">
+                            <span data-i18n="progressLeft">7 open languages packaged</span>
+                            <span data-i18n="progressRight">54 ethnic groups in Vietnam</span>
+                        </div>
+                        <div class="lv-progress-track" role="progressbar" aria-valuenow="7" aria-valuemin="0" aria-valuemax="54" aria-label="7 of 54 ethnic groups represented in open release">
+                            <div class="lv-progress-fill"></div>
+                        </div>
+                        <p class="lv-progress-caption" data-i18n="progressCaption">Every newly reviewed or contributed language pair brings Vietnam&rsquo;s voices closer to digital equity.</p>
+                    </aside>
+                </div>
+
+                <!-- 5 Language Families of Vietnam -->
+                <div class="lv-families-grid lv-reveal">
+                    <div class="lv-family-card">
+                        <span class="lv-family-status" data-i18n="famActive">In Open Release</span>
+                        <h3 class="lv-family-name">Austronesian</h3>
+                        <p class="lv-family-langs">Chăm (Latin &amp; Akhar Thrah), Ê-đê (Rhade)</p>
+                        <div class="lv-family-count">70,247 pairs</div>
+                    </div>
+                    <div class="lv-family-card">
+                        <span class="lv-family-status" data-i18n="famActive">In Open Release</span>
+                        <h3 class="lv-family-name">Kra-Dai</h3>
+                        <p class="lv-family-langs">Tày (Latin), Thái Đen (Tai Viet script)</p>
+                        <div class="lv-family-count">18,338 pairs</div>
+                    </div>
+                    <div class="lv-family-card">
+                        <span class="lv-family-status" data-i18n="famActive">In Open Release</span>
+                        <h3 class="lv-family-name">Austroasiatic</h3>
+                        <p class="lv-family-langs">Hrê (Latin), Khmer (Khmer script)</p>
+                        <div class="lv-family-count">13,615 pairs</div>
+                    </div>
+                    <div class="lv-family-card">
+                        <span class="lv-family-status" data-i18n="famActive">In Open Release</span>
+                        <h3 class="lv-family-name">Hmong-Mien</h3>
+                        <p class="lv-family-langs">H&rsquo;Mông (Chuanqiandian Latin, zero-shot)</p>
+                        <div class="lv-family-count">63 pairs</div>
+                    </div>
+                    <div class="lv-family-card is-seeking">
+                        <span class="lv-family-status" data-i18n="famSeeking">Seeking Contributors</span>
+                        <h3 class="lv-family-name">Sino-Tibetan</h3>
+                        <p class="lv-family-langs" data-i18n="famSinoDesc">Hà Nhì, La Hủ, Lô Lô, Hoa, Phù Lá, Cống, Si La &mdash; open invitation for community datasets</p>
+                        <div class="lv-family-count" data-i18n="famSinoCount">0 open pairs yet</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================================================================
+             CHAPTER II: RADICAL TRANSPARENCY & AUTOMATION NOTICE
+             ================================================================ -->
+        <section class="lv-section" id="transparency">
+            <div class="lv-container">
+                <div class="lv-chapter-head lv-reveal">
+                    <div class="lv-chapter-tag" data-i18n="ch2Tag">Chapter II · Radical Transparency</div>
+                    <h2 class="lv-chapter-title" data-i18n="ch2Title">Built Automatically &mdash; Now Waiting for Native Voices</h2>
+                    <p class="lv-chapter-lead" data-i18n="ch2Lead">Honest science means being upfront about what automation can verify and where human community wisdom is irreplaceable.</p>
+                </div>
+
+                <div class="lv-heritage-frame lv-transparency-banner lv-reveal">
+                    <div class="lv-transparency-grid">
+                        <div class="lv-prose">
+                            <span class="lv-badge-honest" data-i18n="honestBadge">Transparency Notice</span>
+                            <h3 style="margin: 0 0 0.75rem; font-family: var(--lv-display); font-size: 1.42rem; line-height: 1.28;" data-i18n="honestTitle">Automated pipeline, zero LLM synthesis &mdash; human review still needed</h3>
+                            <p data-i18n-html="honestP1">LacViet-MT was assembled through a <strong>strictly deterministic, automated pipeline</strong>: crawling public sources, Unicode &amp; script normalization, whole-document then sentence alignment, rule-based filtering, and global cross-lingual decontamination. Not a single sentence was generated by an LLM.</p>
+                            <p data-i18n-html="honestP2">While automated checks and a stratified audit confirmed high alignment consistency, <strong>automation cannot replace native speakers and local linguists</strong>. Dialectal nuances, orthography preferences, and dictionary-vs-conversational phrasing (e.g., ~93% lexicon glosses in Chăm, ~70% dictionary/illustrative entries in Tày, KH-Standard in open Khmer) need local eyes to refine.</p>
+                        </div>
+
+                        <ol class="lv-pipeline-list">
+                            <li class="lv-pipeline-item">
+                                <span class="lv-pipeline-num">1</span>
+                                <span data-i18n-html="pipe1"><strong>Deterministic Ingestion &amp; Provenance:</strong> Every row preserves exact <code>source_id</code>, <code>source_url</code>, <code>license_spdx</code>, and <code>doc_id</code>.</span>
+                            </li>
+                            <li class="lv-pipeline-item">
+                                <span class="lv-pipeline-num">2</span>
+                                <span data-i18n-html="pipe2"><strong>Script-Aware Normalization:</strong> Keeps Chăm Akhar Thrah, Tai Viet, and Khmer intact without destructive transliteration.</span>
+                            </li>
+                            <li class="lv-pipeline-item">
+                                <span class="lv-pipeline-num">3</span>
+                                <span data-i18n-html="pipe3"><strong>Zero-Leakage Splitting:</strong> Whole-document atomic splits + synchronized cross-script splits + global target decontamination (<code>20,691</code> overlaps removed).</span>
+                            </li>
+                            <li class="lv-pipeline-item">
+                                <span class="lv-pipeline-num">4</span>
+                                <span data-i18n-html="pipe4"><strong>Open for Native Audit:</strong> Community flags and corrections directly shape future verified releases.</span>
+                            </li>
+                        </ol>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <div class="lv-brocade-strip lv-brocade-thin" aria-hidden="true"></div>
+
+        <!-- ================================================================
+             CHAPTER III: LIVING LANGUAGES & AUTHENTIC CORPUS EXPLORER
+             ================================================================ -->
+        <section class="lv-section lv-section-alt" id="languages">
+            <div class="lv-container">
+                <div class="lv-chapter-head lv-reveal">
+                    <div class="lv-chapter-tag" data-i18n="ch3Tag">Chapter III · Living Voices &amp; Scripts</div>
+                    <h2 class="lv-chapter-title" data-i18n="ch3Title">Explore the 7 Languages &amp; 4 Writing Systems</h2>
+                    <p class="lv-chapter-lead" data-i18n="ch3Lead">Filter by language family or non-Latin script. Every card features an authentic sample directly from the LacViet-MT test splits.</p>
+                </div>
+
+                <div class="lv-filter-bar lv-reveal" role="group" aria-label="Filter languages by family or script">
+                    <button type="button" class="lv-filter-btn is-active" data-filter="all" data-i18n="fAll">All Subsets (8)</button>
+                    <button type="button" class="lv-filter-btn" data-filter="austronesian" data-i18n="fAustronesian">Austronesian (3)</button>
+                    <button type="button" class="lv-filter-btn" data-filter="kra-dai" data-i18n="fKraDai">Kra-Dai (2)</button>
+                    <button type="button" class="lv-filter-btn" data-filter="austroasiatic" data-i18n="fAustroasiatic">Austroasiatic (2)</button>
+                    <button type="button" class="lv-filter-btn" data-filter="hmong-mien" data-i18n="fHmongMien">Hmong-Mien (1)</button>
+                    <button type="button" class="lv-filter-btn" data-filter="non-latin" data-i18n="fNonLatin">Non-Latin Scripts (3)</button>
+                </div>
+
+                <div class="lv-lang-grid lv-reveal">
+                    <!-- 1. Cham Latin -->
+                    <article class="lv-lang-card" data-family="austronesian" data-nonlatin="false">
+                        <div class="lv-lang-head">
+                            <div>
+                                <h3 class="lv-lang-name">Chăm (Latin / Rumi)</h3>
+                                <div class="lv-lang-meta">
+                                    <span class="lv-pill lv-pill-code">cham_latin-vi</span>
+                                    <span class="lv-pill lv-pill-code">ISO: cjm</span>
+                                    <span class="lv-pill">Austronesian</span>
+                                    <span class="lv-pill lv-pill-license">CC-BY-4.0</span>
+                                </div>
+                            </div>
+                            <div class="lv-lang-total">
+                                <span class="lv-lang-num">30,317</span>
+                                <span class="lv-lang-unit">pairs</span>
+                            </div>
+                        </div>
+                        <p class="lv-lang-desc">South Central Coast (Ninh Thuận &amp; Bình Thuận). Synchronized split with Akhar Thrah; combines Eastern Chăm dictionary glosses and illustrative examples.</p>
+                        <div class="lv-split-bar" aria-hidden="true">
+                            <div class="lv-split-train" style="width: 84.3%"></div>
+                            <div class="lv-split-val" style="width: 7.7%"></div>
+                            <div class="lv-split-test" style="width: 8%"></div>
+                        </div>
+                        <div class="lv-split-legend">
+                            <span>Train: 25,556</span><span>Val: 2,332</span><span>Test: 2,429</span>
+                        </div>
+                        <div class="lv-sample-box">
+                            <div class="lv-sample-tag" data-i18n="sampleLabel">Authentic Corpus Sample</div>
+                            <p class="lv-sample-src">paran raglai nan sa paran takik dalam aia Biet Nam</p>
+                            <p class="lv-sample-vi">VI: &ldquo;dân tộc Raglai là một dân tộc thiểu số trong nước Việt Nam&rdquo;</p>
+                        </div>
+                    </article>
+
+                    <!-- 2. Cham Akhar Thrah -->
+                    <article class="lv-lang-card" data-family="austronesian" data-nonlatin="true">
+                        <div class="lv-lang-head">
+                            <div>
+                                <h3 class="lv-lang-name">Chăm (Akhar Thrah)</h3>
+                                <div class="lv-lang-meta">
+                                    <span class="lv-pill lv-pill-code">cham_akhar-vi</span>
+                                    <span class="lv-pill lv-pill-script">Non-Latin: Cham</span>
+                                    <span class="lv-pill">Austronesian</span>
+                                    <span class="lv-pill lv-pill-license">CC-BY-4.0</span>
+                                </div>
+                            </div>
+                            <div class="lv-lang-total">
+                                <span class="lv-lang-num">25,004</span>
+                                <span class="lv-lang-unit">pairs</span>
+                            </div>
+                        </div>
+                        <p class="lv-lang-desc">Traditional Brahmic-derived Chăm script preserved in full Unicode without lossy Romanization, enabling true cross-script NMT research.</p>
+                        <div class="lv-split-bar" aria-hidden="true">
+                            <div class="lv-split-train" style="width: 81.3%"></div>
+                            <div class="lv-split-val" style="width: 9%"></div>
+                            <div class="lv-split-test" style="width: 9.7%"></div>
+                        </div>
+                        <div class="lv-split-legend">
+                            <span>Train: 20,330</span><span>Val: 2,254</span><span>Test: 2,420</span>
+                        </div>
+                        <div class="lv-sample-box">
+                            <div class="lv-sample-tag" data-i18n="sampleLabel">Authentic Corpus Sample</div>
+                            <p class="lv-sample-src script-cham">ꨋꩇ ꨨꨟꨭꩩ ꨤꨪꨠ ꨚꨵꨭꩍ ꨚꨎꨰꩍ</p>
+                            <p class="lv-sample-vi">VI: &ldquo;làm ruộng 50 giạ giống&rdquo;</p>
+                        </div>
+                    </article>
+
+                    <!-- 3. Tay -->
+                    <article class="lv-lang-card" data-family="kra-dai" data-nonlatin="false">
+                        <div class="lv-lang-head">
+                            <div>
+                                <h3 class="lv-lang-name">Tày</h3>
+                                <div class="lv-lang-meta">
+                                    <span class="lv-pill lv-pill-code">tay-vi</span>
+                                    <span class="lv-pill lv-pill-code">ISO: tyz</span>
+                                    <span class="lv-pill">Kra-Dai</span>
+                                    <span class="lv-pill lv-pill-license">CC-BY-NC-4.0</span>
+                                </div>
+                            </div>
+                            <div class="lv-lang-total">
+                                <span class="lv-lang-num">18,286</span>
+                                <span class="lv-lang-unit">pairs</span>
+                            </div>
+                        </div>
+                        <p class="lv-lang-desc">Northeast Highlands (Việt Bắc). Compiled in collaboration with native Tày teachers, blending everyday sentences, folk proverbs, and dictionary entries.</p>
+                        <div class="lv-split-bar" aria-hidden="true">
+                            <div class="lv-split-train" style="width: 75.7%"></div>
+                            <div class="lv-split-val" style="width: 11%"></div>
+                            <div class="lv-split-test" style="width: 13.3%"></div>
+                        </div>
+                        <div class="lv-split-legend">
+                            <span>Train: 13,851</span><span>Val: 2,013</span><span>Test: 2,422</span>
+                        </div>
+                        <div class="lv-sample-box">
+                            <div class="lv-sample-tag" data-i18n="sampleLabel">Authentic Corpus Sample</div>
+                            <p class="lv-sample-src">Lỉn đá cầu, lỉn trốn tìm, lỉn đánh quay</p>
+                            <p class="lv-sample-vi">VI: &ldquo;Chơi đá cầu, chơi trốn tìm, chơi đánh quay&rdquo;</p>
+                        </div>
+                    </article>
+
+                    <!-- 4. Ede / Rhade -->
+                    <article class="lv-lang-card" data-family="austronesian" data-nonlatin="false">
+                        <div class="lv-lang-head">
+                            <div>
+                                <h3 class="lv-lang-name">Ê-đê (Rhade)</h3>
+                                <div class="lv-lang-meta">
+                                    <span class="lv-pill lv-pill-code">ede-vi</span>
+                                    <span class="lv-pill lv-pill-code">ISO: rad</span>
+                                    <span class="lv-pill">Austronesian</span>
+                                    <span class="lv-pill lv-pill-license">CC-BY-NC-4.0</span>
+                                </div>
+                            </div>
+                            <div class="lv-lang-total">
+                                <span class="lv-lang-num">14,926</span>
+                                <span class="lv-lang-unit">pairs</span>
+                            </div>
+                        </div>
+                        <p class="lv-lang-desc">Central Highlands (Đắk Lắk). Rich sentence-level parallel data (~71% full sentences) preserving upstream train/validation/test splits cleanly.</p>
+                        <div class="lv-split-bar" aria-hidden="true">
+                            <div class="lv-split-train" style="width: 87.4%"></div>
+                            <div class="lv-split-val" style="width: 6.1%"></div>
+                            <div class="lv-split-test" style="width: 6.5%"></div>
+                        </div>
+                        <div class="lv-split-legend">
+                            <span>Train: 13,051</span><span>Val: 903</span><span>Test: 972</span>
+                        </div>
+                        <div class="lv-sample-box">
+                            <div class="lv-sample-tag" data-i18n="sampleLabel">Authentic Corpus Sample</div>
+                            <p class="lv-sample-src">Tet kuall hôt bah chông knăng</p>
+                            <p class="lv-sample-vi">VI: &ldquo;Chim kéc kêu từ ngọn cây knăng&rdquo;</p>
+                        </div>
+                    </article>
+
+                    <!-- 5. Hre -->
+                    <article class="lv-lang-card" data-family="austroasiatic" data-nonlatin="false">
+                        <div class="lv-lang-head">
+                            <div>
+                                <h3 class="lv-lang-name">Hrê</h3>
+                                <div class="lv-lang-meta">
+                                    <span class="lv-pill lv-pill-code">hre-vi</span>
+                                    <span class="lv-pill lv-pill-code">ISO: hre</span>
+                                    <span class="lv-pill">Austroasiatic</span>
+                                    <span class="lv-pill lv-pill-license">CC-BY-SA-4.0</span>
+                                </div>
+                            </div>
+                            <div class="lv-lang-total">
+                                <span class="lv-lang-num">13,312</span>
+                                <span class="lv-lang-unit">pairs</span>
+                            </div>
+                        </div>
+                        <p class="lv-lang-desc">Central Vietnam (Quảng Ngãi). High-integrity full-sentence corpus (99.7% sentences) aligned by book and verse from open CC-BY-SA texts.</p>
+                        <div class="lv-split-bar" aria-hidden="true">
+                            <div class="lv-split-train" style="width: 76.6%"></div>
+                            <div class="lv-split-val" style="width: 10.7%"></div>
+                            <div class="lv-split-test" style="width: 12.7%"></div>
+                        </div>
+                        <div class="lv-split-legend">
+                            <span>Train: 10,198</span><span>Val: 1,422</span><span>Test: 1,692</span>
+                        </div>
+                        <div class="lv-sample-box">
+                            <div class="lv-sample-tag" data-i18n="sampleLabel">Authentic Corpus Sample</div>
+                            <p class="lv-sample-src">Kan qngah xam kan clam wìa ka jah taqmùt ka dabau?</p>
+                            <p class="lv-sample-vi">VI: &ldquo;Sự sáng với sự tối có thông đồng nhau được chăng?&rdquo;</p>
+                        </div>
+                    </article>
+
+                    <!-- 6. Khmer -->
+                    <article class="lv-lang-card" data-family="austroasiatic" data-nonlatin="true">
+                        <div class="lv-lang-head">
+                            <div>
+                                <h3 class="lv-lang-name">Khmer</h3>
+                                <div class="lv-lang-meta">
+                                    <span class="lv-pill lv-pill-code">khmer-vi</span>
+                                    <span class="lv-pill lv-pill-script">Non-Latin: Khmer</span>
+                                    <span class="lv-pill">Austroasiatic</span>
+                                    <span class="lv-pill lv-pill-license">CC-BY / SA / UDHR</span>
+                                </div>
+                            </div>
+                            <div class="lv-lang-total">
+                                <span class="lv-lang-num">303</span>
+                                <span class="lv-lang-unit">zero-shot test</span>
+                            </div>
+                        </div>
+                        <p class="lv-lang-desc">Zero-shot evaluation set combining Wikimedia, Tatoeba, and UDHR (KH-Standard). Southern Vietnamese Khmer news lives in <code>reproducible_only/</code>.</p>
+                        <div class="lv-split-bar" aria-hidden="true">
+                            <div class="lv-split-test" style="width: 100%"></div>
+                        </div>
+                        <div class="lv-split-legend">
+                            <span>Train: 0</span><span>Val: 0</span><span>Test (Zero-Shot): 303</span>
+                        </div>
+                        <div class="lv-sample-box">
+                            <div class="lv-sample-tag" data-i18n="sampleLabel">Authentic Corpus Sample</div>
+                            <p class="lv-sample-src script-khmer">រីករាយ​ណាស់​ដែល​បាន​ជួប​អ្នក ។</p>
+                            <p class="lv-sample-vi">VI: &ldquo;Hân hạnh được gặp bạn.&rdquo;</p>
+                        </div>
+                    </article>
+
+                    <!-- 7. Hmong -->
+                    <article class="lv-lang-card" data-family="hmong-mien" data-nonlatin="false">
+                        <div class="lv-lang-head">
+                            <div>
+                                <h3 class="lv-lang-name">H&rsquo;Mông</h3>
+                                <div class="lv-lang-meta">
+                                    <span class="lv-pill lv-pill-code">hmong-vi</span>
+                                    <span class="lv-pill lv-pill-code">ISO: hnj</span>
+                                    <span class="lv-pill">Hmong-Mien</span>
+                                    <span class="lv-pill lv-pill-license">Unicode-UDHR</span>
+                                </div>
+                            </div>
+                            <div class="lv-lang-total">
+                                <span class="lv-lang-num">63</span>
+                                <span class="lv-lang-unit">zero-shot test</span>
+                            </div>
+                        </div>
+                        <p class="lv-lang-desc">Civic/legal UDHR evaluation benchmark in Chuanqiandian Romanized orthography. We warmly welcome native Vietnamese H&rsquo;Mông (VN-1961 / RPA) contributors.</p>
+                        <div class="lv-split-bar" aria-hidden="true">
+                            <div class="lv-split-test" style="width: 100%"></div>
+                        </div>
+                        <div class="lv-split-legend">
+                            <span>Train: 0</span><span>Val: 0</span><span>Test (Zero-Shot): 63</span>
+                        </div>
+                        <div class="lv-sample-box">
+                            <div class="lv-sample-tag" data-i18n="sampleLabel">Authentic Corpus Sample</div>
+                            <p class="lv-sample-src">Lenx lenx muax ndos xangd sheuf ged jait baod fuf, guas caob drous zhangd dlot rel tab buad zhuak nad.</p>
+                            <p class="lv-sample-vi">VI: &ldquo;Mọi người đều được pháp luật bảo vệ chống lại những hành vi can thiệp hoặc xâm phạm như vậy.&rdquo;</p>
+                        </div>
+                    </article>
+
+                    <!-- 8. Thai Den -->
+                    <article class="lv-lang-card" data-family="kra-dai" data-nonlatin="true">
+                        <div class="lv-lang-head">
+                            <div>
+                                <h3 class="lv-lang-name">Thái Đen (Tai Dam)</h3>
+                                <div class="lv-lang-meta">
+                                    <span class="lv-pill lv-pill-code">thai_den-vi</span>
+                                    <span class="lv-pill lv-pill-script">Non-Latin: Tai Viet</span>
+                                    <span class="lv-pill">Kra-Dai</span>
+                                    <span class="lv-pill lv-pill-license">Unicode-UDHR</span>
+                                </div>
+                            </div>
+                            <div class="lv-lang-total">
+                                <span class="lv-lang-num">52</span>
+                                <span class="lv-lang-unit">zero-shot test</span>
+                            </div>
+                        </div>
+                        <p class="lv-lang-desc">Northwest Vietnam (Sơn La, Điện Biên). Traditional Tai Viet script preserved in Unicode as a rare non-Latin zero-shot evaluation suite.</p>
+                        <div class="lv-split-bar" aria-hidden="true">
+                            <div class="lv-split-test" style="width: 100%"></div>
+                        </div>
+                        <div class="lv-split-legend">
+                            <span>Train: 0</span><span>Val: 0</span><span>Test (Zero-Shot): 52</span>
+                        </div>
+                        <div class="lv-sample-box">
+                            <div class="lv-sample-tag" data-i18n="sampleLabel">Authentic Corpus Sample</div>
+                            <p class="lv-sample-src script-taiviet">ꪋꪴ ꫛ ꪝꪮꪣ ꪣꪲ ꪁꪫꪸꪙ ꪼꪒ ꪹꪄꪱ ꪹꪤꪸꪒ ꪕꪮꪥ ꪶꪢꪒ ꪹꪤꪸꪒ ꪀꪲꪙ ꪘꪰꪉ ꪀꪺꪉ ꪙꪾ ꪒꪲꪙ ꪚꪱꪙ ꪹꪣꪉ ꪹꪊꪱ ꪼꪒ ꪹꪋꪷꪉ ꪝꪸꪉ.</p>
+                            <p class="lv-sample-vi">VI: &ldquo;Mọi người đều có quyền được hưởng các dịch vụ công cộng của đất nước mình một cách bình đẳng.&rdquo;</p>
+                        </div>
+                    </article>
+                </div>
+
+                <!-- Multiway Parallel UDHR Side-by-Side Explorer -->
+                <div class="lv-multiway-card lv-reveal">
+                    <div class="lv-multiway-top">
+                        <div>
+                            <h3 style="margin: 0 0 0.25rem; font-family: var(--lv-display); font-size: 1.3rem;" data-i18n="multiTitle">Multi-Way Parallel Evaluation (multiway_eval)</h3>
+                            <p style="margin: 0; font-size: 0.88rem; color: var(--lv-ink-muted);" data-i18n="multiSub">44 complete FLORES-style four-way parallel UDHR rows comparing Vietnamese, Khmer, H&rsquo;Mông, and Thái Đen side-by-side.</p>
+                        </div>
+                        <div class="lv-multiway-tabs" role="group" aria-label="Switch multi-way parallel sample">
+                            <button type="button" class="lv-multiway-btn is-active">Article 15</button>
+                            <button type="button" class="lv-multiway-btn">Article 16</button>
+                        </div>
+                    </div>
+
+                    <div class="lv-multiway-grid">
+                        <div class="lv-multiway-cell">
+                            <div class="lv-multiway-lang">Tiếng Việt (vi)</div>
+                            <div id="mw-vi"></div>
+                        </div>
+                        <div class="lv-multiway-cell">
+                            <div class="lv-multiway-lang">Khmer (khm · Khmer script)</div>
+                            <div id="mw-khmer" class="script-khmer"></div>
+                        </div>
+                        <div class="lv-multiway-cell">
+                            <div class="lv-multiway-lang">H&rsquo;Mông (hnj · Latin)</div>
+                            <div id="mw-hmong"></div>
+                        </div>
+                        <div class="lv-multiway-cell">
+                            <div class="lv-multiway-lang">Thái Đen (blt · Tai Viet script)</div>
+                            <div id="mw-thaiden" class="script-taiviet"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================================================================
+             CHAPTER IV: OPEN DATA ETHICS & UPSTREAM ATTRIBUTION
+             ================================================================ -->
+        <section class="lv-section" id="attribution">
+            <div class="lv-container">
+                <div class="lv-chapter-head lv-reveal">
+                    <div class="lv-chapter-tag" data-i18n="ch4Tag">Chapter IV · Data Ethics &amp; Gratitude</div>
+                    <h2 class="lv-chapter-title" data-i18n="ch4Title">Standing on the Shoulders of Open Contributors</h2>
+                    <p class="lv-chapter-lead" data-i18n="ch4Lead">Every record honors its original creators and enforces strict license boundaries &mdash; restricted data is never redistributed without permission.</p>
+                </div>
+
+                <div class="lv-license-tiers lv-reveal">
+                    <div class="lv-tier-card">
+                        <h3 data-i18n="tierCommTitle">Open Commercial</h3>
+                        <div class="lv-tier-num">69,051 pairs</div>
+                        <p data-i18n-html="tierCommDesc">CC-BY-4.0, CC-BY-SA-4.0/3.0, CC-BY-2.0-FR, and Unicode UDHR Public. Filter <code>license_tier == "open_commercial"</code> for commercial products.</p>
+                    </div>
+                    <div class="lv-tier-card">
+                        <h3 data-i18n="tierNcTitle">Open Non-Commercial</h3>
+                        <div class="lv-tier-num">33,212 pairs</div>
+                        <p data-i18n="tierNcDesc">CC-BY-NC-4.0 corpora for Tày (collected with native Tày teachers) and Ê-đê (NIRVLab). Open for academic &amp; community preservation.</p>
+                    </div>
+                    <div class="lv-tier-card">
+                        <h3 data-i18n="tierReproTitle">Reproducible-Only (Excluded)</h3>
+                        <div class="lv-tier-num">+181,450 pairs</div>
+                        <p data-i18n="tierReproDesc">9 copyrighted or restricted sources (TTXVN Southern Khmer, VOV4, Wycliffe eBibles, Ba Na, Gia Rai, Bru, Mường...) tracked only via SHA-256 scripts &mdash; zero restricted text in Parquet.</p>
+                    </div>
+                </div>
+
+                <div class="lv-table-wrap lv-reveal">
+                    <table class="lv-table">
+                        <thead>
+                            <tr>
+                                <th data-i18n="thSource">Upstream Creator &amp; Source</th>
+                                <th data-i18n="thSubset">Subset(s)</th>
+                                <th data-i18n="thLicense">License</th>
+                                <th class="lv-num-col" data-i18n="thPairs">Pairs</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><a href="https://huggingface.co/datasets/DiepLuu/cham-viet-dictionary" target="_blank" rel="noopener">DiepLuu (Eastern Chăm–Vietnamese Dictionary)</a></td>
+                                <td><code>cham_latin-vi</code>, <code>cham_akhar-vi</code></td>
+                                <td><code>CC-BY-4.0</code></td>
+                                <td class="lv-num-col">55,321</td>
+                            </tr>
+                            <tr>
+                                <td><a href="https://huggingface.co/datasets/HeyDunaX/tay-vietnamese-nmt" target="_blank" rel="noopener">HeyDunaX / Nhan D. Tran (with native Tày teachers)</a></td>
+                                <td><code>tay-vi</code></td>
+                                <td><code>CC-BY-NC-4.0</code></td>
+                                <td class="lv-num-col">18,286</td>
+                            </tr>
+                            <tr>
+                                <td><a href="https://huggingface.co/datasets/NIRVLab/rhade-vietnamese-mt" target="_blank" rel="noopener">NIRVLab (Rhade / Ê-đê–Vietnamese MT)</a></td>
+                                <td><code>ede-vi</code></td>
+                                <td><code>CC-BY-NC-4.0</code></td>
+                                <td class="lv-num-col">14,926</td>
+                            </tr>
+                            <tr>
+                                <td><a href="https://ebible.org/Scriptures/hrebt_usfm.zip" target="_blank" rel="noopener">eBible.org (Hrê Baq Thi 2024 &amp; Vietnamese 1934)</a></td>
+                                <td><code>hre-vi</code></td>
+                                <td><code>CC-BY-SA-4.0</code></td>
+                                <td class="lv-num-col">13,312</td>
+                            </tr>
+                            <tr>
+                                <td><a href="https://opus.nlpl.eu/wikimedia.php" target="_blank" rel="noopener">OPUS / University of Helsinki (Wikimedia)</a></td>
+                                <td><code>khmer-vi</code></td>
+                                <td><code>CC-BY-SA-3.0</code></td>
+                                <td class="lv-num-col">220</td>
+                            </tr>
+                            <tr>
+                                <td><a href="https://github.com/unicode-org/udhr" target="_blank" rel="noopener">Unicode Consortium (UDHR in Unicode)</a></td>
+                                <td><code>khmer-vi</code>, <code>hmong-vi</code>, <code>thai_den-vi</code>, <code>multiway_eval</code></td>
+                                <td><code>Unicode-UDHR-Public</code></td>
+                                <td class="lv-num-col">180</td>
+                            </tr>
+                            <tr>
+                                <td><a href="https://opus.nlpl.eu/Tatoeba.php" target="_blank" rel="noopener">OPUS / Tatoeba</a></td>
+                                <td><code>khmer-vi</code></td>
+                                <td><code>CC-BY-2.0-FR</code></td>
+                                <td class="lv-num-col">18</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <div class="lv-brocade-strip lv-brocade-thin" aria-hidden="true"></div>
+
+        <!-- ================================================================
+             CHAPTER V: COMMUNITY CONTRIBUTION & QUICK START
+             ================================================================ -->
+        <section class="lv-section lv-section-alt" id="community">
+            <div class="lv-container">
+                <div class="lv-chapter-head lv-reveal">
+                    <div class="lv-chapter-tag" data-i18n="ch5Tag">Chapter V · Build Together</div>
+                    <h2 class="lv-chapter-title" data-i18n="ch5Title">Join the Community Preservation Effort</h2>
+                    <p class="lv-chapter-lead" data-i18n="ch5Lead">Whether you are a native speaker, ethnic-language teacher, linguist, or ML engineer &mdash; your contribution makes LacViet stronger.</p>
+                </div>
+
+                <div class="lv-community-grid lv-reveal">
+                    <div class="lv-action-card">
+                        <div class="lv-action-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+                        </div>
+                        <h3 data-i18n="act1Title">1. Native-Speaker Review</h3>
+                        <p data-i18n="act1Desc">Spot a mistranslation, archaic spelling, or dialect mismatch in Tày, Ê-đê, Hrê, Chăm, Khmer, H&rsquo;Mông, or Thái Đen? Open a discussion thread on Hugging Face so we can fix and credit you.</p>
+                        <a class="lv-action-link" href="https://huggingface.co/datasets/HeyDunaX/LacViet-MT/discussions" target="_blank" rel="noopener" data-i18n="act1Link">Open Community Discussions &rarr;</a>
+                    </div>
+
+                    <div class="lv-action-card">
+                        <div class="lv-action-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+                        </div>
+                        <h3 data-i18n="act2Title">2. Contribute New Languages</h3>
+                        <p data-i18n="act2Desc">Speak or teach Mường, Ba Na, Gia Rai, Nùng, Dao, Thái, Cơ Tu, or Sino-Tibetan languages? Reach out to collaborate on open-licensed sentences, proverbs, or human evaluation benchmarks.</p>
+                        <a class="lv-action-link" href="mailto:nhantd.rs@gmail.com?subject=LacViet-MT%20Community%20Contribution" data-i18n="act2Link">Collaborate via Email &rarr;</a>
+                    </div>
+
+                    <div class="lv-action-card">
+                        <div class="lv-action-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+                        </div>
+                        <h3 data-i18n="act3Title">3. Research &amp; Benchmark Openly</h3>
+                        <p data-i18n-html="act3Desc">Load any bilingual config, filter full sentences with <code>unit_type == "sentence"</code>, or test zero-shot transfer across non-Latin scripts in 2 lines of Python.</p>
+                        <a class="lv-action-link" href="https://huggingface.co/datasets/HeyDunaX/LacViet-MT" target="_blank" rel="noopener" data-i18n="act3Link">Browse Dataset Card on HF &rarr;</a>
+                    </div>
+                </div>
+
+                <!-- Quick Start + BibTeX -->
+                <div class="lv-code-grid lv-reveal">
+                    <div class="lv-code-card">
+                        <div class="lv-code-head">
+                            <div class="lv-code-tabs" role="tablist">
+                                <button type="button" class="lv-code-tab is-active" data-snippet="multilingual">Multilingual</button>
+                                <button type="button" class="lv-code-tab" data-snippet="commercial">Commercial-Only</button>
+                                <button type="button" class="lv-code-tab" data-snippet="bilingual">Bilingual &amp; Multi-Way</button>
+                            </div>
+                            <button type="button" class="lv-code-copy" data-copy-target="lv-quickstart-code">Copy</button>
+                        </div>
+                        <pre class="lv-code-pre"><code id="lv-quickstart-code">from datasets import load_dataset
+
+# Load all 7 open languages (8 subsets, 102,263 pairs)
+ds = load_dataset("HeyDunaX/LacViet-MT")
+
+# Optional: full sentences only for BLEU / chrF evaluation
+test_sent = ds["test"].filter(lambda x: x["unit_type"] == "sentence")</code></pre>
+                    </div>
+
+                    <div class="lv-code-card">
+                        <div class="lv-code-head">
+                            <span style="font-size: 0.78rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #f4cd7c;">BibTeX Citation</span>
+                            <button type="button" class="lv-code-copy" data-copy-target="lv-bibtex-code">Copy</button>
+                        </div>
+                        <pre class="lv-code-pre"><code id="lv-bibtex-code">@dataset{tran2026lacvietmt,
+  title     = {LacViet-MT: Multilingual Parallel Corpus for Vietnamese Ethnic Languages},
+  author    = {Nhan D. Tran},
+  year      = {2026},
+  publisher = {Hugging Face},
+  url       = {https://huggingface.co/datasets/HeyDunaX/LacViet-MT}
+}</code></pre>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Terraced Highland Silhouette into Footer -->
+        <svg class="lv-terrace-wave" viewBox="0 0 1440 70" preserveAspectRatio="none" aria-hidden="true" style="background: var(--lv-bg-alt);">
+            <path d="M0,45 C220,12 420,58 720,30 C1020,2 1220,48 1440,22 L1440,70 L0,70 Z" fill="rgba(176,124,43,0.22)"/>
+            <path d="M0,55 C280,28 540,66 860,36 C1140,12 1320,50 1440,38 L1440,70 L0,70 Z" fill="#171419"/>
+        </svg>
+        <div class="lv-brocade-strip lv-brocade-thin" aria-hidden="true"></div>
+
+        <footer class="lv-footer">
+            <div class="lv-container">
+                <p class="lv-footer-title">LacViet-MT · Lạc Việt</p>
+                <p class="lv-footer-sub" data-i18n="footerSub">An open community effort preserving Vietnam&rsquo;s ethnic minority languages for future generations.</p>
+                <div class="lv-footer-links">
+                    <a href="https://huggingface.co/datasets/HeyDunaX/LacViet-MT" target="_blank" rel="noopener">Hugging Face Dataset</a>
+                    <a href="https://huggingface.co/datasets/HeyDunaX/LacViet-MT/discussions" target="_blank" rel="noopener">Community Review</a>
+                    <a href="../index.html">Nhan Duy Tran Profile</a>
+                    <a href="../index.html#publications">All Publications</a>
+                </div>
+            </div>
+        </footer>
+    </main>
+
+    <script src="./static/js/lacviet.js"></script>
+</body>
+</html>

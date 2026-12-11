@@ -272,6 +272,45 @@ content:
       - name: bio_second_paragraph
         label: Bio Second Paragraph
         type: text
+      - name: featured_initiative
+        label: Featured Pinned Project / Dataset Spotlight
+        description: Pin a highlighted initiative (like LacViet-MT) on the portfolio navbar, Overview spotlight, and Open-Source Artifacts.
+        type: object
+        fields:
+          - name: enabled
+            label: Show Featured Spotlight & Pinned Nav Tab
+            type: boolean
+            default: true
+          - name: nav_label
+            label: Navbar Tab Label
+            type: string
+          - name: nav_icon
+            label: Icon (vn-flag or blank)
+            type: string
+          - name: kicker
+            label: Spotlight Eyebrow
+            type: string
+          - name: title
+            label: Spotlight Title
+            type: string
+          - name: description
+            label: Spotlight Description
+            type: text
+          - name: page_url
+            label: Project Page URL
+            type: string
+          - name: cta_label
+            label: Primary Button Label
+            type: string
+          - name: secondary_label
+            label: Secondary Link Label
+            type: string
+          - name: secondary_url
+            label: Secondary Link URL
+            type: string
+          - name: artifact_description
+            label: Open-Source Artifact Description (optional)
+            type: text
       - name: social_links
         label: Social Links
         type: object
@@ -395,3 +434,52 @@ content:
         label: My Author Name Variations (Auto-Highlighted)
         type: string
         list: true
+      - name: pinned_projects
+        label: Permanently Pinned Custom Project Pages
+        description: Custom project pages (e.g. LacViet) that stay pinned on the Project Website navbar even after A* papers are added.
+        type: object
+        list:
+          collapsible:
+            collapsed: true
+            summary: "{title} ({venue})"
+        fields:
+          - name: id
+            label: Project ID (matches data-current-project)
+            type: string
+          - name: title
+            label: Navbar Title
+            type: string
+          - name: subtitle
+            label: Dropdown Subtitle
+            type: string
+          - name: venue
+            label: Badge Label
+            type: string
+          - name: year
+            label: Year
+            type: number
+          - name: tier
+            label: Tier
+            type: string
+          - name: href
+            label: Page URL (e.g. ./lacviet.html)
+            type: string
+          - name: icon
+            label: Icon (vn-flag or blank)
+            type: string
+          - name: featured
+            label: Featured
+            type: boolean
+            default: true
+          - name: pinned_always
+            label: Always Pin (Survives A* Auto-Hide)
+            type: boolean
+            default: true
+          - name: highlight
+            label: Highlighted Heritage Pill Style
+            type: boolean
+            default: true
+          - name: hidden
+            label: Hidden
+            type: boolean
+            default: false

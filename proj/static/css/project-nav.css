@@ -141,6 +141,53 @@ html[data-theme="dark"] {
     font-weight: 700;
 }
 
+.proj-nav-flag {
+    width: 1.15rem;
+    height: 0.78rem;
+    border-radius: 2px;
+    flex-shrink: 0;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+}
+
+.proj-nav-link.is-highlighted {
+    color: #8e1e1b;
+    background: linear-gradient(135deg, rgba(182, 131, 53, 0.13), rgba(142, 30, 27, 0.1));
+    border: 1px solid rgba(182, 131, 53, 0.45);
+    font-weight: 700;
+}
+
+.proj-nav-link.is-highlighted:hover {
+    color: #741513;
+    background: linear-gradient(135deg, rgba(182, 131, 53, 0.22), rgba(142, 30, 27, 0.16));
+    border-color: rgba(142, 30, 27, 0.55);
+}
+
+.proj-nav-link.is-highlighted.is-active {
+    color: #fffaf0;
+    background: linear-gradient(135deg, #8e1e1b, #6f1514);
+    border-color: #c89643;
+    box-shadow: 0 2px 10px rgba(142, 30, 27, 0.28);
+}
+
+html[data-theme="dark"] .proj-nav-link.is-highlighted {
+    color: #f4d38a;
+    background: linear-gradient(135deg, rgba(217, 170, 91, 0.16), rgba(168, 38, 34, 0.2));
+    border-color: rgba(217, 170, 91, 0.42);
+}
+
+html[data-theme="dark"] .proj-nav-link.is-highlighted:hover {
+    color: #fff3d1;
+    background: linear-gradient(135deg, rgba(217, 170, 91, 0.24), rgba(168, 38, 34, 0.3));
+    border-color: rgba(226, 180, 94, 0.7);
+}
+
+html[data-theme="dark"] .proj-nav-link.is-highlighted.is-active {
+    color: #fff8e7;
+    background: linear-gradient(135deg, #98211e, #6b1514);
+    border-color: #e2b45e;
+    box-shadow: 0 2px 12px rgba(217, 170, 91, 0.2);
+}
+
 .proj-nav-link-text {
     overflow: hidden;
     text-overflow: ellipsis;
@@ -319,12 +366,30 @@ html[data-theme="dark"] {
 }
 
 .proj-nav-item-title {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
     font-size: 0.9rem;
     font-weight: 600;
     color: var(--pnav-text);
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
+}
+
+.proj-nav-item.is-highlighted {
+    border: 1px solid rgba(182, 131, 53, 0.32);
+    background: rgba(182, 131, 53, 0.06);
+}
+
+.proj-nav-item.is-highlighted .proj-nav-venue {
+    border-color: rgba(142, 30, 27, 0.35);
+    color: #8e1e1b;
+}
+
+html[data-theme="dark"] .proj-nav-item.is-highlighted .proj-nav-venue {
+    border-color: rgba(217, 170, 91, 0.4);
+    color: #e2b45e;
 }
 
 .proj-nav-item.is-active .proj-nav-item-title {

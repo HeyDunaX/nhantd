@@ -11,6 +11,20 @@ window.__PROJECT_NAV_DATA__ = {
   },
   "projects": [
     {
+      "id": "lacviet",
+      "title": "LacViet",
+      "subtitle": "Open Multilingual Parallel Corpus for Vietnamese Ethnic Languages (102,263 pairs)",
+      "venue": "Open Dataset",
+      "year": 2026,
+      "tier": "unranked",
+      "href": "./lacviet.html",
+      "icon": "vn-flag",
+      "featured": true,
+      "pinnedAlways": true,
+      "highlight": true,
+      "hidden": false
+    },
+    {
       "id": "morphel",
       "title": "MorpheL",
       "subtitle": "Morphology-Aware Tokenizer Adaptation under Constrained Fine-Tuning",

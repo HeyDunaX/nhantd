@@ -8,5 +8,21 @@
     "Nhan Tran",
     "Nhan D. Tran",
     "Nhan Duy Tran"
+  ],
+  "pinned_projects": [
+    {
+      "id": "lacviet",
+      "title": "LacViet",
+      "subtitle": "Open Multilingual Parallel Corpus for Vietnamese Ethnic Languages (102,263 pairs)",
+      "venue": "Open Dataset",
+      "year": 2026,
+      "tier": "community",
+      "href": "./lacviet.html",
+      "icon": "vn-flag",
+      "featured": true,
+      "pinned_always": true,
+      "highlight": true,
+      "hidden": false
+    }
   ]
 }

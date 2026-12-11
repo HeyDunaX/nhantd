@@ -43,9 +43,22 @@
             <button class="tab-btn" onclick="openTab(event, 'publications')">Publications</button>
             <button class="tab-btn" onclick="openTab(event, 'activities')">Activities</button>
             <button class="tab-btn" onclick="openTab(event, 'miscellaneous')">Miscellaneous</button>
+            <a class="tab-link-featured" href="./proj/lacviet.html" title="LacViet-MT: Multilingual Parallel Corpus for Vietnamese Ethnic Languages"><svg class="vn-flag-inline" viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" rx="2.5" fill="#da251d"/><polygon fill="#ffcd00" points="15,4.2 16.38,8.45 20.85,8.45 17.23,11.08 18.62,15.33 15,12.7 11.38,15.33 12.77,11.08 9.15,8.45 13.62,8.45"/></svg><span>LacViet</span><span aria-hidden="true">&#8599;</span></a>
         </nav>
 
         <div id="research" class="tab-content active">
+            <div class="featured-spotlight">
+                <div class="featured-spotlight-body">
+                    <div class="featured-spotlight-kicker"><svg class="vn-flag-inline" viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" rx="2.5" fill="#da251d"/><polygon fill="#ffcd00" points="15,4.2 16.38,8.45 20.85,8.45 17.23,11.08 18.62,15.33 15,12.7 11.38,15.33 12.77,11.08 9.15,8.45 13.62,8.45"/></svg><span>Featured Open Community Dataset</span></div>
+                    <div class="featured-spotlight-title">LacViet-MT: Multilingual Parallel Corpus for Vietnamese Ethnic Languages</div>
+                    <p class="featured-spotlight-desc">102,263 open, script-aware, leakage-free pairs across 7 Vietnamese ethnic languages (Tày, Ê-đê, Hrê, Chăm Latin &amp; Akhar Thrah, Khmer, H&#39;Mông, Thái Đen). Built automatically — welcoming native-speaker evaluation &amp; community contributions.</p>
+                </div>
+                <div class="featured-spotlight-actions">
+                    <a class="featured-spotlight-cta" href="./proj/lacviet.html">Explore Story →</a>
+                    <a class="featured-spotlight-secondary" href="https://huggingface.co/datasets/HeyDunaX/LacViet-MT" target="_blank" rel="noopener">Hugging Face</a>
+                </div>
+            </div>
+
             <section-title>Research Interests</section-title>
             <ul>
                 <li><b>Neural Machine Translation:</b> Building and evaluating translation systems for languages with limited supervision.</li>
@@ -56,6 +69,7 @@
             <section-title>News</section-title>
             <div class="news-scroller at-top at-bottom">
                 <ul class="news-list">
+                    <li><b>[DEC 2026]</b> Released <a href="./proj/lacviet.html"><strong>LacViet-MT</strong></a> — an open community parallel corpus of <strong>102,263</strong> pairs across 7 Vietnamese ethnic languages &amp; 4 scripts on <a href="https://huggingface.co/datasets/HeyDunaX/LacViet-MT" target="_blank" rel="noopener">Hugging Face</a>, inviting native-speaker evaluation and community contributions.</li>
                     <li><b>[NOV 2026]</b> Our paper <strong><i>Cross-Layer Residual Rewiring and Latent Semantic Regularization for Endangered-Language Translation: A Case Study on Amis-Mandarin</i></strong> was accepted to the Tenth Workshop on the Use of Computational Methods in the Study of Endangered Languages (ComputEL-10).</li>
                     <li><b>[OCT 2026]</b> Our paper <strong><i>Mind the Morphology: Morphology-Aware Tokenizer Adaptation under Constrained Fine-Tuning</i></strong> was accepted to SOICT 2026.</li>
                     <li><b>[JAN 2026]</b> Our paper <strong><i>Not All Data Augmentation Works: A Typology-Aware Study for Low-Resource Neural Machine Translation in Vietnamese Ethnic Minority Languages</i></strong> was accepted to the AAAI 2026 Workshop on Language Models for Under-Represented Communities (LM4UC).</li>
@@ -94,6 +108,8 @@
         <div id="activities" class="tab-content">
             <section-title>Open-Source Artifacts</section-title>
             <ul>
+                <li><b>LacViet:</b> An open, deterministic, script-aware multilingual parallel corpus (102,263 open pairs across 7 languages and 4 scripts, plus 181,450 reproducible-only pairs) welcoming native-speaker review and community contributions.<br>
+                    [<a href="./proj/lacviet.html">project page</a>] [<a href="https://huggingface.co/datasets/HeyDunaX/LacViet-MT" target="_blank" rel="noopener">Hugging Face</a>]</li>
                 <li><b>MorpheL:</b> A morphology-aware tokenizer adaptation method for multilingual models, with code and reproducibility artifacts released for the SOICT 2026 paper.<br>
                     [<a href="https://github.com/HeyDunaX/MorpheL" target="_blank" rel="noopener">GitHub</a>] [<a href="./proj/morphel.html">project website</a>]</li>
             </ul>

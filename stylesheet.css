@@ -233,6 +233,134 @@ h1 {
   background: var(--primary);
 }
 
+/* Pinned Community Project Link in Portfolio Navbar */
+.tab-link-featured {
+  margin-left: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  align-self: center;
+  padding: 5px 11px;
+  margin-top: 4px;
+  margin-bottom: 4px;
+  border-radius: 999px;
+  border: 1px solid color-mix(in srgb, var(--primary) 42%, var(--border-color));
+  background: color-mix(in srgb, var(--primary) 10%, transparent);
+  color: var(--primary);
+  text-decoration: none;
+  font-family: var(--sans);
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  transition: background-color 150ms ease, border-color 150ms ease, transform 150ms ease;
+}
+
+.tab-link-featured:hover {
+  background: color-mix(in srgb, var(--primary) 18%, transparent);
+  border-color: var(--primary);
+  color: var(--primary);
+  transform: translateY(-1px);
+}
+
+.vn-flag-inline {
+  width: 16px;
+  height: 11px;
+  border-radius: 2px;
+  flex-shrink: 0;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.25);
+}
+
+/* Featured Community Dataset Spotlight Card */
+.featured-spotlight {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 16px 18px;
+  margin: 0 0 32px 0;
+  border-radius: 6px;
+  border: 1px solid color-mix(in srgb, var(--primary) 34%, var(--border-color));
+  border-left: 3px solid var(--primary);
+  background: linear-gradient(135deg, var(--hiring-bg), color-mix(in srgb, var(--primary) 6%, var(--bg)));
+}
+
+.featured-spotlight-body {
+  min-width: 0;
+  flex: 1;
+}
+
+.featured-spotlight-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-family: var(--sans);
+  font-size: 0.74rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--primary);
+  margin-bottom: 5px;
+}
+
+.featured-spotlight-title {
+  margin: 0 0 4px 0;
+  font-family: var(--serif);
+  font-size: 1.08rem;
+  font-weight: 600;
+  color: var(--heading);
+  line-height: 1.35;
+}
+
+.featured-spotlight-desc {
+  margin: 0;
+  font-size: 0.92rem;
+  color: var(--text-main);
+  line-height: 1.55;
+}
+
+.featured-spotlight-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  flex-shrink: 0;
+  font-family: var(--sans);
+  font-size: 0.8rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.featured-spotlight-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  padding: 6px 12px;
+  border-radius: 5px;
+  background: var(--primary);
+  color: var(--bg);
+  text-decoration: none;
+  letter-spacing: 0.03em;
+  transition: opacity 150ms ease;
+}
+
+.featured-spotlight-cta:hover {
+  opacity: 0.9;
+  color: var(--bg);
+}
+
+.featured-spotlight-secondary {
+  text-align: center;
+  font-size: 0.78rem;
+  color: var(--text-light);
+}
+
+.featured-spotlight-secondary:hover {
+  color: var(--primary);
+}
+
 /* Tab Content Control */
 .tab-content {
   display: none;
@@ -464,14 +592,44 @@ footer {
   }
 
   .tabs-nav {
-    gap: 0;
-    justify-content: space-between;
+    gap: 14px;
+    justify-content: flex-start;
+    overflow-x: auto;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+    white-space: nowrap;
     margin-bottom: 24px;
+  }
+
+  .tabs-nav::-webkit-scrollbar {
+    display: none;
   }
 
   .tab-btn {
     font-size: 0.74rem;
     letter-spacing: 0.05em;
+    flex-shrink: 0;
+  }
+
+  .tab-link-featured {
+    margin-left: 0;
+    font-size: 0.72rem;
+    padding: 4px 9px;
+    flex-shrink: 0;
+  }
+
+  .featured-spotlight {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 14px 15px;
+    margin-bottom: 24px;
+  }
+
+  .featured-spotlight-actions {
+    flex-direction: row;
+    align-items: center;
+    gap: 12px;
   }
 
   #backToTop {
