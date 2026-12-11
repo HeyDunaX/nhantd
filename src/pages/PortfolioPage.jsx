@@ -1,565 +1,410 @@
-import React, { useEffect, useMemo, useState } from 'react';
-import gsap from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import cmsData from '../generated/cmsData.json';
-import { SiteHeader } from '../components/SiteHeader';
-import { SiteFooter } from '../components/SiteFooter';
-import { DoodleIcon } from '../components/DoodleIcon';
-import { PlaqueButton } from '../components/PlaqueButton';
-import { CloudCta } from '../components/CloudCta';
+import { useTheme } from '../components/ThemeProvider';
 import { VnFlag } from '../components/VnFlag';
 
-gsap.registerPlugin(ScrollTrigger);
+const TABS = [
+  { id: 'research', label: 'Overview' },
+  { id: 'publications', label: 'Publications' },
+  { id: 'activities', label: 'Activities' },
+  { id: 'miscellaneous', label: 'Miscellaneous' },
+];
 
-function renderAuthors(authors, myNames) {
-  const list = Array.isArray(authors) ? authors.filter(Boolean) : [];
-  const mySet = new Set((myNames || []).map((n) => String(n).trim().toLowerCase()));
-  return list.map((author, idx) => {
-    const clean = String(author).trim();
-    const base = clean.replace(/\*+$/g, '').trim().toLowerCase();
-    const isMe = mySet.has(base);
-    const sep =
-      idx === 0 ? '' : idx === list.length - 1 ? ' and ' : ', ';
+function getInitialTab() {
+  if (typeof window === 'undefined') return 'research';
+  const hash = window.location.hash.replace('#', '').toLowerCase();
+  if (TABS.some((t) => t.id === hash)) return hash;
+  return 'research';
+}
+
+function renderAuthors(authors, myNamesSet) {
+  if (!Array.isArray(authors) || authors.length === 0) return null;
+  return authors.map((name, idx) => {
+    const clean = name.replace(/\*+$/, '').trim();
+    const isMe = myNamesSet.has(clean.toLowerCase());
+    let sep = '';
+    if (idx > 0) {
+      sep = idx === authors.length - 1 ? ' and ' : ', ';
+    }
     return (
-      <React.Fragment key={`${clean}-${idx}`}>
+      <React.Fragment key={`${name}-${idx}`}>
         {sep}
-        {isMe ? <span className="pf-author-me">{clean}</span> : clean}
+        {isMe ? <span className="author-me">{name}</span> : name}
       </React.Fragment>
     );
   });
 }
-
-function formatLanguages(languages) {
-  const list = Array.isArray(languages) ? languages.filter(Boolean) : [];
-  return list.map((lang, idx) => {
-    const sep = idx === 0 ? '' : idx === list.length - 1 ? ' and ' : ', ';
-    return (
-      <React.Fragment key={lang}>
-        {sep}
-        <b>{lang}</b>
-      </React.Fragment>
-    );
-  });
-}
-
-const INTEREST_DOODLES = ['weave', 'quill', 'drum'];
-const INTEREST_HUES = ['var(--hue-1)', 'var(--hue-2)', 'var(--hue-3)'];
 
 export function PortfolioPage() {
+  const { theme, toggleTheme } = useTheme();
   const { profile, settings, papers, news } = cmsData;
-  const [activeSection, setActiveSection] = useState('overview');
+  const fi = profile.featured_initiative;
 
-  // Group publications by year descending (preserving exact CMS ordering)
+  const [activeTab, setActiveTab] = useState(getInitialTab);
+  const [showBackTop, setShowBackTop] = useState(false);
+  const [scrollFlags, setScrollFlags] = useState({ scrollable: false, atTop: true, atBottom: true });
+  const newsRef = useRef(null);
+
+  const myNamesSet = useMemo(
+    () => new Set((settings.my_author_names || []).map((n) => n.trim().toLowerCase())),
+    [settings.my_author_names]
+  );
+
   const papersByYear = useMemo(() => {
     const map = new Map();
-    for (const p of papers || []) {
-      const yr = p.year || 'Other';
-      if (!map.has(yr)) map.set(yr, []);
-      map.get(yr).push(p);
+    for (const p of papers) {
+      const y = p.year || 2026;
+      if (!map.has(y)) map.set(y, []);
+      map.get(y).push(p);
     }
-    return Array.from(map.entries());
+    return Array.from(map.entries()).sort((a, b) => b[0] - a[0]);
   }, [papers]);
 
-  // Open-source artifacts (featured initiative + published papers with artifact_description)
-  const artifacts = useMemo(() => {
-    const list = [];
-    const fi = profile.featured_initiative;
-    if (fi && fi.enabled && fi.artifact_description) {
-      list.push({
-        key: 'featured-init',
-        title: fi.nav_label || 'LacViet',
-        description: fi.artifact_description,
-        links: [
-          fi.page_url ? { label: 'project page', href: fi.page_url, external: false } : null,
-          fi.secondary_url
-            ? { label: fi.secondary_label || 'dataset', href: fi.secondary_url, external: true }
-            : null,
-        ].filter(Boolean),
-      });
-    }
-    for (const p of papers || []) {
-      if (p.artifact_description && String(p.artifact_description).trim()) {
-        list.push({
-          key: p.slug,
-          title: p.short_title || p.title,
-          description: p.artifact_description,
-          links: [
-            p.code_url ? { label: 'GitHub', href: p.code_url, external: true } : null,
-            p.project_page?.enabled
-              ? { label: 'project website', href: `./proj/${p.slug}.html`, external: false }
-              : null,
-          ].filter(Boolean),
-        });
-      }
-    }
-    return list;
-  }, [profile, papers]);
+  const artifactPapers = useMemo(
+    () => papers.filter((p) => p.artifact_description || p.code_url || p.project_page?.enabled),
+    [papers]
+  );
 
   useEffect(() => {
-    // Support hash navigation (#publications, #activities, #miscellaneous)
-    const scrollToHash = () => {
-      const id = window.location.hash.replace(/^#/, '');
-      if (id) {
-        const el = document.getElementById(id);
-        if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      }
+    const onHash = () => {
+      const hash = window.location.hash.replace('#', '').toLowerCase();
+      if (TABS.some((t) => t.id === hash)) setActiveTab(hash);
     };
-    scrollToHash();
-    window.addEventListener('hashchange', scrollToHash);
-
-    // Track active section smoothly while scrolling
-    const sectionIds = ['overview', 'publications', 'activities', 'miscellaneous'];
-    const io = new IntersectionObserver(
-      (entries) => {
-        for (const entry of entries) {
-          if (entry.isIntersecting) {
-            setActiveSection(entry.target.id);
-          }
-        }
-      },
-      { rootMargin: '-25% 0px -60% 0px', threshold: 0 }
-    );
-    sectionIds.forEach((id) => {
-      const el = document.getElementById(id);
-      if (el) io.observe(el);
-    });
-
-    // Subtle GSAP entrance (respects reduced motion)
-    const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    let ctx;
-    if (!reduced) {
-      ctx = gsap.context(() => {
-        gsap.from('.pf-hero-reveal', {
-          y: 18,
-          opacity: 0,
-          duration: 0.65,
-          stagger: 0.08,
-          ease: 'power2.out',
-          clearProps: 'transform,opacity',
-        });
-      });
-    }
-
+    const onScroll = () => setShowBackTop(window.scrollY > 300);
+    window.addEventListener('hashchange', onHash);
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
     return () => {
-      window.removeEventListener('hashchange', scrollToHash);
-      io.disconnect();
-      if (ctx) ctx.revert();
+      window.removeEventListener('hashchange', onHash);
+      window.removeEventListener('scroll', onScroll);
     };
   }, []);
 
-  const navLinks = [
-    { key: 'overview', label: 'Overview', href: '#overview' },
-    { key: 'publications', label: 'Publications', href: '#publications' },
-    { key: 'activities', label: 'Activities', href: '#activities' },
-    { key: 'miscellaneous', label: 'Misc', href: '#miscellaneous' },
-  ];
+  useEffect(() => {
+    const el = newsRef.current;
+    if (!el || activeTab !== 'research') return undefined;
+    const sync = () => {
+      const scrollable = el.scrollHeight > el.clientHeight + 2;
+      const atTop = el.scrollTop <= 2;
+      const atBottom = el.scrollTop + el.clientHeight >= el.scrollHeight - 2;
+      setScrollFlags({ scrollable, atTop, atBottom });
+    };
+    sync();
+    el.addEventListener('scroll', sync, { passive: true });
+    window.addEventListener('resize', sync);
+    return () => {
+      el.removeEventListener('scroll', sync);
+      window.removeEventListener('resize', sync);
+    };
+  }, [activeTab, news.length]);
 
-  const fi = profile.featured_initiative;
+  const handleSelectTab = (tabId) => {
+    setActiveTab(tabId);
+    if (window.history && window.history.replaceState) {
+      window.history.replaceState(null, '', tabId === 'research' ? '#research' : `#${tabId}`);
+    }
+  };
 
   return (
     <>
-      <SiteHeader
-        mode="portfolio"
-        brandName={profile.name}
-        brandSub="Research Portfolio"
-        brandHref="./index.html"
-        sealText="NT"
-        navLinks={navLinks}
-        activeKey={activeSection}
-        pinnedLacVietHref={fi?.page_url || './proj/lacviet.html'}
-        showPinnedLacViet={Boolean(!fi || fi.enabled)}
-      />
+      {showBackTop && (
+        <button
+          id="backToTop"
+          type="button"
+          title="Go to top"
+          aria-label="Go to top"
+          onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
+        >
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <polyline points="18 15 12 9 6 15" />
+          </svg>
+        </button>
+      )}
 
-      <main className="pf-main">
-        {/* ================================================================
-            HERO BAND
-            ================================================================ */}
-        <section className="pf-hero" id="overview">
-          <div className="pf-hero__blob pf-hero__blob--a" aria-hidden="true" />
-          <div className="pf-hero__blob pf-hero__blob--b" aria-hidden="true" />
-          <div className="drum-ring pf-hero__drum" aria-hidden="true" />
+      <div id="container">
+        <button
+          id="theme-toggle"
+          type="button"
+          onClick={toggleTheme}
+          title={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
+          aria-label="Toggle light and dark theme"
+        >
+          {theme === 'dark' ? (
+            <svg width="17" height="17" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="12" cy="12" r="5" />
+              <line x1="12" y1="1" x2="12" y2="3" />
+              <line x1="12" y1="21" x2="12" y2="23" />
+              <line x1="4.22" y1="4.22" x2="5.64" y2="5.64" />
+              <line x1="18.36" y1="18.36" x2="19.78" y2="19.78" />
+              <line x1="1" y1="12" x2="3" y2="12" />
+              <line x1="21" y1="12" x2="23" y2="12" />
+              <line x1="4.22" y1="19.78" x2="5.64" y2="18.36" />
+              <line x1="18.36" y1="5.64" x2="19.78" y2="4.22" />
+            </svg>
+          ) : (
+            <svg width="17" height="17" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+            </svg>
+          )}
+        </button>
 
-          <div className="wrap">
-            <div className="pf-hero__grid">
-              <div className="pf-portrait-card pf-hero-reveal">
-                <img
-                  src={profile.portrait}
-                  alt={profile.short_name || profile.name}
-                  width="210"
-                  height="262"
-                />
-                <div className="pf-portrait-card__cap">
-                  <span>PTIT · VN</span>
-                  <VnFlag />
-                </div>
-              </div>
-
-              <div className="pf-hero-reveal">
-                <div className="eyebrow">NLP · Low-Resource &amp; Ethnic Languages</div>
-                <h1 className="t-display pf-hero__name">{profile.name}</h1>
-                <p className="pf-hero__role">
-                  {profile.role_prefix}{' '}
-                  <a href={profile.role_org_url} target="_blank" rel="noopener noreferrer">
-                    {profile.role_org_name}
-                  </a>
-                </p>
-
-                <div className="pf-hero__bio">
-                  <p>
-                    {profile.bio_intro_before_link}{' '}
-                    <a href={profile.institution_url} target="_blank" rel="noopener noreferrer">
-                      {profile.institution_name}
-                    </a>
-                    .
-                  </p>
-                  <p>{profile.bio_second_paragraph}</p>
-                </div>
-
-                <div className="pf-hero__links">
-                  {(profile.social_links || []).map((s) => (
-                    <a
-                      key={s.label}
-                      className="pf-social-pill"
-                      href={s.url}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                    >
-                      {s.label}
-                    </a>
-                  ))}
-                </div>
-              </div>
-            </div>
+        <header className="profile-section">
+          <div className="portrait-wrapper">
+            <img
+              src={profile.portrait}
+              alt={profile.short_name || profile.name}
+              className="portrait"
+              width="170"
+              height="227"
+            />
           </div>
-        </section>
-
-        {/* ================================================================
-            FEATURED LACVIET SPOTLIGHT + RESEARCH INTERESTS
-            ================================================================ */}
-        <section className="sec">
-          <div className="wrap">
-            {fi && fi.enabled && (
-              <div className="pf-spotlight" style={{ marginBottom: 'var(--sp-7)' }}>
-                <div className="pf-spotlight__crest">
-                  <img
-                    src="./files/lacviet-heritage-crest.png"
-                    alt="LacViet Vietnamese heritage seal crest"
-                    width="120"
-                    height="120"
-                  />
-                </div>
-                <div>
-                  <div className="pf-spotlight__kicker">
-                    <VnFlag />
-                    <span>{fi.kicker}</span>
-                  </div>
-                  <h2 className="pf-spotlight__title">{fi.title}</h2>
-                  <p className="pf-spotlight__desc">{fi.description}</p>
-                </div>
-                <div className="pf-spotlight__actions">
-                  <PlaqueButton href={fi.page_url || './proj/lacviet.html'}>
-                    {fi.cta_label || 'Explore Story →'}
-                  </PlaqueButton>
-                  {fi.secondary_url && (
-                    <a
-                      className="btn-ghost"
-                      href={fi.secondary_url}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                    >
-                      {fi.secondary_label || 'Hugging Face'}
-                    </a>
-                  )}
-                </div>
-              </div>
-            )}
-
-            <div className="pf-sec-head">
-              <div>
-                <div className="eyebrow">Focus Areas</div>
-                <h2 className="t-display pf-sec-head__title">
-                  Research <span>Interests</span>
-                </h2>
-              </div>
-              <p className="pf-sec-head__note">
-                Bridging linguistic structure and inclusive NLP for under-resourced communities.
-              </p>
+          <div className="bio-wrapper">
+            <h1>{profile.name}</h1>
+            <div className="role-tag">
+              {profile.role_prefix}{' '}
+              <a href={profile.role_org_url} target="_blank" rel="noopener noreferrer">
+                {profile.role_org_name}
+              </a>
             </div>
-
-            <div className="pf-interests-grid">
-              {(profile.research_interests || []).map((item, idx) => (
-                <article key={item.title} className="pf-interest-item">
-                  <div
-                    className="pf-interest-item__idx"
-                    style={{ color: INTEREST_HUES[idx % INTEREST_HUES.length] }}
-                  >
-                    <DoodleIcon name={INTEREST_DOODLES[idx % INTEREST_DOODLES.length]} size={38} />
-                    <span>(0{idx + 1} · RESEARCH)</span>
-                  </div>
-                  <h3 className="pf-interest-item__title">{item.title}</h3>
-                  <p className="pf-interest-item__desc">{item.description}</p>
-                </article>
+            <p>
+              {profile.bio_intro_before_link}{' '}
+              <a href={profile.institution_url} target="_blank" rel="noopener noreferrer">
+                {profile.institution_name}
+              </a>
+              .
+            </p>
+            <p>{profile.bio_second_paragraph}</p>
+            <div className="social-links">
+              {(profile.social_links || []).map((s) => (
+                <a key={s.label} href={s.url} target="_blank" rel="noopener noreferrer">
+                  {s.label}
+                </a>
               ))}
             </div>
           </div>
-        </section>
+        </header>
 
-        {/* ================================================================
-            NEWS LEDGER & CONTACT (--bg-alt BAND)
-            ================================================================ */}
-        <section className="sec sec--alt" id="news">
-          <div className="wrap">
-            <div className="pf-news-split">
-              <div>
-                <div className="pf-sec-head">
-                  <div>
-                    <div className="eyebrow">Timeline</div>
-                    <h2 className="t-display pf-sec-head__title">
-                      Recent <span>News</span>
-                    </h2>
-                  </div>
-                </div>
-                <ul className="pf-ledger">
-                  {(news || []).map((item) => (
-                    <li key={item.id} className="pf-ledger__row">
-                      <span className="pf-ledger__date">[{item.date}]</span>
-                      <span
-                        className="pf-ledger__text"
-                        dangerouslySetInnerHTML={{ __html: item.html }}
-                      />
-                    </li>
-                  ))}
-                </ul>
-              </div>
+        <nav className="tabs-nav" aria-label="Portfolio sections">
+          {TABS.map((tab) => (
+            <button
+              key={tab.id}
+              type="button"
+              className={`tab-btn${activeTab === tab.id ? ' active' : ''}`}
+              onClick={() => handleSelectTab(tab.id)}
+            >
+              {tab.label}
+            </button>
+          ))}
 
-              <aside>
-                <div className="pf-sec-head">
-                  <div>
-                    <div className="eyebrow">Reach Out</div>
-                    <h2 className="t-display pf-sec-head__title">Contact</h2>
-                  </div>
-                </div>
-                <div className="pf-contact-box">
-                  <p className="pf-contact-box__inst">{profile.contact_institution}</p>
-                  <div className="pf-email-list">
-                    {(profile.contact_emails || []).map((email) => (
-                      <a key={email} className="pf-email-chip" href={`mailto:${email}`}>
-                        {email}
-                      </a>
-                    ))}
-                  </div>
-                </div>
-              </aside>
-            </div>
-          </div>
-        </section>
+          {fi && fi.enabled && (
+            <a
+              className="tab-link-featured"
+              href={fi.page_url || './proj/lacviet.html'}
+              title={fi.title}
+            >
+              <VnFlag />
+              <span>{fi.nav_label || 'LacViet'}</span>
+              <span aria-hidden="true">&#8599;</span>
+            </a>
+          )}
+        </nav>
 
-        {/* ================================================================
-            PUBLICATIONS LEDGER
-            ================================================================ */}
-        <section className="sec" id="publications">
-          <div className="wrap">
-            <div className="pf-sec-head">
-              <div>
-                <div className="eyebrow eyebrow--dot">Selected Works</div>
-                <h2 className="t-display pf-sec-head__title">
-                  Research <span>Publications</span>
-                </h2>
-              </div>
-              <p className="pf-sec-head__note">
-                {settings.equal_contribution_note || '* denotes equal contribution.'}
-              </p>
-            </div>
+        {/* TAB: OVERVIEW */}
+        {activeTab === 'research' && (
+          <section id="research">
+            <h2 className="section-heading">Research Interests</h2>
+            <ul>
+              {(profile.research_interests || []).map((item) => (
+                <li key={item.title}>
+                  <b>{item.title}:</b> {item.description}
+                </li>
+              ))}
+            </ul>
 
-            {papersByYear.map(([year, list]) => (
-              <div key={year} className="pf-pub-year-group">
-                {list.map((p, idx) => (
-                  <article key={p.slug} className="pf-pub-row">
-                    <div className="pf-pub-year">{idx === 0 ? year : ''}</div>
-                    <div>
-                      <h3 className="pf-pub-title">{p.title}</h3>
-                      <div className="pf-pub-venue">{p.venue_details || p.venue}</div>
-                      <p className="pf-pub-authors">
-                        {renderAuthors(p.authors, settings.my_author_names)}
-                      </p>
-                      <div className="pf-pub-links">
-                        {p.project_page?.enabled && (
-                          <a className="pf-link-tag" href={`./proj/${p.slug}.html`}>
-                            website
-                          </a>
-                        )}
-                        {p.paper_url && (
-                          <a
-                            className="pf-link-tag"
-                            href={p.paper_url}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                          >
-                            paper
-                          </a>
-                        )}
-                        {p.code_url && (
-                          <a
-                            className="pf-link-tag"
-                            href={p.code_url}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                          >
-                            code
-                          </a>
-                        )}
-                      </div>
-                    </div>
-                  </article>
+            <h2 className="section-heading">News</h2>
+            <div
+              ref={newsRef}
+              className={`news-scroller${scrollFlags.scrollable ? ' is-scrollable' : ''}${scrollFlags.atTop ? ' at-top' : ''}${scrollFlags.atBottom ? ' at-bottom' : ''}`}
+            >
+              <ul className="news-list">
+                {news.map((item) => (
+                  <li key={item.id}>
+                    <b>[{item.date}]</b>{' '}
+                    <span dangerouslySetInnerHTML={{ __html: item.html }} />
+                  </li>
                 ))}
-              </div>
-            ))}
-          </div>
-        </section>
+              </ul>
+            </div>
 
-        {/* ================================================================
-            ACTIVITIES: OPEN-SOURCE ARTIFACTS & HONORS/AWARDS (--bg-alt)
-            ================================================================ */}
-        <section className="sec sec--alt" id="activities">
-          <div className="wrap">
-            <div className="pf-two-col">
-              <div>
-                <div className="pf-sec-head">
-                  <div>
-                    <div className="eyebrow">Open Science</div>
-                    <h2 className="t-display pf-sec-head__title">
-                      Open-Source <span>Artifacts</span>
-                    </h2>
-                  </div>
-                </div>
-                <ul className="pf-clean-list">
-                  {artifacts.map((art) => (
-                    <li key={art.key}>
-                      <b>{art.title}:</b> {art.description}
-                      {art.links.length > 0 && (
-                        <div className="pf-pub-links" style={{ marginTop: 8 }}>
-                          {art.links.map((lk) => (
-                            <a
-                              key={lk.label}
-                              className="pf-link-tag"
-                              href={lk.href}
-                              target={lk.external ? '_blank' : undefined}
-                              rel={lk.external ? 'noopener noreferrer' : undefined}
-                            >
-                              {lk.label}
-                            </a>
+            <h2 className="section-heading">Contact</h2>
+            <p>
+              {profile.contact_institution}
+              {(profile.contact_emails || []).map((email) => (
+                <a key={email} className="email-tag" href={`mailto:${email}`}>
+                  {email}
+                </a>
+              ))}
+            </p>
+          </section>
+        )}
+
+        {/* TAB: PUBLICATIONS */}
+        {activeTab === 'publications' && (
+          <section id="publications">
+            {settings.equal_contribution_note && (
+              <p style={{ fontSize: '0.95rem', color: 'var(--text-light)', marginBottom: 20 }}>
+                {settings.equal_contribution_note}
+              </p>
+            )}
+            {papersByYear.map(([year, list]) => (
+              <React.Fragment key={year}>
+                <span className="year-tag">{year}</span>
+                {list.map((paper) => {
+                  const links = [];
+                  if (paper.project_page?.enabled) {
+                    links.push({ label: 'website', href: `./proj/${paper.slug}.html`, external: false });
+                  }
+                  if (paper.paper_url) {
+                    links.push({ label: 'paper', href: paper.paper_url, external: true });
+                  }
+                  if (paper.code_url) {
+                    links.push({ label: 'code', href: paper.code_url, external: true });
+                  }
+                  return (
+                    <div key={paper.slug} className="pub-card">
+                      <span className="pub-title">{paper.title}</span>
+                      <span className="pub-venue">{paper.venue_details || paper.venue}</span>
+                      <br />
+                      {renderAuthors(paper.authors, myNamesSet)}
+                      {links.length > 0 && (
+                        <>
+                          <br />
+                          {links.map((lk, idx) => (
+                            <React.Fragment key={lk.label}>
+                              {idx > 0 ? ' ' : ''}[
+                              <a
+                                href={lk.href}
+                                target={lk.external ? '_blank' : undefined}
+                                rel={lk.external ? 'noopener noreferrer' : undefined}
+                              >
+                                {lk.label}
+                              </a>
+                              ]
+                            </React.Fragment>
                           ))}
-                        </div>
+                        </>
                       )}
-                    </li>
-                  ))}
-                </ul>
-              </div>
+                    </div>
+                  );
+                })}
+              </React.Fragment>
+            ))}
+          </section>
+        )}
 
-              <div>
-                <div className="pf-sec-head">
-                  <div>
-                    <div className="eyebrow">Recognition</div>
-                    <h2 className="t-display pf-sec-head__title">
-                      Honors &amp; <span>Awards</span>
-                    </h2>
-                  </div>
-                </div>
-                <ul className="pf-clean-list">
-                  {(profile.awards || []).map((aw) => (
-                    <li key={`${aw.title}-${aw.detail}`}>
-                      <b>{aw.title}</b>, {aw.detail}
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            </div>
-          </div>
-        </section>
+        {/* TAB: ACTIVITIES */}
+        {activeTab === 'activities' && (
+          <section id="activities">
+            <h2 className="section-heading">Open-Source Artifacts</h2>
+            <ul>
+              {fi && fi.enabled && (
+                <li>
+                  <b>{fi.nav_label || 'LacViet'}:</b> {fi.artifact_description || fi.description}
+                  <br />[
+                  <a href={fi.page_url || './proj/lacviet.html'}>project page</a>]
+                  {fi.secondary_url && (
+                    <>
+                      {' '}
+                      [
+                      <a href={fi.secondary_url} target="_blank" rel="noopener noreferrer">
+                        {fi.secondary_label || 'Hugging Face'}
+                      </a>
+                      ]
+                    </>
+                  )}
+                </li>
+              )}
+              {artifactPapers.map((p) => (
+                <li key={p.slug}>
+                  <b>{p.short_title || p.title}:</b> {p.artifact_description}
+                  <br />
+                  {p.code_url && (
+                    <>
+                      [
+                      <a href={p.code_url} target="_blank" rel="noopener noreferrer">
+                        GitHub
+                      </a>
+                      ]
+                    </>
+                  )}
+                  {p.project_page?.enabled && (
+                    <>
+                      {p.code_url ? ' ' : ''}[
+                      <a href={`./proj/${p.slug}.html`}>project website</a>]
+                    </>
+                  )}
+                </li>
+              ))}
+            </ul>
 
-        {/* ================================================================
-            MISCELLANEOUS
-            ================================================================ */}
-        <section className="sec" id="miscellaneous">
-          <div className="wrap">
-            <div className="pf-sec-head">
-              <div>
-                <div className="eyebrow">Beyond the Lab</div>
-                <h2 className="t-display pf-sec-head__title">Miscellaneous</h2>
-              </div>
-            </div>
+            <h2 className="section-heading">Honors &amp; Awards</h2>
+            <ul>
+              {(profile.awards || []).map((a, idx) => (
+                <li key={idx}>
+                  <b>{a.title}</b>, {a.detail}
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
 
-            <div className="pf-misc-grid">
-              <div className="pf-misc-card">
-                <h3>Languages</h3>
-                <p style={{ margin: 0 }}>{formatLanguages(profile.languages)}</p>
-              </div>
+        {/* TAB: MISCELLANEOUS */}
+        {activeTab === 'miscellaneous' && (
+          <section id="miscellaneous">
+            <h2 className="section-heading">Languages</h2>
+            <ul>
+              <li>
+                {(profile.languages || []).map((lang, idx) => (
+                  <React.Fragment key={lang}>
+                    {idx > 0 ? ' and ' : ''}
+                    <b>{lang}</b>
+                  </React.Fragment>
+                ))}
+              </li>
+            </ul>
 
-              <div className="pf-misc-card">
-                <h3>Beyond Research</h3>
-                <ul className="pf-clean-list">
-                  {(profile.beyond_research || []).map((item) => (
-                    <li key={item.title}>
-                      <b>{item.title}:</b> {item.description}{' '}
-                      {item.link_url && item.link_label && (
-                        <a href={item.link_url} target="_blank" rel="noopener noreferrer">
-                          {item.link_label}
-                        </a>
-                      )}
-                    </li>
-                  ))}
-                </ul>
-              </div>
+            <h2 className="section-heading">Beyond Research</h2>
+            <ul>
+              {(profile.beyond_research || []).map((item) => (
+                <li key={item.title}>
+                  <b>{item.title}:</b> {item.description}
+                  {item.link_url && (
+                    <>
+                      {' '}
+                      <a href={item.link_url} target="_blank" rel="noopener noreferrer">
+                        {item.link_label || item.link_url}
+                      </a>
+                    </>
+                  )}
+                </li>
+              ))}
+            </ul>
 
-              <div className="pf-misc-card">
-                <h3>Exploring Next</h3>
-                <ul className="pf-clean-list">
-                  {(profile.exploring_next || []).map((item) => (
-                    <li key={item.title}>
-                      <b>{item.title}:</b> {item.description}
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            </div>
-          </div>
-        </section>
+            <h2 className="section-heading">Exploring Next</h2>
+            <ul>
+              {(profile.exploring_next || []).map((item) => (
+                <li key={item.title}>
+                  <b>{item.title}:</b> {item.description}
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
 
-        {/* ================================================================
-            CLOUD-FRAMED COMMUNITY CTA
-            ================================================================ */}
-        <CloudCta
-          eyebrow="Open Language Heritage"
-          title="Discover LacViet-MT & Vietnam’s Living Ethnic Scripts"
-          subtitle="Explore 102,263 open parallel pairs across 7 Vietnamese ethnic languages, try the interactive Sân Chơi script explorer, or help review translations as a native speaker."
-          primaryLabel="Explore LacViet-MT →"
-          primaryHref="./proj/lacviet.html"
-          secondaryLabel="View on Hugging Face"
-          secondaryHref="https://huggingface.co/datasets/HeyDunaX/LacViet-MT"
-        />
-      </main>
-
-      <SiteFooter
-        sealText="NT"
-        title={profile.name}
-        tagline={profile.bio_second_paragraph}
-        exploreLinks={[
-          { label: 'Overview', href: '#overview' },
-          { label: 'Publications', href: '#publications' },
-          { label: 'Activities', href: '#activities' },
-          { label: 'LacViet-MT Showcase', href: './proj/lacviet.html' },
-          { label: 'MorpheL Project', href: './proj/morphel.html' },
-        ]}
-        connectLinks={(profile.contact_emails || []).map((e) => ({
-          label: e,
-          href: `mailto:${e}`,
-        }))}
-        socialLinks={profile.social_links || []}
-        ctaLabel="Explore LacViet-MT"
-        ctaHref="./proj/lacviet.html"
-        copyright={`© ${profile.footer_year || 2026} ${profile.name}.`}
-        colophonRight="Crafted with warm Vietnamese heritage & open research."
-      />
+        <footer>
+          &copy; {profile.footer_year || 2026} {profile.name}.
+        </footer>
+      </div>
     </>
   );
 }
