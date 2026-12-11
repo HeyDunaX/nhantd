@@ -4,26 +4,26 @@
 
 :root {
     --pnav-height: 56px;
-    --pnav-bg: rgba(255, 255, 255, 0.9);
-    --pnav-surface: #ffffff;
-    --pnav-surface-hover: #f3f5f8;
-    --pnav-border: #e5e7eb;
-    --pnav-text: #1f2937;
-    --pnav-text-muted: #6b7280;
-    --pnav-accent: #2563eb;
-    --pnav-accent-soft: rgba(37, 99, 235, 0.1);
-    --pnav-shadow: 0 12px 32px rgba(15, 23, 42, 0.12), 0 2px 6px rgba(15, 23, 42, 0.06);
+    --pnav-bg: rgba(250, 246, 238, 0.92);
+    --pnav-surface: #faf6ee;
+    --pnav-surface-hover: #f5edd8;
+    --pnav-border: #d4b483;
+    --pnav-text: #2c1810;
+    --pnav-text-muted: #7a5636;
+    --pnav-accent: #c44030;
+    --pnav-accent-soft: rgba(196, 64, 48, 0.1);
+    --pnav-shadow: 0 12px 32px rgba(44, 24, 16, 0.14), 0 2px 6px rgba(44, 24, 16, 0.08);
 }
 
 html[data-theme="dark"] {
-    --pnav-bg: rgba(28, 31, 36, 0.9);
-    --pnav-surface: #23272e;
-    --pnav-surface-hover: #2d333c;
-    --pnav-border: #363c46;
-    --pnav-text: #e6e8eb;
-    --pnav-text-muted: #9ca3af;
-    --pnav-accent: #8fc7ff;
-    --pnav-accent-soft: rgba(143, 199, 255, 0.14);
+    --pnav-bg: rgba(30, 20, 16, 0.92);
+    --pnav-surface: #271a14;
+    --pnav-surface-hover: #33231a;
+    --pnav-border: #6b4e3a;
+    --pnav-text: #f5edd8;
+    --pnav-text-muted: #c9ae8a;
+    --pnav-accent: #f05b47;
+    --pnav-accent-soft: rgba(240, 91, 71, 0.15);
     --pnav-shadow: 0 14px 36px rgba(0, 0, 0, 0.45), 0 2px 8px rgba(0, 0, 0, 0.3);
 }
 
@@ -482,23 +482,23 @@ html[data-theme="dark"] .proj-nav-item.is-highlighted .proj-nav-venue {
     display: block;
 }
 
-/* Shared Dark Mode for Bulma-based Project Pages */
+/* Shared Dark Mode for Bulma-based Project Pages (aligned with Lacquer Espresso palette) */
 html[data-theme="dark"] body {
-    background: #17191c;
-    color: #e6e8eb;
+    background: #1e1410;
+    color: #f5edd8;
 }
 
 html[data-theme="dark"] .hero,
 html[data-theme="dark"] .section {
-    background: #17191c;
-    color: #e6e8eb;
+    background: #1e1410;
+    color: #f5edd8;
 }
 
 html[data-theme="dark"] .title,
 html[data-theme="dark"] .subtitle,
 html[data-theme="dark"] .content,
 html[data-theme="dark"] .publication-authors {
-    color: #e6e8eb;
+    color: #f5edd8;
 }
 
 html[data-theme="dark"] .content strong,
@@ -507,37 +507,44 @@ html[data-theme="dark"] .content h1,
 html[data-theme="dark"] .content h2,
 html[data-theme="dark"] .content h3,
 html[data-theme="dark"] .content h4 {
-    color: #f3f4f6;
+    color: #faf6ee;
 }
 
 html[data-theme="dark"] .box,
 html[data-theme="dark"] .notification.is-light {
-    background: #24282e;
-    color: #e6e8eb;
+    background: #271a14;
+    color: #f5edd8;
+    border: 1px solid #6b4e3a;
+    box-shadow: none;
 }
 
 html[data-theme="dark"] .table {
-    background: #24282e;
-    color: #e6e8eb;
+    background: #271a14;
+    color: #f5edd8;
 }
 
 html[data-theme="dark"] .table thead th,
 html[data-theme="dark"] .table td {
-    color: #e6e8eb;
-    border-color: #41464d;
+    color: #f5edd8;
+    border-color: #6b4e3a;
 }
 
 html[data-theme="dark"] .table.is-hoverable tbody tr:not(.is-selected):hover {
-    background-color: #2d333c;
+    background-color: #33231a;
 }
 
 html[data-theme="dark"] .footer {
-    background: #202328;
-    color: #c7cbd1;
+    background: #170f0c;
+    color: #c9ae8a;
 }
 
 html[data-theme="dark"] a:not(.button):not(.proj-nav-home):not(.proj-nav-link):not(.proj-nav-item):not(.proj-nav-all-link) {
-    color: #8fc7ff;
+    color: #f05b47;
+}
+
+html[data-theme="dark"] .has-text-primary,
+html[data-theme="dark"] .has-text-link {
+    color: #f05b47 !important;
 }
 
 /* Rich CMS body images & BibTeX block */

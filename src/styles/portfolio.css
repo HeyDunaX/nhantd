@@ -1,0 +1,561 @@
+/* ============================================================================
+ * Main Research Portfolio Editorial Heritage Layout
+ * Uses exact Dong Bao Viet Phuc Light/Dark palette, Fraunces + Be Vietnam Pro
+ * typography, 2px structural ledger rules, and tactile warm framing.
+ * ============================================================================ */
+
+.pf-main {
+  padding-top: 64px;
+}
+
+/* Hero Band */
+.pf-hero {
+  position: relative;
+  overflow: hidden;
+  padding: var(--sp-8) 0 var(--sp-7);
+  border-bottom: var(--border-w) solid var(--text);
+}
+
+.pf-hero__blob {
+  position: absolute;
+  width: 48vmax;
+  height: 48vmax;
+  border-radius: 50%;
+  filter: blur(72px);
+  opacity: 0.14;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.pf-hero__blob--a {
+  top: -18vmax;
+  right: -12vmax;
+  background: var(--highlight);
+}
+
+.pf-hero__blob--b {
+  bottom: -24vmax;
+  left: -14vmax;
+  background: var(--accent);
+  opacity: 0.09;
+}
+
+.pf-hero__drum {
+  width: 420px;
+  height: 420px;
+  top: -120px;
+  right: -110px;
+  opacity: 0.55;
+}
+
+.pf-hero__grid {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: 230px minmax(0, 1fr);
+  gap: var(--sp-7);
+  align-items: center;
+}
+
+.pf-portrait-card {
+  position: relative;
+  padding: 10px;
+  border-radius: var(--radius-md);
+  background: var(--bg-alt);
+  border: var(--border-w) solid var(--border);
+  box-shadow: var(--shadow-card);
+  transform: rotate(-1.5deg);
+  transition: transform var(--dur-base) var(--ease-out);
+}
+
+.pf-portrait-card:hover {
+  transform: rotate(0deg);
+}
+
+.pf-portrait-card img {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  object-position: center top;
+  border-radius: var(--radius-sm);
+}
+
+.pf-portrait-card__cap {
+  margin-top: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.pf-hero__name {
+  margin: 12px 0 8px;
+  font-size: var(--fs-display);
+  line-height: 1.12;
+  color: var(--text);
+}
+
+.pf-hero__role {
+  margin: 0 0 18px;
+  font-size: var(--fs-lead);
+  color: var(--text-muted);
+}
+
+.pf-hero__role a {
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.pf-hero__bio {
+  max-width: var(--measure);
+  display: grid;
+  gap: 10px;
+  margin-bottom: 22px;
+}
+
+.pf-hero__bio p {
+  margin: 0;
+}
+
+.pf-hero__links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.pf-social-pill {
+  display: inline-flex;
+  align-items: center;
+  min-height: 38px;
+  padding: 6px 14px;
+  border-radius: var(--radius-pill);
+  border: 1.5px solid var(--border);
+  background: var(--bg-alt);
+  color: var(--text);
+  font-size: var(--fs-caption);
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-decoration: none;
+  transition: border-color var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out), transform var(--dur-fast) var(--ease-out);
+}
+
+.pf-social-pill:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+  transform: translateY(-1px);
+}
+
+/* Featured LacViet Spotlight Story Container (tinted 24px card like /ve-du-an/) */
+.pf-spotlight {
+  border-radius: var(--radius-lg);
+  background: var(--surface-tint);
+  border: var(--border-w) solid color-mix(in srgb, var(--accent) 28%, var(--border));
+  padding: var(--sp-6);
+  display: grid;
+  grid-template-columns: 120px minmax(0, 1fr) auto;
+  gap: var(--sp-5);
+  align-items: center;
+}
+
+.pf-spotlight__crest {
+  width: 120px;
+  height: 120px;
+  padding: 6px;
+  border-radius: var(--radius-md);
+  background: var(--bg-alt);
+  border: var(--border-w) solid var(--border);
+  box-shadow: var(--shadow-card);
+  overflow: hidden;
+}
+
+.pf-spotlight__crest img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 10px;
+}
+
+.pf-spotlight__kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: var(--fs-caption);
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 6px;
+}
+
+.pf-spotlight__title {
+  margin: 0 0 8px;
+  font-family: var(--font-display);
+  font-size: var(--fs-h3);
+  line-height: 1.25;
+  color: var(--text);
+}
+
+.pf-spotlight__desc {
+  margin: 0;
+  font-size: var(--fs-small);
+  color: var(--text-muted);
+  max-width: 62ch;
+}
+
+.pf-spotlight__actions {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 10px;
+  min-width: 175px;
+}
+
+/* Editorial Section Header (Left eyebrow + 2-line H2 + 2px rule) */
+.pf-sec-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  padding-bottom: var(--sp-4);
+  margin-bottom: var(--sp-5);
+  border-bottom: var(--border-w) solid var(--text);
+}
+
+.pf-sec-head__title {
+  margin: 8px 0 0;
+  font-size: var(--fs-h2);
+  line-height: 1.18;
+}
+
+.pf-sec-head__title span {
+  color: var(--accent);
+}
+
+.pf-sec-head__note {
+  margin: 0;
+  font-size: var(--fs-small);
+  color: var(--text-muted);
+  max-width: 38ch;
+}
+
+/* Research Interests 3-Column Hairline Grid (like /dau-an/ frameless columns) */
+.pf-interests-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--sp-6);
+}
+
+.pf-interest-item {
+  position: relative;
+  padding-bottom: var(--sp-4);
+  border-bottom: var(--border-w) solid var(--border-subtle);
+}
+
+.pf-interest-item__idx {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: var(--fs-caption);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-bottom: 10px;
+}
+
+.pf-interest-item__title {
+  margin: 0 0 8px;
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  line-height: 1.3;
+  color: var(--text);
+}
+
+.pf-interest-item__desc {
+  margin: 0;
+  font-size: var(--fs-small);
+  color: var(--text-muted);
+}
+
+/* News & Contact 2-Column Editorial Split */
+.pf-news-split {
+  display: grid;
+  grid-template-columns: 1.5fr 0.85fr;
+  gap: var(--sp-7);
+  align-items: start;
+}
+
+.pf-ledger {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.pf-ledger__row {
+  display: grid;
+  grid-template-columns: 104px minmax(0, 1fr);
+  gap: var(--sp-4);
+  padding-block: 16px;
+  border-bottom: var(--border-w) solid color-mix(in srgb, var(--border) 70%, transparent);
+  align-items: baseline;
+}
+
+.pf-ledger__row:first-child {
+  padding-top: 4px;
+}
+
+.pf-ledger__date {
+  font-family: var(--font-mono);
+  font-size: var(--fs-caption);
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: var(--accent);
+  font-variant-numeric: tabular-nums;
+}
+
+.pf-ledger__text {
+  font-size: 0.95rem;
+  color: var(--text);
+}
+
+.pf-contact-box {
+  padding: var(--sp-5);
+  border-radius: var(--radius-md);
+  background: var(--bg);
+  border: var(--border-w) solid var(--border);
+  box-shadow: var(--shadow-card);
+}
+
+.pf-contact-box__inst {
+  margin: 0 0 14px;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.pf-email-list {
+  display: grid;
+  gap: 8px;
+}
+
+.pf-email-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  border-radius: var(--radius-sm);
+  background: var(--bg-alt);
+  border: 1px solid var(--border);
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  color: var(--text);
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+
+.pf-email-chip:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+/* Publications Tabular Ledger (like /ve-du-an/ Roadmap!) */
+.pf-pub-year-group {
+  margin-bottom: var(--sp-6);
+}
+
+.pf-pub-row {
+  display: grid;
+  grid-template-columns: 92px minmax(0, 1fr);
+  gap: var(--sp-5);
+  padding-block: 22px;
+  border-bottom: var(--border-w) solid color-mix(in srgb, var(--text) 20%, transparent);
+  align-items: start;
+}
+
+.pf-pub-year {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 1.7rem;
+  font-weight: 700;
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+  color: var(--accent);
+}
+
+.pf-pub-title {
+  margin: 0 0 6px;
+  font-family: var(--font-display);
+  font-size: 1.24rem;
+  line-height: 1.35;
+  color: var(--text);
+}
+
+.pf-pub-venue {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+  font-size: var(--fs-caption);
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--highlight-text);
+}
+
+.pf-pub-authors {
+  margin: 0 0 10px;
+  font-size: var(--fs-small);
+  color: var(--text-muted);
+}
+
+.pf-author-me {
+  font-weight: 700;
+  color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 11%, transparent);
+  padding: 1px 6px;
+  border-radius: 4px;
+}
+
+.pf-pub-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.pf-link-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 12px;
+  border-radius: var(--radius-pill);
+  border: 1.5px solid var(--border);
+  background: var(--bg-alt);
+  color: var(--text);
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  text-decoration: none;
+}
+
+.pf-link-tag:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+/* Activities & Miscellaneous Editorial Grids */
+.pf-two-col {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--sp-7);
+}
+
+.pf-clean-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.pf-clean-list li {
+  padding-block: 14px;
+  border-bottom: var(--border-w) solid color-mix(in srgb, var(--border) 65%, transparent);
+  font-size: 0.94rem;
+}
+
+.pf-clean-list li:first-child {
+  padding-top: 0;
+}
+
+.pf-clean-list b,
+.pf-clean-list strong {
+  color: var(--text);
+}
+
+.pf-misc-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--sp-6);
+}
+
+.pf-misc-card {
+  padding: var(--sp-5);
+  border-radius: var(--radius-md);
+  background: var(--bg);
+  border: var(--border-w) solid var(--border);
+  box-shadow: var(--shadow-card);
+}
+
+.pf-misc-card h3 {
+  margin: 0 0 12px;
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  color: var(--accent);
+}
+
+@media (max-width: 960px) {
+  .pf-hero__grid {
+    grid-template-columns: 180px minmax(0, 1fr);
+    gap: var(--sp-5);
+  }
+
+  .pf-spotlight {
+    grid-template-columns: 96px minmax(0, 1fr);
+  }
+
+  .pf-spotlight__actions {
+    grid-column: 1 / -1;
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+
+  .pf-interests-grid,
+  .pf-misc-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .pf-news-split,
+  .pf-two-col {
+    grid-template-columns: 1fr;
+    gap: var(--sp-6);
+  }
+}
+
+@media (max-width: 680px) {
+  .pf-main {
+    padding-top: 118px;
+  }
+
+  .pf-hero {
+    padding: var(--sp-6) 0 var(--sp-6);
+  }
+
+  .pf-hero__grid {
+    grid-template-columns: 1fr;
+  }
+
+  .pf-portrait-card {
+    max-width: 200px;
+    transform: none;
+  }
+
+  .pf-spotlight {
+    grid-template-columns: 1fr;
+    padding: var(--sp-5);
+  }
+
+  .pf-spotlight__crest {
+    width: 84px;
+    height: 84px;
+  }
+
+  .pf-ledger__row,
+  .pf-pub-row {
+    grid-template-columns: 1fr;
+    gap: 6px;
+  }
+}

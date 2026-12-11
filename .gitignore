@@ -1,2 +1,11 @@
 .DS_Store
 _site/
+node_modules/
+src/generated/
+profile.png
+GSAP/
+lenis/
+open-lovable/
+awwwards-collection/
+playwright-mcp/
+screenshot-to-code/

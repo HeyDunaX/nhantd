@@ -163,15 +163,22 @@
             return p.id === currentId;
         });
 
-        // If the active project is in the overflow set, surface it in the last pinned slot.
+        // If the active project is in the overflow set, surface it only in a non-pinnedAlways slot
+        // so permanently pinned items (e.g. LacViet) remain locked at the front on desktop & mobile.
         if (currentIndex >= pinnedCount) {
-            pinned[pinnedCount - 1] = visibleProjects[currentIndex];
+            for (let i = pinned.length - 1; i >= 0; i -= 1) {
+                if (!pinned[i].pinnedAlways) {
+                    pinned[i] = visibleProjects[currentIndex];
+                    break;
+                }
+            }
         }
         return pinned;
     }
 
     function initThemeToggle(root) {
-        if (localStorage.getItem('paper-theme') === 'dark') {
+        const storedTheme = localStorage.getItem('theme') || localStorage.getItem('paper-theme');
+        if (storedTheme === 'dark') {
             document.documentElement.setAttribute('data-theme', 'dark');
         }
         const toggleBtn = root.querySelector('#theme-toggle');
@@ -190,9 +197,11 @@
             const dark = document.documentElement.getAttribute('data-theme') === 'dark';
             if (dark) {
                 document.documentElement.removeAttribute('data-theme');
+                localStorage.setItem('theme', 'light');
                 localStorage.setItem('paper-theme', 'light');
             } else {
                 document.documentElement.setAttribute('data-theme', 'dark');
+                localStorage.setItem('theme', 'dark');
                 localStorage.setItem('paper-theme', 'dark');
             }
             syncIcon();

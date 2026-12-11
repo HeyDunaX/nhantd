@@ -6,14 +6,17 @@
     <meta name="description" content="MorpheL: Morphology-Aware Tokenizer Adaptation under Constrained Fine-Tuning.">
     <title>MorpheL | Nhan Tran</title>
     <link rel="icon" href="../favicon.svg" type="image/svg+xml" sizes="any">
-    <link href="https://fonts.googleapis.com/css?family=Google+Sans|Noto+Sans|Castoro" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,600;9..144,700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="./static/css/bulma.min.css">
     <link rel="stylesheet" href="./static/css/index.css">
     <link rel="stylesheet" href="./static/css/project-nav.css">
     <script>
-        if (localStorage.getItem('paper-theme') === 'dark') {
-            document.documentElement.setAttribute('data-theme', 'dark');
-        }
+        (function () {
+            var t = localStorage.getItem('theme') || localStorage.getItem('paper-theme');
+            if (t === 'dark') document.documentElement.setAttribute('data-theme', 'dark');
+        })();
     </script>
 </head>
 <body>

@@ -1,0 +1,1200 @@
+/* ============================================================================
+ * LacViet-MT Exclusive Vietnamese Heritage Showcase & Playground Styles
+ * Directly inspired by Dong Bao Viet Phuc's /ve-du-an/, /dau-an/, and
+ * /san-choi/ visual rhythm, palette, hairline grids, and playful touches.
+ * ============================================================================ */
+
+.lv-main {
+  padding-top: 64px;
+}
+
+/* ============================================================================
+ * 1. FULL-VIEWPORT HERO (Inspired by /ve-du-an/ .vh)
+ * ============================================================================ */
+.lv-hero {
+  position: relative;
+  overflow: hidden;
+  min-height: calc(100svh - 64px);
+  display: flex;
+  align-items: center;
+  padding: var(--sp-7) 0 var(--sp-8);
+}
+
+.lv-hero__blob {
+  position: absolute;
+  width: 58vmax;
+  height: 58vmax;
+  border-radius: 50%;
+  filter: blur(72px);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.lv-hero__blob--gold {
+  top: -22vmax;
+  right: -12vmax;
+  background: var(--highlight);
+  opacity: 0.16;
+}
+
+.lv-hero__blob--red {
+  bottom: -28vmax;
+  left: -16vmax;
+  background: var(--accent);
+  opacity: 0.11;
+}
+
+.lv-hero__drum {
+  width: 540px;
+  height: 540px;
+  top: 50%;
+  right: -60px;
+  transform: translateY(-50%);
+  opacity: 0.72;
+}
+
+@keyframes lv-drum-center-spin {
+  from { transform: translateY(-50%) rotate(0deg); }
+  to { transform: translateY(-50%) rotate(360deg); }
+}
+
+.lv-hero__drum {
+  animation: lv-drum-center-spin 115s linear infinite;
+}
+
+.lv-hero__grid {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  gap: var(--sp-7);
+  align-items: center;
+}
+
+.lv-hero__title {
+  margin: 14px 0 14px;
+  font-size: var(--fs-display);
+  line-height: 1.15;
+  color: var(--text);
+}
+
+.lv-hero__title-accent {
+  display: block;
+  color: var(--accent);
+}
+
+.lv-hero__lead {
+  margin: 0 0 22px;
+  font-size: var(--fs-lead);
+  color: var(--text-muted);
+  max-width: 46ch;
+}
+
+.lv-quote {
+  margin: 0 0 26px;
+  padding: 4px 0 4px 18px;
+  border-left: 4px solid var(--accent);
+  max-width: 48ch;
+}
+
+.lv-quote p {
+  margin: 0 0 6px;
+  font-weight: 700;
+  font-size: 1.04rem;
+  line-height: 1.5;
+  color: var(--text);
+}
+
+.lv-quote em {
+  font-style: normal;
+  color: var(--accent);
+}
+
+.lv-quote figcaption {
+  font-size: var(--fs-caption);
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.lv-hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px;
+}
+
+.lv-hero__text-link {
+  font-weight: 700;
+  font-size: var(--fs-body);
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+/* Fanned 3-Card Art Stack (Inspired by /ve-du-an/ hero stack) */
+.lv-fan-stage {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 410px;
+}
+
+.lv-fan-stack {
+  position: relative;
+  width: 310px;
+  height: 330px;
+}
+
+.lv-fan-card {
+  position: absolute;
+  inset: 0;
+  border-radius: var(--radius-md);
+  background: var(--bg-alt);
+  border: var(--border-w) solid var(--border);
+  box-shadow: var(--shadow-card);
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+  transition: transform var(--dur-base) var(--ease-out), z-index 0s;
+  cursor: pointer;
+}
+
+.lv-fan-card img {
+  width: 100%;
+  flex: 1;
+  object-fit: cover;
+  border-radius: 10px;
+  transition: transform var(--dur-img) var(--ease-out);
+}
+
+.lv-fan-card__meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 8px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.lv-fan-card--left {
+  transform: translate(-58px, 18px) rotate(-10deg);
+  z-index: 1;
+}
+
+.lv-fan-card--center {
+  transform: translate(0, 0) rotate(0deg);
+  z-index: 2;
+}
+
+.lv-fan-card--right {
+  transform: translate(58px, 20px) rotate(10deg);
+  z-index: 1;
+}
+
+.lv-fan-card:hover {
+  z-index: 5;
+  transform: translateY(-8px) scale(1.03) rotate(0deg);
+}
+
+.lv-fan-card:hover img {
+  transform: scale(1.03);
+}
+
+.lv-sticker {
+  position: absolute;
+  z-index: 4;
+  pointer-events: none;
+}
+
+.lv-sticker--1 { top: -8px; left: 8px; }
+.lv-sticker--2 { bottom: 6px; right: 2px; }
+.lv-sticker--3 { top: 20px; right: 12px; }
+
+/* Official HF Banner Band */
+.lv-banner-wrap {
+  margin-top: var(--sp-6);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  border: var(--border-w) solid var(--border);
+  box-shadow: var(--shadow-card);
+  background: var(--bg-alt);
+}
+
+.lv-banner-wrap img {
+  width: 100%;
+  height: auto;
+}
+
+.lv-banner-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 18px;
+  border-top: var(--border-w) solid var(--border-subtle);
+  font-size: var(--fs-caption);
+  color: var(--text-muted);
+}
+
+/* Metric Ledger Strip */
+.lv-metrics-strip {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  border-top: var(--border-w) solid var(--text);
+  border-bottom: var(--border-w) solid var(--border-subtle);
+  margin-top: var(--sp-6);
+}
+
+.lv-metric {
+  padding: 20px 18px;
+  position: relative;
+}
+
+.lv-metric:not(:first-child)::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 18px;
+  bottom: 18px;
+  width: 2px;
+  background: var(--border-subtle);
+}
+
+.lv-metric__num {
+  font-family: var(--font-display);
+  font-size: clamp(1.7rem, 2.5vw, 2.3rem);
+  font-weight: 700;
+  line-height: 1.15;
+  color: var(--accent);
+  font-variant-numeric: tabular-nums;
+}
+
+.lv-metric__label {
+  font-size: var(--fs-small);
+  font-weight: 700;
+  color: var(--text);
+  margin-top: 4px;
+}
+
+.lv-metric__sub {
+  font-size: var(--fs-caption);
+  color: var(--text-muted);
+}
+
+/* ============================================================================
+ * 2. VỀ DỰ ÁN — TINTED STORY CONTAINER (Inspired by /ve-du-an/ .story)
+ * ============================================================================ */
+.lv-story-box {
+  border-radius: var(--radius-lg);
+  background: var(--surface-tint);
+  padding: var(--sp-6);
+  display: grid;
+  grid-template-columns: 1.05fr 1fr;
+  gap: var(--sp-7);
+  align-items: start;
+}
+
+.lv-story-box__heading {
+  margin: 0 0 14px;
+  font-family: var(--font-body);
+  font-size: var(--fs-h3);
+  font-weight: 700;
+  line-height: 1.3;
+  color: var(--text);
+  text-wrap: balance;
+}
+
+.lv-story-box__prose p {
+  margin: 0 0 14px;
+  color: var(--text-muted);
+}
+
+.lv-story-box__prose strong {
+  color: var(--text);
+}
+
+.lv-why-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.lv-why-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  padding-block: 18px;
+  border-bottom: var(--border-w) solid var(--border-subtle);
+}
+
+.lv-why-row:first-child { padding-top: 0; }
+.lv-why-row:last-child { border-bottom: 0; padding-bottom: 0; }
+
+.lv-why-row p {
+  margin: 0;
+  font-size: var(--fs-small);
+  color: var(--text-muted);
+}
+
+.lv-why-row b {
+  display: block;
+  font-size: var(--fs-body);
+  color: var(--text);
+  margin-bottom: 3px;
+}
+
+/* 54-Ethnic Horizon & 5 Language Families */
+.lv-horizon-card {
+  margin-top: var(--sp-6);
+  display: grid;
+  grid-template-columns: 1.15fr 1fr;
+  gap: var(--sp-6);
+  align-items: center;
+}
+
+.lv-horizon-art {
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  border: var(--border-w) solid var(--border);
+  box-shadow: var(--shadow-card);
+  background: var(--bg-alt);
+}
+
+.lv-horizon-art img {
+  width: 100%;
+  height: auto;
+}
+
+.lv-progress-bar {
+  height: 10px;
+  border-radius: var(--radius-pill);
+  background: var(--surface);
+  overflow: hidden;
+  margin: 10px 0 8px;
+}
+
+.lv-progress-bar__fill {
+  height: 100%;
+  width: 15%;
+  min-width: 42px;
+  border-radius: var(--radius-pill);
+  background: linear-gradient(90deg, var(--accent-fill), var(--highlight));
+}
+
+.lv-families-row {
+  margin-top: var(--sp-5);
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.lv-family-pill {
+  padding: 14px;
+  border-radius: var(--radius-md);
+  background: var(--bg);
+  border: var(--border-w) solid var(--border);
+}
+
+.lv-family-pill--seeking {
+  border-style: dashed;
+  background: var(--surface-tint);
+}
+
+.lv-family-pill__tag {
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.lv-family-pill__name {
+  margin: 4px 0;
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  color: var(--text);
+}
+
+.lv-family-pill__langs {
+  margin: 0 0 6px;
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+
+.lv-family-pill__count {
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: var(--highlight-text);
+}
+
+/* ============================================================================
+ * 3. DẤU ẤN DỮ LIỆU — CATALOG MASTHEAD, CAROUSEL & 3-COL HAIRLINE GRID (/dau-an/)
+ * ============================================================================ */
+.dx-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: var(--fs-caption);
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin-bottom: 8px;
+}
+
+.dx-bar__counts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px;
+  color: var(--text);
+}
+
+.dx-bar sup {
+  font-size: 0.72em;
+  color: var(--accent);
+  margin-left: 2px;
+}
+
+.dx-title {
+  margin: 0;
+  padding-bottom: 18px;
+  font-size: var(--fs-display);
+  line-height: 1.15;
+  letter-spacing: 0.01em;
+  border-bottom: var(--border-w) solid var(--text);
+}
+
+/* Featured Language Asymmetric 5:7 Carousel */
+.ft-carousel {
+  display: grid;
+  grid-template-columns: 5fr 7fr;
+  gap: var(--sp-6);
+  padding-top: var(--sp-5);
+  padding-bottom: var(--sp-7);
+}
+
+.ft-carousel__left {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: var(--sp-4);
+}
+
+.ft-carousel__meta {
+  font-size: var(--fs-caption);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.ft-carousel__title {
+  margin: 8px 0 12px;
+  font-size: var(--fs-h2);
+  line-height: 1.2;
+}
+
+.ft-carousel__lead {
+  margin: 0 0 10px;
+  font-size: var(--fs-lead);
+  color: var(--text);
+  max-width: 42ch;
+}
+
+.ft-carousel__note {
+  margin: 0;
+  font-size: var(--fs-small);
+  color: var(--text-muted);
+  max-width: 46ch;
+}
+
+.ft-carousel__disclaimer {
+  padding-top: 14px;
+  border-top: var(--border-w) solid var(--text);
+  font-size: var(--fs-small);
+  color: var(--text-muted);
+}
+
+.ft-carousel__disclaimer b {
+  color: var(--accent);
+}
+
+.ft-carousel__stage {
+  border-radius: var(--radius-sm);
+  background: var(--bg-alt);
+  border: var(--border-w) solid var(--border);
+  padding: var(--sp-6);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 360px;
+}
+
+.ft-sample-script {
+  font-size: clamp(1.25rem, 1.8vw, 1.7rem);
+  line-height: 1.6;
+  color: var(--text);
+  font-weight: 600;
+  margin: 12px 0;
+}
+
+.ft-sample-vi {
+  margin: 0;
+  padding-top: 14px;
+  border-top: 1.5px dashed var(--border);
+  font-size: var(--fs-body);
+  color: var(--text-muted);
+}
+
+.ft-carousel__pager {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 14px;
+  margin-top: 14px;
+  border-top: 1px solid var(--border-subtle);
+}
+
+.ft-carousel__counter {
+  font-size: 1.15rem;
+  font-weight: 300;
+  font-variant-numeric: tabular-nums;
+  color: var(--text-muted);
+}
+
+.ft-carousel__counter strong {
+  color: var(--text);
+  font-weight: 700;
+}
+
+.ft-carousel__arrows {
+  display: flex;
+  gap: 6px;
+}
+
+.arrow-btn {
+  width: 44px;
+  height: 44px;
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--text);
+  font-size: 1.1rem;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  transition: border-color var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out);
+}
+
+.arrow-btn:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+/* Filter Bar */
+.lv-filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: var(--sp-5);
+}
+
+.lv-filter-btn {
+  min-height: 38px;
+  padding: 6px 14px;
+  border-radius: var(--radius-pill);
+  border: 1.5px solid var(--border);
+  background: transparent;
+  color: var(--text-muted);
+  font-family: var(--font-body);
+  font-size: var(--fs-caption);
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  transition: all var(--dur-fast) var(--ease-out);
+}
+
+.lv-filter-btn:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.lv-filter-btn.is-active {
+  background: var(--accent-fill);
+  border-color: var(--accent-fill);
+  color: var(--on-accent);
+}
+
+/* 3-Column Editorial Frameless Catalog Grid (like /dau-an/ .all__grid) */
+.sc-grid {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  column-gap: var(--sp-7);
+  row-gap: var(--sp-6);
+}
+
+.sc-grid > li {
+  position: relative;
+}
+
+.sc-grid > li::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 24px;
+  left: calc(var(--sp-7) * -0.5);
+  width: 2px;
+  background: var(--border-subtle);
+}
+
+.sc-grid > li:nth-child(3n + 1)::before {
+  display: none;
+}
+
+.sc-card {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  padding-bottom: var(--sp-5);
+  border-bottom: var(--border-w) solid var(--border-subtle);
+}
+
+.sc-card__plate {
+  border-radius: var(--radius-sm);
+  background: var(--bg-alt);
+  border: 1px solid var(--border-subtle);
+  padding: 16px;
+  margin-bottom: 14px;
+  min-height: 132px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  transition: border-color var(--dur-fast) var(--ease-out);
+}
+
+.sc-card:hover .sc-card__plate {
+  border-color: var(--accent);
+}
+
+.sc-card__cap {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: var(--fs-caption);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-bottom: 6px;
+}
+
+.sc-card__idx {
+  color: var(--h, var(--accent));
+}
+
+.sc-card__count {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--text-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.sc-card__sq {
+  width: 7px;
+  height: 7px;
+  background: var(--text);
+  display: inline-block;
+}
+
+.sc-card__title {
+  margin: 0 0 6px;
+  font-family: var(--font-display);
+  font-size: var(--fs-h3);
+  line-height: 1.25;
+  color: var(--text);
+  transition: color var(--dur-fast) var(--ease-out);
+}
+
+.sc-card:hover .sc-card__title {
+  color: var(--accent);
+}
+
+.sc-card__summary {
+  margin: 0 0 12px;
+  font-size: var(--fs-small);
+  color: var(--text-muted);
+}
+
+.sc-split-bar {
+  display: flex;
+  height: 5px;
+  border-radius: var(--radius-pill);
+  overflow: hidden;
+  background: var(--surface);
+  margin-top: auto;
+  margin-bottom: 6px;
+}
+
+.sc-split-train { background: var(--accent-fill); }
+.sc-split-val { background: var(--highlight); }
+.sc-split-test { background: var(--hue-6); }
+
+.sc-split-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--text-muted);
+}
+
+/* ============================================================================
+ * 4. SÂN CHƠI NGÔN NGỮ (Inspired by /san-choi/ with ✦ sparkles & MỚI badges)
+ * ============================================================================ */
+.scp-sec {
+  position: relative;
+  overflow: hidden;
+}
+
+.scp-sparkle {
+  position: absolute;
+  font-size: 1.1rem;
+  opacity: 0.55;
+  pointer-events: none;
+  animation: scp-twinkle 3.8s ease-in-out infinite;
+}
+
+@keyframes scp-twinkle {
+  0%, 100% { transform: scale(0.9); opacity: 0.35; }
+  50% { transform: scale(1.2); opacity: 0.85; }
+}
+
+.scp-head {
+  text-align: center;
+  max-width: 700px;
+  margin: 0 auto var(--sp-6);
+}
+
+.scp-head__title {
+  margin: 10px 0 10px;
+  font-size: var(--fs-h1);
+  line-height: 1.2;
+}
+
+.scp-mode-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin-bottom: var(--sp-6);
+}
+
+.scp-mode-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 8px 18px;
+  border-radius: var(--radius-pill);
+  border: var(--border-w) solid var(--border);
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-body);
+  font-size: var(--fs-small);
+  font-weight: 700;
+  cursor: pointer;
+  transition: all var(--dur-fast) var(--ease-out);
+}
+
+.scp-mode-btn:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.scp-mode-btn.is-active {
+  background: var(--accent-fill);
+  border-color: var(--accent-fill);
+  color: var(--on-accent);
+}
+
+.badge-new {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 2px 8px;
+  border-radius: var(--radius-pill);
+  background: var(--accent-fill);
+  color: var(--on-accent);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.scp-mode-btn.is-active .badge-new {
+  background: var(--bg);
+  color: var(--accent);
+}
+
+/* Playground Interactive Stage */
+.scp-stage {
+  border-radius: var(--radius-lg);
+  background: var(--bg);
+  border: var(--border-w) solid var(--border);
+  box-shadow: var(--shadow-card);
+  padding: var(--sp-6);
+}
+
+.scp-explorer-grid {
+  display: grid;
+  grid-template-columns: 0.9fr 1.1fr;
+  gap: var(--sp-6);
+  align-items: start;
+}
+
+.scp-art-frame {
+  position: relative;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  border: var(--border-w) solid var(--border);
+  background: var(--bg-alt);
+}
+
+.scp-art-frame img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+}
+
+.scp-art-badge {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+}
+
+.scp-pair-card {
+  padding: var(--sp-5);
+  border-radius: var(--radius-md);
+  background: var(--bg-alt);
+  border: var(--border-w) solid var(--border);
+  margin-bottom: 14px;
+}
+
+.scp-pair-card__label {
+  font-size: var(--fs-caption);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 6px;
+}
+
+.scp-multiway-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.scp-multiway-cell {
+  padding: 16px;
+  border-radius: var(--radius-sm);
+  background: var(--bg-alt);
+  border: 1.5px solid var(--border);
+}
+
+/* Cultural Guess Quiz */
+.quiz-options {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 16px;
+}
+
+.quiz-opt {
+  min-height: 48px;
+  padding: 10px 16px;
+  border-radius: var(--radius-sm);
+  border: var(--border-w) solid var(--border);
+  background: var(--bg-alt);
+  color: var(--text);
+  font-family: var(--font-body);
+  font-size: var(--fs-small);
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color var(--dur-fast) var(--ease-out), background-color var(--dur-fast) var(--ease-out);
+}
+
+.quiz-opt:hover:not(:disabled) {
+  border-color: var(--accent);
+}
+
+.quiz-opt.is-correct {
+  border-color: var(--hue-5);
+  background: color-mix(in srgb, var(--hue-5) 16%, var(--bg));
+}
+
+.quiz-opt.is-wrong {
+  border-color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 14%, var(--bg));
+}
+
+.quiz-feedback {
+  margin-top: 14px;
+  padding: 14px 16px;
+  border-radius: var(--radius-sm);
+  border-left: 4px solid var(--highlight);
+  background: var(--bg-alt);
+  font-size: var(--fs-small);
+}
+
+/* ============================================================================
+ * 5. ACKNOWLEDGEMENTS & ROADMAP LEDGER + CODE
+ * ============================================================================ */
+.ack-tiers {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--sp-5);
+  margin-bottom: var(--sp-6);
+}
+
+.ack-tier {
+  padding: var(--sp-5);
+  border-radius: var(--radius-md);
+  background: var(--bg-alt);
+  border: var(--border-w) solid var(--border);
+  box-shadow: var(--shadow-card);
+}
+
+.ack-tier__num {
+  font-family: var(--font-display);
+  font-size: 1.55rem;
+  font-weight: 700;
+  color: var(--accent);
+  margin: 4px 0 8px;
+}
+
+.ack-table-wrap {
+  overflow-x: auto;
+  border-top: var(--border-w) solid var(--text);
+  margin-bottom: var(--sp-6);
+}
+
+.ack-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--fs-small);
+}
+
+.ack-table th {
+  text-align: left;
+  padding: 12px 14px;
+  font-size: var(--fs-caption);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  border-bottom: var(--border-w) solid var(--border);
+}
+
+.ack-table td {
+  padding: 13px 14px;
+  border-bottom: 1px solid var(--border-subtle);
+  vertical-align: top;
+}
+
+.ack-table th.ack-table__num,
+.ack-table__num {
+  text-align: right;
+  font-family: var(--font-mono);
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.ack-repro-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  margin-bottom: var(--sp-6);
+}
+
+.ack-repro-card {
+  padding: 14px 16px;
+  border-radius: var(--radius-sm);
+  background: var(--bg-alt);
+  border: 1.5px solid var(--border);
+  font-size: var(--fs-small);
+}
+
+.ack-repro-card strong {
+  display: block;
+  color: var(--text);
+  margin-bottom: 4px;
+}
+
+.ack-repro-card span {
+  display: block;
+  font-size: var(--fs-caption);
+  color: var(--text-muted);
+}
+
+/* Code & BibTeX */
+.code-grid {
+  display: grid;
+  grid-template-columns: 1.25fr 1fr;
+  gap: var(--sp-5);
+}
+
+.code-card {
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  border: var(--border-w) solid var(--border);
+  background: var(--code-bg);
+  color: var(--code-text);
+  display: flex;
+  flex-direction: column;
+}
+
+.code-card__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 10px 14px;
+  border-bottom: 1px solid rgba(212, 180, 131, 0.22);
+}
+
+.code-tab {
+  border: 0;
+  background: transparent;
+  color: var(--code-muted);
+  font-family: var(--font-body);
+  font-size: 0.76rem;
+  font-weight: 600;
+  padding: 4px 10px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.code-tab.is-active {
+  background: rgba(196, 154, 60, 0.22);
+  color: #f5edd8;
+}
+
+.code-copy {
+  border: 1px solid rgba(196, 154, 60, 0.45);
+  background: transparent;
+  color: #f0ca7a;
+  font-family: var(--font-body);
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 4px 10px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.code-pre {
+  margin: 0;
+  padding: 16px;
+  overflow-x: auto;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  line-height: 1.6;
+}
+
+/* ============================================================================
+ * RESPONSIVE BREAKPOINTS
+ * ============================================================================ */
+@media (max-width: 1024px) {
+  .lv-hero__grid,
+  .lv-story-box,
+  .lv-horizon-card,
+  .ft-carousel,
+  .scp-explorer-grid,
+  .code-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .lv-metrics-strip {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .lv-families-row {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .sc-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .sc-grid > li::before { display: block; }
+  .sc-grid > li:nth-child(2n + 1)::before { display: none; }
+
+  .ack-tiers,
+  .ack-repro-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 680px) {
+  .lv-main {
+    padding-top: 132px;
+  }
+
+  .lv-fan-stage {
+    min-height: 310px;
+  }
+
+  .lv-fan-stack {
+    width: 230px;
+    height: 250px;
+  }
+
+  .lv-fan-card--left { transform: translate(-34px, 12px) rotate(-8deg); }
+  .lv-fan-card--right { transform: translate(34px, 14px) rotate(8deg); }
+
+  .lv-metrics-strip,
+  .lv-families-row,
+  .sc-grid,
+  .scp-multiway-grid,
+  .quiz-options {
+    grid-template-columns: 1fr;
+  }
+
+  .sc-grid > li::before {
+    display: none !important;
+  }
+
+  .lv-metric:not(:first-child)::before {
+    display: none;
+  }
+
+  .lv-metric {
+    border-top: 1px solid var(--border-subtle);
+  }
+
+  .lv-metric:first-child {
+    border-top: 0;
+  }
+
+  .lv-story-box,
+  .scp-stage {
+    padding: var(--sp-5);
+  }
+}

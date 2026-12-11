@@ -5,222 +5,26 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Nhan Tran - Research Portfolio</title>
     <meta name="description" content="Nhan Tran is a second-year Information Technology student researching neural machine translation for morphologically rich and low-resource languages.">
-    <meta name="keywords" content="Nhan Tran, Nhan Duy Tran, neural machine translation, morphology, low-resource languages, PTIT">
-    <link rel="icon" href="favicon.svg" type="image/svg+xml" sizes="any">
-    <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
-    <link rel="stylesheet" type="text/css" href="./stylesheet.css">
+    <meta name="keywords" content="Nhan Tran, Nhan Duy Tran, neural machine translation, morphology, low-resource languages, PTIT, LacViet-MT">
+    <meta name="theme-color" content="#faf6ee">
+    <link rel="icon" href="./favicon.svg" type="image/svg+xml" sizes="any">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,600,45,1;0,9..144,700,45,1;1,9..144,600,45,1;1,9..144,700,45,1&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+    <script>
+        (function () {
+            var saved = localStorage.getItem('theme') || localStorage.getItem('profile-theme');
+            var dark = saved === 'dark' || (!saved && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
+            if (dark) {
+                document.documentElement.setAttribute('data-theme', 'dark');
+                var m = document.querySelector('meta[name="theme-color"]');
+                if (m) m.setAttribute('content', '#1e1410');
+            }
+        })();
+    </script>
 </head>
 <body>
-    <button onclick="topFunction()" id="backToTop" title="Go to top">
-        <svg viewBox="0 0 24 24"><polyline points="18 15 12 9 6 15"></polyline></svg>
-    </button>
-
-    <div id="container">
-        <button id="theme-toggle" title="Toggle dark mode" aria-label="Toggle dark mode">
-            <svg id="sun-icon" style="display:none" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>
-            <svg id="moon-icon" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
-        </button>
-        <header class="profile-section">
-            <div class="portrait-wrapper">
-                <img src="./files/portrait-studio.png" alt="Nhan Tran" class="portrait">
-            </div>
-            <div class="bio-wrapper">
-                <h1>Nhan Duy Tran</h1>
-                <div class="role-tag">Research Collaborator @ <a href="https://ura.hcmut.edu.vn/" target="_blank" rel="noopener">URA Research Group, HCMUT</a></div>
-                <p>I am a second-year Information Technology student at the <a href="https://ptit.edu.vn/" target="_blank" rel="noopener">Posts and Telecommunications Institute of Technology (PTIT)</a>.</p>
-                <p>My research focuses on neural machine translation for morphologically rich languages, low-resource languages, and ethnic minority languages.</p>
-                <div class="social-links">
-                    <a href="https://scholar.google.com/citations?user=SgZL230AAAAJ&amp;hl=vi" target="_blank" rel="noopener">Google Scholar</a>
-                    <a href="https://github.com/HeyDunaX" target="_blank" rel="noopener">GitHub</a>
-                    <a href="https://www.linkedin.com/in/tranduynhan/" target="_blank" rel="noopener">LinkedIn</a>
-                    <a href="https://orcid.org/0009-0001-0243-3550" target="_blank" rel="noopener">ORCID</a>
-                </div>
-            </div>
-        </header>
-
-        <nav class="tabs-nav">
-            <button class="tab-btn active" onclick="openTab(event, 'research')">Overview</button>
-            <button class="tab-btn" onclick="openTab(event, 'publications')">Publications</button>
-            <button class="tab-btn" onclick="openTab(event, 'activities')">Activities</button>
-            <button class="tab-btn" onclick="openTab(event, 'miscellaneous')">Miscellaneous</button>
-            <a class="tab-link-featured" href="./proj/lacviet.html" title="LacViet-MT: Multilingual Parallel Corpus for Vietnamese Ethnic Languages"><svg class="vn-flag-inline" viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" rx="2.5" fill="#da251d"/><polygon fill="#ffcd00" points="15,4.2 16.38,8.45 20.85,8.45 17.23,11.08 18.62,15.33 15,12.7 11.38,15.33 12.77,11.08 9.15,8.45 13.62,8.45"/></svg><span>LacViet</span><span aria-hidden="true">&#8599;</span></a>
-        </nav>
-
-        <div id="research" class="tab-content active">
-            <div class="featured-spotlight">
-                <div class="featured-spotlight-body">
-                    <div class="featured-spotlight-kicker"><svg class="vn-flag-inline" viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" rx="2.5" fill="#da251d"/><polygon fill="#ffcd00" points="15,4.2 16.38,8.45 20.85,8.45 17.23,11.08 18.62,15.33 15,12.7 11.38,15.33 12.77,11.08 9.15,8.45 13.62,8.45"/></svg><span>Featured Open Community Dataset</span></div>
-                    <div class="featured-spotlight-title">LacViet-MT: Multilingual Parallel Corpus for Vietnamese Ethnic Languages</div>
-                    <p class="featured-spotlight-desc">102,263 open, script-aware, leakage-free pairs across 7 Vietnamese ethnic languages (Tày, Ê-đê, Hrê, Chăm Latin &amp; Akhar Thrah, Khmer, H&#39;Mông, Thái Đen). Built automatically — welcoming native-speaker evaluation &amp; community contributions.</p>
-                </div>
-                <div class="featured-spotlight-actions">
-                    <a class="featured-spotlight-cta" href="./proj/lacviet.html">Explore Story →</a>
-                    <a class="featured-spotlight-secondary" href="https://huggingface.co/datasets/HeyDunaX/LacViet-MT" target="_blank" rel="noopener">Hugging Face</a>
-                </div>
-            </div>
-
-            <section-title>Research Interests</section-title>
-            <ul>
-                <li><b>Neural Machine Translation:</b> Building and evaluating translation systems for languages with limited supervision.</li>
-                <li><b>Morphology-Aware NLP:</b> Understanding how morphological structure can improve tokenization and model adaptation.</li>
-                <li><b>Low-Resource and Ethnic Minority Languages:</b> Developing inclusive language technologies for Vietnamese ethnic minority communities.</li>
-            </ul>
-
-            <section-title>News</section-title>
-            <div class="news-scroller at-top at-bottom">
-                <ul class="news-list">
-                    <li><b>[DEC 2026]</b> Released <a href="./proj/lacviet.html"><strong>LacViet-MT</strong></a> — an open community parallel corpus of <strong>102,263</strong> pairs across 7 Vietnamese ethnic languages &amp; 4 scripts on <a href="https://huggingface.co/datasets/HeyDunaX/LacViet-MT" target="_blank" rel="noopener">Hugging Face</a>, inviting native-speaker evaluation and community contributions.</li>
-                    <li><b>[NOV 2026]</b> Our paper <strong><i>Cross-Layer Residual Rewiring and Latent Semantic Regularization for Endangered-Language Translation: A Case Study on Amis-Mandarin</i></strong> was accepted to the Tenth Workshop on the Use of Computational Methods in the Study of Endangered Languages (ComputEL-10).</li>
-                    <li><b>[OCT 2026]</b> Our paper <strong><i>Mind the Morphology: Morphology-Aware Tokenizer Adaptation under Constrained Fine-Tuning</i></strong> was accepted to SOICT 2026.</li>
-                    <li><b>[JAN 2026]</b> Our paper <strong><i>Not All Data Augmentation Works: A Typology-Aware Study for Low-Resource Neural Machine Translation in Vietnamese Ethnic Minority Languages</i></strong> was accepted to the AAAI 2026 Workshop on Language Models for Under-Represented Communities (LM4UC).</li>
-                </ul>
-            </div>
-
-            <section-title>Contact</section-title>
-            <p>Posts and Telecommunications Institute of Technology<br>
-                <a class="email-tag" href="mailto:nhantd@stu.ptit.edu.vn">nhantd@stu.ptit.edu.vn</a><br>
-                <a class="email-tag" href="mailto:nhantd.rs@gmail.com">nhantd.rs@gmail.com</a>
-            </p>
-        </div>
-
-        <div id="publications" class="tab-content">
-            <p style="font-size: 1rem; color: var(--text-light); margin-bottom: 20px;">* denotes equal contribution.</p>
-            <span class="year-tag">2026</span>
-            <div class="pub-card">
-                <span class="pub-title">Cross-Layer Residual Rewiring and Latent Semantic Regularization for Endangered-Language Translation: A Case Study on Amis-Mandarin</span>
-                <span class="pub-venue">ComputEL-10</span><br>
-                Long Song Thien Nguyen, <span class="author-me">Nhan Tran</span>, Dat Truong, Tri Ho and Tho Quan
-            </div>
-            <div class="pub-card">
-                <span class="pub-title">Mind the Morphology: Morphology-Aware Tokenizer Adaptation under Constrained Fine-Tuning</span>
-                <span class="pub-venue">SOICT 2026 · Oral Presentation · Springer CCIS Proceedings</span><br>
-                <span class="author-me">Nhan Tran</span>, Hung To and Hai Nguyen Thi Tuyet<br>
-                [<a href="./proj/morphel.html">website</a>] [<a href="https://github.com/HeyDunaX/MorpheL" target="_blank" rel="noopener">code</a>]
-            </div>
-            <div class="pub-card">
-                <span class="pub-title">Not All Data Augmentation Works: A Typology-Aware Study for Low-Resource Neural Machine Translation in Vietnamese Ethnic Minority Languages</span>
-                <span class="pub-venue">AAAI 2026 Workshop · LM4UC</span><br>
-                Long Nguyen, Dat T. Truong, <span class="author-me">Nhan D. Tran</span>, Quynh Vo, Quy Tran Nguyen and Tho Quan<br>
-                [<a href="https://openreview.net/forum?id=XziOk4BTfv#discussion" target="_blank" rel="noopener">paper</a>]
-            </div>
-        </div>
-
-        <div id="activities" class="tab-content">
-            <section-title>Open-Source Artifacts</section-title>
-            <ul>
-                <li><b>LacViet:</b> An open, deterministic, script-aware multilingual parallel corpus (102,263 open pairs across 7 languages and 4 scripts, plus 181,450 reproducible-only pairs) welcoming native-speaker review and community contributions.<br>
-                    [<a href="./proj/lacviet.html">project page</a>] [<a href="https://huggingface.co/datasets/HeyDunaX/LacViet-MT" target="_blank" rel="noopener">Hugging Face</a>]</li>
-                <li><b>MorpheL:</b> A morphology-aware tokenizer adaptation method for multilingual models, with code and reproducibility artifacts released for the SOICT 2026 paper.<br>
-                    [<a href="https://github.com/HeyDunaX/MorpheL" target="_blank" rel="noopener">GitHub</a>] [<a href="./proj/morphel.html">project website</a>]</li>
-            </ul>
-
-            <section-title>Honors &amp; Awards</section-title>
-            <ul>
-                <li><b>First Prize, Regional Round</b>, 31st National Youth Informatics Contest, Table D3 (2025), Center for Science, Technology and Young Talent Development.</li>
-                <li><b>Encouragement Prize, National Final Round</b>, 31st National Youth Informatics Contest, Table D3 (2025), Central Youth Union.</li>
-                <li><b>Second Prize</b>, 34th Ho Chi Minh City Youth Informatics Contest, Table D3 (2025), Ho Chi Minh City Youth Union.</li>
-                <li><b>Second Prize</b>, Ho Chi Minh City Science and Engineering Fair, Software Systems category (2025), Department of Education and Training of Ho Chi Minh City.</li>
-                <li><b>Bronze Medal</b>, 13th Ho Chi Minh City Design, Fabrication and Application Competition, Table A (2025), Ho Chi Minh City Youth Union.</li>
-                <li><b>Bronze Medal</b>, 11th Ho Chi Minh City Design, Fabrication and Application Competition (2023), awarded in 2024 by the Ho Chi Minh City Youth Union.</li>
-            </ul>
-        </div>
-
-        <div id="miscellaneous" class="tab-content">
-            <section-title>Languages</section-title>
-            <ul>
-                <li><b>Vietnamese</b> and <b>English</b></li>
-            </ul>
-
-            <section-title>Beyond Research</section-title>
-            <ul>
-                <li><b>Vietnamese–Tày Machine Translation:</b> Co-developed a bilingual machine translation project with a friend to support the preservation of Vietnam&#39;s ethnic minority languages.</li>
-                <li><b>NIRV Community:</b> Building a small community for people who want to work and learn together. <a href="https://nirv.id.vn/vi" target="_blank" rel="noopener">Visit the community</a>.</li>
-            </ul>
-
-            <section-title>Exploring Next</section-title>
-            <ul>
-                <li><b>Computer Vision:</b> Learning how computers perceive and understand visual objects.</li>
-                <li><b>Current topics:</b> AI ethics, machine translation, and information retrieval.</li>
-            </ul>
-        </div>
-
-        <footer>&copy; 2026 Nhan Duy Tran.</footer>
-    </div>
-
-    <script>
-        function activateTab(tabName) {
-            const target = document.getElementById(tabName);
-            if (!target || !target.classList.contains('tab-content')) return false;
-            document.querySelectorAll('.tab-content').forEach(tab => {
-                tab.style.display = 'none';
-                tab.classList.remove('active');
-            });
-            document.querySelectorAll('.tab-btn').forEach(button => {
-                const isMatch = button.getAttribute('onclick')?.includes(`'${tabName}'`);
-                button.classList.toggle('active', Boolean(isMatch));
-            });
-            target.style.display = 'block';
-            target.classList.add('active');
-            return true;
-        }
-
-        function openTab(evt, tabName) {
-            activateTab(tabName);
-            if (evt && evt.currentTarget) evt.currentTarget.classList.add('active');
-            if (window.innerWidth < 768) {
-                window.scrollTo({ top: document.querySelector('.tabs-nav').offsetTop - 10, behavior: 'smooth' });
-            }
-        }
-
-        function syncTabFromHash() {
-            const hashTab = window.location.hash.replace(/^#/, '');
-            if (hashTab) activateTab(hashTab);
-        }
-        syncTabFromHash();
-        window.addEventListener('hashchange', syncTabFromHash);
-
-        const backToTop = document.getElementById('backToTop');
-        window.onscroll = () => {
-            backToTop.style.display = document.documentElement.scrollTop > 0 ? 'block' : 'none';
-        };
-        function topFunction() {
-            window.scrollTo({ top: 0, behavior: 'smooth' });
-        }
-
-        const newsScroller = document.querySelector('.news-scroller');
-        function updateNewsFade() {
-            if (!newsScroller) return;
-            const isScrollable = newsScroller.scrollHeight > newsScroller.clientHeight + 1;
-            newsScroller.classList.toggle('is-scrollable', isScrollable);
-            newsScroller.classList.toggle('at-top', newsScroller.scrollTop <= 1);
-            newsScroller.classList.toggle('at-bottom', newsScroller.scrollTop + newsScroller.clientHeight >= newsScroller.scrollHeight - 1);
-        }
-        newsScroller?.addEventListener('scroll', updateNewsFade, { passive: true });
-        window.addEventListener('resize', updateNewsFade);
-        updateNewsFade();
-
-        const themeToggle = document.getElementById('theme-toggle');
-        const sunIcon = document.getElementById('sun-icon');
-        const moonIcon = document.getElementById('moon-icon');
-        const savedTheme = localStorage.getItem('profile-theme');
-        if (savedTheme !== 'light') document.documentElement.setAttribute('data-theme', 'dark');
-        function updateThemeIcon() {
-            const dark = document.documentElement.getAttribute('data-theme') === 'dark';
-            sunIcon.style.display = dark ? 'block' : 'none';
-            moonIcon.style.display = dark ? 'none' : 'block';
-        }
-        updateThemeIcon();
-        themeToggle.addEventListener('click', () => {
-            const dark = document.documentElement.getAttribute('data-theme') === 'dark';
-            if (dark) {
-                document.documentElement.removeAttribute('data-theme');
-                localStorage.setItem('profile-theme', 'light');
-            } else {
-                document.documentElement.setAttribute('data-theme', 'dark');
-                localStorage.setItem('profile-theme', 'dark');
-            }
-            updateThemeIcon();
-        });
-    </script>
+    <div id="root"></div>
+    <script type="module" src="/src/entries/main.jsx"></script>
 </body>
 </html>
