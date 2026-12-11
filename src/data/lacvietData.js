@@ -262,38 +262,13 @@ export const OPEN_UPSTREAM_SOURCES = [
 ];
 
 export const REPRODUCIBLE_SOURCES = [
-  'NgThTy (Bahnar–Vietnamese, MIT)',
-  'cuong06 (Bahnar–Vietnamese, CC-BY-NC-4.0)',
-  'nhatkhangdtp (EAAI-24 Bahnar)',
-  'FiveC (Bahnaric–Vietnamese)',
   'LKAusagi (VietMuong)',
   '21uyennt (Jarai–Vietnamese)',
   'Wycliffe / eBible restricted USFM (Bru, Mnông, Pacoh, Thái Đen)',
   'TTXVN (Southern Khmer news)',
-  'VOV4 (9 Ethnic Channels)',
+  'VOV4 (Ethnic Language Channels)',
   'OPUS Restricted / Copyleft (TED2020, QED, KDE4, GNOME)',
 ];
-
-export const PYTHON_SNIPPET = `from datasets import load_dataset
-
-# Default multilingual corpus (7 open languages, 8 subsets, 102,263 pairs)
-ds = load_dataset("HeyDunaX/LacViet-MT")
-
-# Commercial-only subset (69,051 pairs) or sentence-only evaluation
-ds_comm = ds.filter(lambda x: x["license_tier"] == "open_commercial")
-test_sent = ds["test"].filter(lambda x: x["unit_type"] == "sentence")
-
-# Individual script-specific configs & 4-way UDHR benchmark
-ds_akhar = load_dataset("HeyDunaX/LacViet-MT", "cham_akhar-vi")
-ds_multi = load_dataset("HeyDunaX/LacViet-MT", "multiway_eval")`;
-
-export const BIBTEX = `@dataset{tran2026lacvietmt,
-  title     = {LacViet-MT: Multilingual Parallel Corpus for Vietnamese Ethnic Languages},
-  author    = {Nhan D. Tran},
-  year      = {2026},
-  publisher = {Hugging Face},
-  url       = {https://huggingface.co/datasets/HeyDunaX/LacViet-MT}
-}`;
 
 export const LACVIET_I18N = {
   en: {
@@ -301,7 +276,6 @@ export const LACVIET_I18N = {
     title: 'LacViet-MT',
     lead: 'An open, script-aware, leakage-free multilingual parallel corpus uniting public translation resources across 7 Vietnamese ethnic minority languages and 4 living scripts (Latin, Chăm Akhar Thrah, Tai Viet, and Khmer).',
     ctaHf: 'Hugging Face Dataset ↗',
-    ctaCite: 'Usage & Citation',
     m1Label: 'Open Pairs',
     m1Sub: '69,051 commercial · 33,212 NC',
     m2Label: '7 Languages · 8 Subsets',
@@ -309,7 +283,7 @@ export const LACVIET_I18N = {
     m3Label: 'Cross-Split Leaks',
     m3Sub: '20,691 duplicates removed',
     m4Label: 'Reproducible-Only',
-    m4Sub: '9 restricted sources (SHA-256)',
+    m4Sub: 'Restricted sources (SHA-256)',
 
     sec1Title: 'Motivation & Transparency',
     whyHeading: 'Why this resource',
@@ -333,17 +307,13 @@ export const LACVIET_I18N = {
     compositionNote:
       'Composition note: Chăm subsets are largely dictionary glosses (~93% ≤ 3 words + ~8.5k longer examples), Tày mixes ~70% lexicon entries with ~30% sentences/proverbs, and open Khmer reflects KH-Standard. Filter unit_type == "sentence" for sentence-level MT evaluation.',
 
-    sec3Title: 'Quick Start & Citation',
-    copy: 'Copy',
-    copied: 'Copied',
-
     sec4Title: 'Acknowledgements & Licensing',
     sec4Intro:
-      'LacViet-MT exists only because educators, linguists, native speakers, and open-source maintainers published their corpora first. All upstream license boundaries are strictly respected across three tiers: open_commercial (69,051 pairs), open_noncommercial (33,212 pairs), and reproducible_only (+181,450 pairs, never redistributed).',
+      'LacViet-MT exists only because educators, linguists, native speakers, and open-source maintainers published their corpora first. All upstream license boundaries are strictly respected across open_commercial (69,051 pairs), open_noncommercial (33,212 pairs), and reproducible_only (local SHA-256 scripts, never redistributed).',
     colCreator: 'Upstream Creator & Repository',
     colSubsets: 'Subset(s)',
     colPairs: 'Pairs',
-    reproTitle: 'Reproducible-only & ecosystem gratitude (+181,450 pairs via local SHA-256 scripts):',
+    reproTitle: 'Additional restricted / reproducible-only sources (via local SHA-256 scripts only):',
 
     footerBack: 'Back to Portfolio',
   },
@@ -352,7 +322,6 @@ export const LACVIET_I18N = {
     title: 'LacViet-MT',
     lead: 'Kho ngữ liệu song song đa ngôn ngữ mở, bảo toàn hệ chữ viết và không rò rỉ dữ liệu, quy tụ các nguồn công khai thuộc 7 ngôn ngữ dân tộc thiểu số Việt Nam trên 4 hệ chữ (Latinh, Chăm Akhar Thrah, Thái Việt và Khmer).',
     ctaHf: 'Xem trên Hugging Face ↗',
-    ctaCite: 'Cách dùng & Trích dẫn',
     m1Label: 'Cặp câu mở',
     m1Sub: '69.051 thương mại · 33.212 phi TM',
     m2Label: '7 Ngôn ngữ · 8 Tập',
@@ -360,7 +329,7 @@ export const LACVIET_I18N = {
     m3Label: 'Rò rỉ giữa các tập',
     m3Sub: 'Đã lọc 20.691 trùng lặp',
     m4Label: 'Nguồn tái lập riêng',
-    m4Sub: '9 nguồn hạn chế (SHA-256)',
+    m4Sub: 'Nguồn hạn chế (SHA-256)',
 
     sec1Title: 'Mục Tiêu & Minh Bạch Dữ Liệu',
     whyHeading: 'Lý do xây dựng',
@@ -384,17 +353,13 @@ export const LACVIET_I18N = {
     compositionNote:
       'Lưu ý thành phần: tập Chăm chủ yếu là mục từ điển (~93% ≤ 3 từ + ~8,5 nghìn câu ví dụ), Tày gồm ~70% mục từ điển và ~30% câu/tục ngữ, còn Khmer mở theo chuẩn KH-Standard. Nên lọc unit_type == "sentence" khi đánh giá dịch máy cấp độ câu.',
 
-    sec3Title: 'Sử Dụng Nhanh & Trích Dẫn',
-    copy: 'Sao chép',
-    copied: 'Đã chép',
-
     sec4Title: 'Lời Tri Ân & Bản Quyền Nguồn',
     sec4Intro:
-      'LacViet-MT chỉ có thể hình thành nhờ các nhà nghiên cứu, thầy cô bản ngữ và cộng đồng mã nguồn mở đã công bố dữ liệu trước đó. Dự án tuân thủ chặt ranh giới giấy phép theo 3 tầng: open_commercial (69.051 cặp), open_noncommercial (33.212 cặp) và reproducible_only (+181.450 cặp, không tái phân phối).',
+      'LacViet-MT chỉ có thể hình thành nhờ các nhà nghiên cứu, thầy cô bản ngữ và cộng đồng mã nguồn mở đã công bố dữ liệu trước đó. Dự án tuân thủ chặt ranh giới giấy phép theo các tầng: open_commercial (69.051 cặp), open_noncommercial (33.212 cặp) và reproducible_only (chỉ hỗ trợ script SHA-256 cục bộ, không tái phân phối).',
     colCreator: 'Tác giả & Kho nguồn',
     colSubsets: 'Tập con',
     colPairs: 'Số cặp',
-    reproTitle: 'Tri ân các nguồn nghiên cứu hạn chế (+181.450 cặp chỉ hỗ trợ tái lập cục bộ qua SHA-256):',
+    reproTitle: 'Các nguồn hạn chế / tái lập riêng khác (chỉ qua script SHA-256 cục bộ):',
 
     footerBack: 'Quay lại Portfolio',
   },

@@ -3,11 +3,9 @@ import cmsData from '../generated/cmsData.json';
 import { useTheme } from '../components/ThemeProvider';
 import { VnFlag } from '../components/VnFlag';
 import {
-  BIBTEX,
   LACVIET_I18N,
   LACVIET_SUBSETS,
   OPEN_UPSTREAM_SOURCES,
-  PYTHON_SNIPPET,
   REPRODUCIBLE_SOURCES,
 } from '../data/lacvietData';
 
@@ -35,7 +33,6 @@ export function LacVietPage() {
   const [nonLatinOnly, setNonLatinOnly] = useState(false);
   const [selectedId, setSelectedId] = useState('cham_akhar-vi');
   const [sampleIdx, setSampleIdx] = useState(0);
-  const [copiedKey, setCopiedKey] = useState('');
   const [moreOpen, setMoreOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState('');
   const moreRef = useRef(null);
@@ -82,14 +79,6 @@ export function LacVietPage() {
   );
 
   const activeSample = activeSubset.samples[sampleIdx % activeSubset.samples.length];
-
-  const handleCopy = (key, text) => {
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(text).catch(() => {});
-    }
-    setCopiedKey(key);
-    window.setTimeout(() => setCopiedKey(''), 1600);
-  };
 
   return (
     <>
@@ -220,19 +209,7 @@ export function LacVietPage() {
             >
               {t.ctaHf}
             </a>
-            <a className="lv-btn" href="#citation">
-              {t.ctaCite}
-            </a>
           </div>
-
-          <figure className="lv-banner">
-            <img
-              src="../files/lacviet-mt-banner.png"
-              alt="LacViet-MT official banner"
-              width="1600"
-              height="900"
-            />
-          </figure>
 
           <div className="lv-metrics">
             <div>
@@ -373,48 +350,7 @@ export function LacVietPage() {
           <p className="lv-footnote">{t.compositionNote}</p>
         </section>
 
-        {/* SECTION 3: QUICK START & CITATION */}
-        <section className="lv-sec" id="citation">
-          <div className="lv-sec__head">
-            <h2 className="lv-sec__title">{t.sec3Title}</h2>
-          </div>
-
-          <div className="lv-code-grid">
-            <div className="lv-code-card">
-              <div className="lv-code-card__head">
-                <span>Python · Hugging Face datasets</span>
-                <button
-                  type="button"
-                  className="lv-copy-btn"
-                  onClick={() => handleCopy('py', PYTHON_SNIPPET)}
-                >
-                  {copiedKey === 'py' ? t.copied : t.copy}
-                </button>
-              </div>
-              <pre className="lv-code-pre">
-                <code>{PYTHON_SNIPPET}</code>
-              </pre>
-            </div>
-
-            <div className="lv-code-card">
-              <div className="lv-code-card__head">
-                <span>BibTeX</span>
-                <button
-                  type="button"
-                  className="lv-copy-btn"
-                  onClick={() => handleCopy('bib', BIBTEX)}
-                >
-                  {copiedKey === 'bib' ? t.copied : t.copy}
-                </button>
-              </div>
-              <pre className="lv-code-pre">
-                <code>{BIBTEX}</code>
-              </pre>
-            </div>
-          </div>
-        </section>
-
-        {/* SECTION 4: ACKNOWLEDGEMENTS */}
+        {/* SECTION 3: ACKNOWLEDGEMENTS */}
         <section className="lv-sec" id="acknowledgements">
           <div className="lv-sec__head">
             <h2 className="lv-sec__title">{t.sec4Title}</h2>
