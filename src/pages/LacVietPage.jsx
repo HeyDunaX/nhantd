@@ -2,10 +2,13 @@ import React, { useEffect, useMemo, useRef, useState } from 'react';
 import cmsData from '../generated/cmsData.json';
 import { VnFlag } from '../components/VnFlag';
 import {
+  ACKNOWLEDGEMENTS,
+  FAMILY_LABELS,
+  HF_DISCUSS_URL,
+  HF_URL,
   LACVIET_I18N,
-  LACVIET_SUBSETS,
-  OPEN_UPSTREAM_SOURCES,
-  REPRODUCIBLE_SOURCES,
+  LACVIET_SAMPLES,
+  LACVIET_STATS,
 } from '../data/lacvietData';
 
 function resolveVisibleProjects(projectNav) {
@@ -29,8 +32,7 @@ export function LacVietPage() {
     if (typeof window === 'undefined') return 'en';
     return localStorage.getItem('lacviet-lang') === 'vi' ? 'vi' : 'en';
   });
-  const [nonLatinOnly, setNonLatinOnly] = useState(false);
-  const [selectedId, setSelectedId] = useState('cham_akhar-vi');
+  const [selectedId, setSelectedId] = useState('thai_yo-vi');
   const [sampleIdx, setSampleIdx] = useState(0);
   const [moreOpen, setMoreOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState('');
@@ -68,17 +70,20 @@ export function LacVietPage() {
     );
   }, [visibleProjects, searchQuery]);
 
-  const displayedSubsets = useMemo(
-    () => (nonLatinOnly ? LACVIET_SUBSETS.filter((s) => s.nonLatin) : LACVIET_SUBSETS),
-    [nonLatinOnly]
-  );
+  const families = useMemo(() => {
+    const order = ['Austroasiatic', 'Austronesian', 'Kra-Dai', 'Hmong-Mien', 'Sino-Tibetan'];
+    const groups = {};
+    LACVIET_STATS.subsets.forEach((sub) => {
+      (groups[sub.family] = groups[sub.family] || []).push(sub);
+    });
+    return order.filter((f) => groups[f]).map((f) => [f, groups[f]]);
+  }, []);
 
-  const activeSubset = useMemo(
-    () => LACVIET_SUBSETS.find((s) => s.id === selectedId) || LACVIET_SUBSETS[0],
-    [selectedId]
-  );
-
-  const activeSample = activeSubset.samples[sampleIdx % activeSubset.samples.length];
+  const activeSubset =
+    LACVIET_STATS.subsets.find((sub) => sub.id === selectedId) || LACVIET_STATS.subsets[0];
+  const samples = LACVIET_SAMPLES[activeSubset.id] || [];
+  const activeSample = samples.length ? samples[sampleIdx % samples.length] : null;
+  const fmt = (n) => n.toLocaleString(lang === 'vi' ? 'vi' : 'en');
 
   return (
     <>
@@ -169,7 +174,6 @@ export function LacVietPage() {
       </header>
 
       <main>
-        {/* CENTERED HERO (MC2 Style) */}
         <section className="lv-hero">
           <div className="lv-container">
             <h1 className="lv-title">
@@ -182,213 +186,168 @@ export function LacVietPage() {
             </div>
             <div className="lv-affiliation">{cmsData.profile.contact_institution}</div>
             <div className="lv-actions">
-              <a
-                className="lv-pill-btn"
-                href="https://huggingface.co/datasets/HeyDunaX/LacViet-MT"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
+              <a className="lv-pill-btn" href={HF_URL} target="_blank" rel="noopener noreferrer">
                 {t.ctaHf}
               </a>
-              <a className="lv-pill-btn lv-pill-btn--outline" href="#subsets">
-                {t.ctaBrowse}
+              <a className="lv-pill-btn lv-pill-btn--outline" href="#call">
+                {t.ctaHelp}
               </a>
             </div>
           </div>
         </section>
 
-        {/* INTRODUCTION (MC2 Centered Justified Prose + Crisp Bullets) */}
         <section className="lv-sec" style={{ paddingTop: 12 }}>
           <div className="lv-container--narrow">
-            <h2 className="lv-sec__heading">{t.introHeading}</h2>
+            <h2 className="lv-sec__heading">{t.storyHeading}</h2>
             <div className="lv-prose">
-              <p>{t.lead}</p>
-              <ul>
-                <li>
-                  <b>{t.b1Title}:</b> {t.b1Body}
-                </li>
-                <li>
-                  <b>{t.b2Title}:</b> {t.b2Body}
-                </li>
-                <li>
-                  <b>{t.b3Title}:</b> {t.b3Body}
-                </li>
-              </ul>
+              <p>{t.story1}</p>
+              <p>{t.story2}</p>
+            </div>
+            <figure className="lv-quote">
+              <blockquote>Mò xốm pang; nang xốm tão.</blockquote>
+              <p className="lv-quote__vi">{t.quoteGloss}</p>
+              <figcaption>{t.quoteNote}</figcaption>
+            </figure>
+            <div className="lv-prose">
+              <p>{t.story3}</p>
             </div>
           </div>
         </section>
 
-        {/* FULL-WIDTH LIGHT GRAY DIVIDER BAND: CORPUS OVERVIEW */}
-        <section className="lv-band" id="subsets">
-          <h2 className="lv-band__title">{t.bandOverview}</h2>
+        <section className="lv-band" id="numbers">
+          <h2 className="lv-band__title">{t.numbersHeading}</h2>
         </section>
 
         <section className="lv-sec">
           <div className="lv-container">
             <div className="lv-stats">
               <div className="lv-stat-box">
-                <div className="lv-stat-box__val">102,263</div>
-                <div className="lv-stat-box__label">{t.m1Label}</div>
-                <div className="lv-stat-box__sub">{t.m1Sub}</div>
+                <div className="lv-stat-box__val">{fmt(LACVIET_STATS.pairs)}</div>
+                <div className="lv-stat-box__label">{t.sPairs}</div>
+                <div className="lv-stat-box__sub">{t.sPairsSub(LACVIET_STATS)}</div>
               </div>
               <div className="lv-stat-box">
-                <div className="lv-stat-box__val">7 · 8</div>
-                <div className="lv-stat-box__label">{t.m2Label}</div>
-                <div className="lv-stat-box__sub">{t.m2Sub}</div>
+                <div className="lv-stat-box__val">{LACVIET_STATS.languages}</div>
+                <div className="lv-stat-box__label">{t.sLangs}</div>
+                <div className="lv-stat-box__sub">{t.sLangsSub}</div>
               </div>
               <div className="lv-stat-box">
-                <div className="lv-stat-box__val">0</div>
-                <div className="lv-stat-box__label">{t.m3Label}</div>
-                <div className="lv-stat-box__sub">{t.m3Sub}</div>
+                <div className="lv-stat-box__val">{LACVIET_STATS.families}</div>
+                <div className="lv-stat-box__label">{t.sFamilies}</div>
+                <div className="lv-stat-box__sub">{t.sFamiliesSub}</div>
               </div>
               <div className="lv-stat-box">
-                <div className="lv-stat-box__val">4</div>
-                <div className="lv-stat-box__label">{t.m4Label}</div>
-                <div className="lv-stat-box__sub">{t.m4Sub}</div>
+                <div className="lv-stat-box__val">{LACVIET_STATS.scripts}</div>
+                <div className="lv-stat-box__label">{t.sScripts}</div>
+                <div className="lv-stat-box__sub">{t.sScriptsSub}</div>
               </div>
             </div>
 
-            <div className="lv-toolbar">
-              <p className="lv-toolbar__hint">{t.sec2Note}</p>
-              <div className="lv-filters" role="group" aria-label="Filter subsets">
-                <button
-                  type="button"
-                  className={`lv-filter${!nonLatinOnly ? ' is-active' : ''}`}
-                  onClick={() => setNonLatinOnly(false)}
-                >
-                  {t.filterAll}
-                </button>
-                <button
-                  type="button"
-                  className={`lv-filter${nonLatinOnly ? ' is-active' : ''}`}
-                  onClick={() => {
-                    setNonLatinOnly(true);
-                    if (!activeSubset.nonLatin) {
-                      setSelectedId('cham_akhar-vi');
-                      setSampleIdx(0);
-                    }
-                  }}
-                >
-                  {t.filterNonLatin}
-                </button>
-              </div>
-            </div>
-
-            <div className="lv-box">
-              <table className="lv-table">
-                <thead>
-                  <tr>
-                    <th>{t.colSubset}</th>
-                    <th>{t.colLang}</th>
-                    <th className="is-num">{t.colSplits}</th>
-                    <th className="is-num">{t.colTotal}</th>
-                    <th>{t.colLicense}</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {displayedSubsets.map((s) => (
-                    <tr
-                      key={s.id}
-                      className={`is-selectable${selectedId === s.id ? ' is-selected' : ''}`}
-                      onClick={() => {
-                        setSelectedId(s.id);
-                        setSampleIdx(0);
-                      }}
-                    >
-                      <td>
-                        <code>{s.id}</code>
-                      </td>
-                      <td>
-                        <strong>{s.name}</strong> · {s.script} ({s.familyLabel[lang]})
-                      </td>
-                      <td className="is-num">
-                        {s.train.toLocaleString()} / {s.val.toLocaleString()} / {s.test.toLocaleString()}
-                      </td>
-                      <td className="is-num">
-                        <strong>{s.total.toLocaleString()}</strong>
-                      </td>
-                      <td>
-                        <code>{s.license}</code>
-                      </td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
+            <p className="lv-toolbar__hint" style={{ textAlign: 'center', margin: '28px 0 12px' }}>
+              {t.langsHint}
+            </p>
+            <div className="lv-families">
+              {families.map(([fam, subs]) => (
+                <div className="lv-family" key={fam}>
+                  <div className="lv-family__name">{(FAMILY_LABELS[fam] || { en: fam, vi: fam })[lang]}</div>
+                  <div className="lv-chips">
+                    {subs.map((sub) => (
+                      <button
+                        type="button"
+                        key={sub.id}
+                        className={`lv-chip${sub.id === activeSubset.id ? ' is-active' : ''}${
+                          LACVIET_SAMPLES[sub.id] ? ' has-sample' : ''
+                        }`}
+                        style={{ '--w': Math.max(0.15, Math.log10(sub.total) / Math.log10(LACVIET_STATS.maxSubset)) }}
+                        onClick={() => {
+                          setSelectedId(sub.id);
+                          setSampleIdx(0);
+                        }}
+                      >
+                        <span>{sub.name}</span>
+                        <small>{fmt(sub.total)}</small>
+                      </button>
+                    ))}
+                  </div>
+                </div>
+              ))}
             </div>
 
             <div className="lv-sample" aria-live="polite">
               <div className="lv-sample__top">
                 <span>
-                  {t.sampleHeading} · {activeSubset.name} ({activeSubset.script}, ISO {activeSubset.iso}) ·{' '}
-                  {activeSample.note}
+                  {activeSubset.name} · {fmt(activeSubset.total)} {t.pairsWord}
+                  {activeSample ? ` · ${activeSample.note}` : ''}
                 </span>
-                {activeSubset.samples.length > 1 && (
-                  <button
-                    type="button"
-                    className="lv-sample__next"
-                    onClick={() => setSampleIdx((i) => i + 1)}
-                  >
-                    {t.nextSample}
+                {samples.length > 1 && (
+                  <button type="button" className="lv-sample__next" onClick={() => setSampleIdx((i) => i + 1)}>
+                    ↻
                   </button>
                 )}
               </div>
-              <div className={`lv-sample__src ${activeSubset.scriptClass}`}>{activeSample.src}</div>
-              <p className="lv-sample__vi">
-                <strong>Tiếng Việt (vi):</strong> “{activeSample.vi}”
-              </p>
+              {activeSample ? (
+                <>
+                  <div className={`lv-sample__src ${activeSample.scriptClass || ''}`}>{activeSample.src}</div>
+                  <p className="lv-sample__vi">
+                    <strong>Tiếng Việt:</strong> “{activeSample.vi}”
+                  </p>
+                </>
+              ) : (
+                <p className="lv-sample__vi">{t.sampleEmpty}</p>
+              )}
             </div>
-
-            <p className="lv-footnote">{t.compositionNote}</p>
           </div>
         </section>
 
-        {/* FULL-WIDTH LIGHT GRAY DIVIDER BAND: ACKNOWLEDGEMENTS */}
-        <section className="lv-band" id="acknowledgements">
-          <h2 className="lv-band__title">{t.bandAck}</h2>
+        <section className="lv-sec" style={{ paddingTop: 0 }}>
+          <div className="lv-container--narrow">
+            <h2 className="lv-sec__heading">{t.claimsHeading}</h2>
+            <div className="lv-claims">
+              {t.claims.map(([head, body]) => (
+                <div className="lv-claim" key={head}>
+                  <strong>{head}</strong>
+                  <p>{body}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        <section className="lv-band" id="call">
+          <h2 className="lv-band__title">{t.callHeading}</h2>
         </section>
 
         <section className="lv-sec">
-          <div className="lv-container">
+          <div className="lv-container--narrow">
+            <div className="lv-call">
+              <p>{t.call1}</p>
+              <p>{t.call2}</p>
+              <a className="lv-pill-btn" href={HF_DISCUSS_URL} target="_blank" rel="noopener noreferrer">
+                {t.callBtn}
+              </a>
+            </div>
+          </div>
+        </section>
+
+        <section className="lv-band" id="acknowledgements">
+          <h2 className="lv-band__title">{t.ackHeading}</h2>
+        </section>
+
+        <section className="lv-sec">
+          <div className="lv-container--narrow">
             <p className="lv-prose" style={{ marginBottom: 20 }}>
-              {t.sec4Intro}
+              {t.ackIntro}
             </p>
-
-            <div className="lv-box">
-              <table className="lv-table">
-                <thead>
-                  <tr>
-                    <th>{t.colCreator}</th>
-                    <th>{t.colSubsets}</th>
-                    <th>{t.colLicense}</th>
-                    <th className="is-num">{t.colPairs}</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {OPEN_UPSTREAM_SOURCES.map((src) => (
-                    <tr key={src.repo}>
-                      <td>
-                        <a href={src.url} target="_blank" rel="noopener noreferrer" style={{ fontWeight: 600 }}>
-                          {src.creator}
-                        </a>
-                        <div style={{ fontSize: '0.8rem', color: 'var(--text-muted)' }}>{src.repo}</div>
-                      </td>
-                      <td>
-                        <code>{src.subsets}</code>
-                      </td>
-                      <td>
-                        <code>{src.license}</code>
-                      </td>
-                      <td className="is-num">{src.pairs}</td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-
-            <div className="lv-repro-box">
-              <strong>{t.reproTitle}</strong>
-              {REPRODUCIBLE_SOURCES.join(' · ')}.
-            </div>
+            <ul className="lv-acks">
+              {ACKNOWLEDGEMENTS.map((a) => (
+                <li key={a.url}>
+                  <a href={a.url} target="_blank" rel="noopener noreferrer">
+                    {a.who[lang]}
+                  </a>{' '}
+                  {a.what[lang]} <span className="lv-acks__lic">{a.license}</span>
+                </li>
+              ))}
+            </ul>
           </div>
         </section>
       </main>

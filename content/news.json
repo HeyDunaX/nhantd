@@ -4,7 +4,7 @@
       "published": true,
       "date": "DEC 2026",
       "sort_order": 202612,
-      "content": "Released [**LacViet-MT**](./proj/lacviet.html) — an open community parallel corpus of **102,263** pairs across 7 Vietnamese ethnic languages & 4 scripts on [Hugging Face](https://huggingface.co/datasets/HeyDunaX/LacViet-MT), inviting native-speaker evaluation and community contributions."
+      "content": "Released [**LacViet-MT**](./proj/lacviet.html): **56,670** translation pairs for **34 languages of Vietnam** — from Tày and Ê-đê to Thái Yo proverbs and Ơ Đu words — every pair collected from people, none written by AI. Open on [Hugging Face](https://huggingface.co/datasets/HeyDunaX/LacViet-MT); native speakers, your corrections are warmly welcome."
     }
   ]
 }

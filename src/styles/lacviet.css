@@ -713,3 +713,142 @@ code {
     justify-content: center;
   }
 }
+
+/* ---- Story quote ---- */
+.lv-quote {
+  margin: 28px auto;
+  padding: 22px 26px;
+  border-left: 4px solid #b5121b;
+  background: var(--bg-subtle);
+  border-radius: 0 10px 10px 0;
+}
+.lv-quote blockquote {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.45rem;
+  font-style: italic;
+  color: var(--dark);
+}
+.lv-quote__vi {
+  margin: 6px 0 10px;
+  font-size: 1.05rem;
+  color: var(--text-body);
+}
+.lv-quote figcaption {
+  font-size: 0.82rem;
+  color: var(--text-muted);
+}
+
+/* ---- Languages by family ---- */
+.lv-families {
+  display: grid;
+  gap: 14px;
+  margin-bottom: 18px;
+}
+.lv-family__name {
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin-bottom: 6px;
+}
+.lv-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.lv-chip {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 6px;
+  padding: 6px 12px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: rgba(181, 18, 27, calc(var(--w, 0.2) * 0.12));
+  font: inherit;
+  font-size: 0.9rem;
+  color: var(--text);
+  cursor: pointer;
+  transition: border-color 0.15s, background 0.15s;
+}
+.lv-chip small {
+  font-size: 0.72rem;
+  color: var(--text-muted);
+}
+.lv-chip.has-sample span::after {
+  content: ' •';
+  color: #b5121b;
+}
+.lv-chip:hover {
+  border-color: #b5121b;
+}
+.lv-chip.is-active {
+  border-color: var(--dark);
+  background: var(--dark);
+  color: #fff;
+}
+.lv-chip.is-active small {
+  color: #ddd;
+}
+
+/* ---- Claims ---- */
+.lv-claims {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 14px;
+}
+.lv-claim {
+  padding: 16px 18px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--bg);
+}
+.lv-claim strong {
+  display: block;
+  margin-bottom: 6px;
+  font-family: var(--font-display);
+  color: var(--dark);
+}
+.lv-claim p {
+  margin: 0;
+  font-size: 0.92rem;
+  line-height: 1.6;
+  color: var(--text-body);
+}
+
+/* ---- Call to native speakers ---- */
+.lv-call {
+  text-align: center;
+  font-size: 1.05rem;
+  line-height: 1.75;
+  color: var(--text-body);
+}
+.lv-call p {
+  margin: 0 0 14px;
+}
+.lv-call .lv-pill-btn {
+  margin-top: 8px;
+}
+
+/* ---- Acknowledgements ---- */
+.lv-acks {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 12px;
+}
+.lv-acks li {
+  line-height: 1.6;
+  color: var(--text-body);
+}
+.lv-acks a {
+  font-weight: 600;
+}
+.lv-acks__lic {
+  margin-left: 6px;
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  white-space: nowrap;
+}

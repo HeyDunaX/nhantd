@@ -1,374 +1,228 @@
-export const LACVIET_SUBSETS = [
-  {
-    id: 'cham_latin-vi',
-    name: 'Chăm (Latin / Rumi)',
-    familyLabel: { en: 'Austronesian', vi: 'Nam Đảo' },
-    iso: 'cjm',
-    script: 'Latin (Rumi)',
-    scriptClass: '',
-    nonLatin: false,
-    region: { en: 'Ninh Thuận, Bình Thuận', vi: 'Ninh Thuận, Bình Thuận' },
-    license: 'CC-BY-4.0',
-    licenseTier: 'open_commercial',
-    train: 25556,
-    val: 2332,
-    test: 2429,
-    total: 30317,
-    samples: [
-      {
-        src: 'paran raglai nan sa paran takik dalam aia Biet Nam',
-        vi: 'dân tộc Raglai là một dân tộc thiểu số trong nước Việt Nam',
-        note: 'Lexicon example · CC-BY-4.0',
-      },
-      {
-        src: 'kuhria pathaoh rup lac nao raweng mik wa jang nao o hu',
-        vi: 'tính thu xếp công việc để đi thăm bà con cũng đi không được',
-        note: 'Sentence example · CC-BY-4.0',
-      },
-    ],
-  },
-  {
-    id: 'cham_akhar-vi',
-    name: 'Chăm (Akhar Thrah)',
-    familyLabel: { en: 'Austronesian', vi: 'Nam Đảo' },
-    iso: 'cjm',
-    script: 'Akhar Thrah',
-    scriptClass: 'script-cham',
-    nonLatin: true,
-    region: { en: 'Ninh Thuận, Bình Thuận', vi: 'Ninh Thuận, Bình Thuận' },
-    license: 'CC-BY-4.0',
-    licenseTier: 'open_commercial',
-    train: 20330,
-    val: 2254,
-    test: 2420,
-    total: 25004,
-    samples: [
-      {
-        src: 'ꨋꩇ ꨨꨟꨭꩩ ꨤꨪꨠ ꨚꨵꨭꩍ ꨚꨎꨰꩍ',
-        vi: 'làm ruộng 50 giạ giống',
-        note: 'Akhar Thrah Unicode · CC-BY-4.0',
-      },
-      {
-        src: 'ꨝꩆ ꨘꩆ ꨚꨆꨪ ꨚꨆꨮꩃ ꨝꨳꩀ',
-        vi: 'thằng đó phách lối thật!',
-        note: 'Akhar Thrah Unicode · CC-BY-4.0',
-      },
-    ],
-  },
-  {
-    id: 'tay-vi',
-    name: 'Tày',
-    familyLabel: { en: 'Kra-Dai', vi: 'Thái–Kađai' },
-    iso: 'tyz',
-    script: 'Latin',
-    scriptClass: '',
-    nonLatin: false,
-    region: { en: 'Northeast (Việt Bắc)', vi: 'Đông Bắc (Việt Bắc)' },
-    license: 'CC-BY-NC-4.0',
-    licenseTier: 'open_noncommercial',
-    train: 13851,
-    val: 2013,
-    test: 2422,
-    total: 18286,
-    samples: [
-      {
-        src: 'Lỉn đá cầu, lỉn trốn tìm, lỉn đánh quay',
-        vi: 'Chơi đá cầu, chơi trốn tìm, chơi đánh quay',
-        note: 'Everyday sentence · CC-BY-NC-4.0',
-      },
-      {
-        src: 'Cần chìm lông, bấu ai hăn',
-        vi: 'Người nhổ lông, không ai thấy',
-        note: 'Folk proverb · CC-BY-NC-4.0',
-      },
-    ],
-  },
-  {
-    id: 'ede-vi',
-    name: 'Ê-đê (Rhade)',
-    familyLabel: { en: 'Austronesian', vi: 'Nam Đảo' },
-    iso: 'rad',
-    script: 'Latin',
-    scriptClass: '',
-    nonLatin: false,
-    region: { en: 'Central Highlands (Đắk Lắk)', vi: 'Tây Nguyên (Đắk Lắk)' },
-    license: 'CC-BY-NC-4.0',
-    licenseTier: 'open_noncommercial',
-    train: 13051,
-    val: 903,
-    test: 972,
-    total: 14926,
-    samples: [
-      {
-        src: 'Tet kuall hôt bah chông knăng',
-        vi: 'Chim kéc kêu từ ngọn cây knăng',
-        note: 'Sentence · CC-BY-NC-4.0',
-      },
-      {
-        src: 'Grăp čô mâo klei čang hmăng anei hlăm Krist bi doh ñu pô msĕ si Krist pô jing doh.',
-        vi: 'Ai có niềm hi vọng như vậy nơi Ngài thì phải giữ mình thanh sạch, như Ngài là thanh sạch.',
-        note: 'Full sentence · CC-BY-NC-4.0',
-      },
-    ],
-  },
-  {
-    id: 'hre-vi',
-    name: 'Hrê',
-    familyLabel: { en: 'Austroasiatic', vi: 'Nam Á' },
-    iso: 'hre',
-    script: 'Latin',
-    scriptClass: '',
-    nonLatin: false,
-    region: { en: 'Central Vietnam (Quảng Ngãi)', vi: 'Miền Trung (Quảng Ngãi)' },
-    license: 'CC-BY-SA-4.0',
-    licenseTier: 'open_commercial',
-    train: 10198,
-    val: 1422,
-    test: 1692,
-    total: 13312,
-    samples: [
-      {
-        src: 'Kan qngah xam kan clam wìa ka jah taqmùt ka dabau?',
-        vi: 'Sự sáng với sự tối có thông đồng nhau được chăng?',
-        note: 'Book-aligned sentence · CC-BY-SA-4.0',
-      },
-    ],
-  },
-  {
-    id: 'khmer-vi',
-    name: 'Khmer',
-    familyLabel: { en: 'Austroasiatic', vi: 'Nam Á' },
-    iso: 'khm',
-    script: 'Khmer',
-    scriptClass: 'script-khmer',
-    nonLatin: true,
-    region: { en: 'KH-Standard (eval)', vi: 'Chuẩn KH-Standard (eval)' },
-    license: 'CC-BY / SA / UDHR',
-    licenseTier: 'open_commercial',
-    train: 0,
-    val: 0,
-    test: 303,
-    total: 303,
-    samples: [
-      {
-        src: 'រីករាយ​ណាស់​ដែល​បាន​ជួប​អ្នក ។',
-        vi: 'Hân hạnh được gặp bạn.',
-        note: 'Tatoeba · CC-BY-2.0-FR',
-      },
-      {
-        src: 'នឹង​មាន​ជុបលៀង​ពេល​ធ្វើការ​រួច ។',
-        vi: 'Sẽ có một buổi tiệc khi hết giờ làm việc.',
-        note: 'Tatoeba · CC-BY-2.0-FR',
-      },
-    ],
-  },
-  {
-    id: 'hmong-vi',
-    name: "H'Mông",
-    familyLabel: { en: 'Hmong-Mien', vi: "H'Mông–Dao" },
-    iso: 'hnj',
-    script: 'Latin (Chuanqiandian)',
-    scriptClass: '',
-    nonLatin: false,
-    region: { en: 'Northern Highlands (eval)', vi: 'Miền núi phía Bắc (eval)' },
-    license: 'Unicode-UDHR-Public',
-    licenseTier: 'open_commercial',
-    train: 0,
-    val: 0,
-    test: 63,
-    total: 63,
-    samples: [
-      {
-        src: 'Lenx lenx muax ndos xangd sheuf ged jait baod fuf, guas caob drous zhangd dlot rel tab buad zhuak nad.',
-        vi: 'Mọi người đều được pháp luật bảo vệ chống lại những hành vi can thiệp hoặc xâm phạm như vậy.',
-        note: 'Unicode UDHR · Public',
-      },
-    ],
-  },
-  {
-    id: 'thai_den-vi',
-    name: 'Thái Đen (Tai Dam)',
-    familyLabel: { en: 'Kra-Dai', vi: 'Thái–Kađai' },
-    iso: 'blt',
-    script: 'Tai Viet',
-    scriptClass: 'script-taiviet',
-    nonLatin: true,
-    region: { en: 'Northwest (Sơn La, Điện Biên)', vi: 'Tây Bắc (Sơn La, Điện Biên)' },
-    license: 'Unicode-UDHR-Public',
-    licenseTier: 'open_commercial',
-    train: 0,
-    val: 0,
-    test: 52,
-    total: 52,
-    samples: [
-      {
-        src: 'ꪋꪴ ꫛ ꪝꪮꪣ ꪣꪲ ꪁꪫꪸꪙ ꪼꪒ ꪹꪄꪱ ꪹꪤꪸꪒ ꪕꪮꪥ ꪶꪢꪒ ꪹꪤꪸꪒ ꪀꪲꪙ ꪘꪰꪉ ꪀꪺꪉ ꪙꪾ ꪒꪲꪙ ꪚꪱꪙ ꪹꪣꪉ ꪹꪊꪱ ꪼꪒ ꪹꪋꪷꪉ ꪝꪸꪉ.',
-        vi: 'Mọi người đều có quyền được hưởng các dịch vụ công cộng của đất nước mình một cách bình đẳng.',
-        note: 'Tai Viet Unicode · UDHR',
-      },
-    ],
-  },
-];
+// LacViet-MT project page content (story, samples, acknowledgements).
+// Numbers come from the released dataset via ./lacvietStats.js (regenerate after each release).
+import { LACVIET_STATS } from './lacvietStats';
 
-export const OPEN_UPSTREAM_SOURCES = [
+export { LACVIET_STATS };
+
+export const HF_URL = 'https://huggingface.co/datasets/HeyDunaX/LacViet-MT';
+export const HF_DISCUSS_URL = 'https://huggingface.co/datasets/HeyDunaX/LacViet-MT/discussions';
+
+export const FAMILY_LABELS = {
+  Austroasiatic: { en: 'Austroasiatic', vi: 'Nam Á' },
+  Austronesian: { en: 'Austronesian', vi: 'Nam Đảo' },
+  'Kra-Dai': { en: 'Kra-Dai', vi: 'Thái – Kađai' },
+  'Hmong-Mien': { en: 'Hmong-Mien', vi: 'H’Mông – Dao' },
+  'Sino-Tibetan': { en: 'Sino-Tibetan', vi: 'Hán – Tạng' },
+};
+
+// Real rows from the released dataset (source in `note`).
+export const LACVIET_SAMPLES = {
+  'thai_yo-vi': [
+    { src: 'Mò xốm pang; nang xốm tão', vi: 'Nồi xứng vung; nàng xứng chàng.', note: 'Proverb · Pangloss' },
+    { src: 'Hày xặc xẫy nà cảy ứn máy', vi: 'Khóc mãi đến sang canh gà gáy ướt giấc', note: 'Song · Pangloss' },
+  ],
+  'tay-vi': [
+    { src: 'Sle ún lườn ún bản hết chin', vi: 'Để ấm nhà ấm bản làm ăn', note: 'Sentence · Tày corpus' },
+    { src: 'Lỉn đá cầu, lỉn trốn tìm, lỉn đánh quay', vi: 'Chơi đá cầu, chơi trốn tìm, chơi đánh quay', note: 'Sentence · Tày corpus' },
+  ],
+  'ede-vi': [
+    { src: 'Tet kuall hôt bah chông knăng', vi: 'Chim kéc kêu từ ngọn cây knăng', note: 'Sentence · Ê-đê corpus' },
+    { src: 'Mdei bhiâo', vi: 'Nghỉ chốc lát.', note: 'Phrase · Ê-đê corpus' },
+  ],
+  'hre-vi': [
+    { src: 'Tama hlài oe dèh hnim baq.', vi: 'Ta-ma bèn đi về ở nhà cha mình.', note: 'Verse · Hrê Bible' },
+  ],
+  'muong-vi': [
+    { src: 'ảng mãi', vi: 'nơi, chỗ có thể tỏ tình với các cô gái', note: 'Dictionary · Wiktionary' },
+  ],
+  'xodang-vi': [
+    { src: 'chêm pơlêng kơneăng a hbo plêng', vi: 'Con chim én lượn trên trời', note: 'Example · Wiktionary' },
+    { src: "ro tơniâ 'nâng na aki mê hơdruê", vi: 'Chị ấy hát hay lắm!', note: 'Example · Wiktionary' },
+  ],
+  'giarai-vi': [
+    { src: 'ruă hơtai pran an mă đôč', vi: 'âm thầm chịu đựng đau khổ', note: 'Example · Wiktionary' },
+  ],
+  'nung-vi': [
+    { src: 'mảy nhừng', vi: 'bánh gạo tẻ cuộn vỏ măng', note: 'Dictionary · Wiktionary' },
+    { src: 'xình làng', vi: 'một điệu lượn của người Nùng Cháo Lạng Sơn', note: 'Dictionary · Wiktionary' },
+  ],
+  'khmer-vi': [
+    { src: 'ផ្ទះកញ្ចក់', vi: 'nhà kính', note: 'Dictionary · Wiktionary', scriptClass: 'script-khmer' },
+    { src: 'ចៀម', vi: 'con cừu', note: 'Dictionary · Wiktionary', scriptClass: 'script-khmer' },
+  ],
+  'thai_den-vi': [
+    { src: 'ꪹꪄꪸꪣ', vi: 'kim (đồ dùng để khâu hay thêu)', note: 'Tai Viet script · Wiktionary', scriptClass: 'script-taiviet' },
+    { src: 'ꪅꪺꪀ', vi: 'nòng nọc', note: 'Tai Viet script · Wiktionary', scriptClass: 'script-taiviet' },
+  ],
+  'cham_tay-vi': [{ src: 'guan masup', vi: 'buổi sáng', note: 'Dictionary · Wiktionary' }],
+  'bru-vi': [{ src: 'anứh', vi: 'tiếp đãi rộng lượng', note: 'Dictionary · Wiktionary' }],
+  'choro-vi': [{ src: 'jăr', vi: 'chất độc trên mũi tên', note: 'Dictionary · Wiktionary' }],
+  'hmong_do-vi': [{ src: 'tsiz đeik', vi: 'mật gấu', note: 'Dictionary · Wiktionary' }],
+};
+
+export const ACKNOWLEDGEMENTS = [
   {
-    creator: 'DiepLuu',
-    repo: 'DiepLuu/cham-viet-dictionary',
-    url: 'https://huggingface.co/datasets/DiepLuu/cham-viet-dictionary',
-    subsets: 'cham_latin-vi, cham_akhar-vi',
-    license: 'CC-BY-4.0',
-    pairs: '55,321',
-  },
-  {
-    creator: 'HeyDunaX / Nhan D. Tran & Native Tày Teachers',
-    repo: 'HeyDunaX/tay-vietnamese-nmt',
+    who: { en: 'Native Tày teachers', vi: 'Các thầy cô người Tày' },
+    what: {
+      en: 'who wrote and checked the Tày sentences and proverbs with the author.',
+      vi: 'đã cùng tác giả viết và rà soát các câu, tục ngữ tiếng Tày.',
+    },
     url: 'https://huggingface.co/datasets/HeyDunaX/tay-vietnamese-nmt',
-    subsets: 'tay-vi',
-    license: 'CC-BY-NC-4.0',
-    pairs: '18,286',
+    license: 'CC BY-NC 4.0',
   },
   {
-    creator: 'NIRVLab Research Group',
-    repo: 'NIRVLab/rhade-vietnamese-mt',
+    who: { en: 'NIRVLab', vi: 'NIRVLab' },
+    what: { en: 'for the Ê-đê – Vietnamese corpus.', vi: 'với kho ngữ liệu Ê-đê – Việt.' },
     url: 'https://huggingface.co/datasets/NIRVLab/rhade-vietnamese-mt',
-    subsets: 'ede-vi',
-    license: 'CC-BY-NC-4.0',
-    pairs: '14,926',
+    license: 'CC BY-NC 4.0',
   },
   {
-    creator: 'eBible.org & Hrê Translators',
-    repo: 'Hrê Baq Thi 2024 & Vietnamese 1934',
-    url: 'https://ebible.org/Scriptures/hrebt_usfm.zip',
-    subsets: 'hre-vi',
-    license: 'CC-BY-SA-4.0',
-    pairs: '13,312',
+    who: { en: 'Wiktionary tiếng Việt contributors', vi: 'Cộng đồng Wiktionary tiếng Việt' },
+    what: {
+      en: 'volunteers who have patiently written dictionary entries for dozens of ethnic languages.',
+      vi: 'những tình nguyện viên đã kiên nhẫn soạn mục từ cho hàng chục ngôn ngữ dân tộc.',
+    },
+    url: 'https://vi.wiktionary.org/',
+    license: 'CC BY-SA 4.0',
   },
   {
-    creator: 'OPUS / Univ. of Helsinki (Wikimedia & Tatoeba)',
-    repo: 'OPUS km-vi',
-    url: 'https://opus.nlpl.eu/',
-    subsets: 'khmer-vi',
-    license: 'CC-BY-SA-3.0 / CC-BY-2.0-FR',
-    pairs: '238',
+    who: { en: 'Pangloss Collection (LACITO, CNRS)', vi: 'Bộ sưu tập Pangloss (LACITO, CNRS)' },
+    what: {
+      en: 'and the Thái Yo speakers of Quỳ Châu, Nghệ An, whose proverbs and songs were recorded and transcribed.',
+      vi: 'và những người Thái Yo ở Quỳ Châu, Nghệ An, những người đã để lại tục ngữ, bài hát được ghi âm và chép lại.',
+    },
+    url: 'https://pangloss.cnrs.fr/',
+    license: 'CC BY-NC-SA 2.5',
   },
   {
-    creator: 'Unicode Consortium & UDHR Translators',
-    repo: 'unicode-org/udhr',
-    url: 'https://github.com/unicode-org/udhr',
-    subsets: 'khmer-vi, hmong-vi, thai_den-vi, multiway_eval',
-    license: 'Unicode-UDHR-Public',
-    pairs: '180 (+44 4-way)',
+    who: { en: 'Baq Thi and eBible.org', vi: 'Baq Thi và eBible.org' },
+    what: {
+      en: 'for the Hrê New Testament (2024), paired with the 1934 Vietnamese Bible.',
+      vi: 'với bản Tân Ước tiếng Hrê (2024), ghép cùng Kinh Thánh tiếng Việt 1934.',
+    },
+    url: 'https://ebible.org/',
+    license: 'CC BY-SA 4.0',
   },
-];
-
-export const REPRODUCIBLE_SOURCES = [
-  'LKAusagi (VietMuong)',
-  '21uyennt (Jarai–Vietnamese)',
-  'Wycliffe / eBible restricted USFM (Bru, Mnông, Pacoh, Thái Đen)',
-  'TTXVN (Southern Khmer news)',
-  'VOV4 (Ethnic Language Channels)',
-  'OPUS Restricted / Copyleft (TED2020, QED, KDE4, GNOME)',
+  {
+    who: { en: 'OHCHR and UDHR in Unicode', vi: 'OHCHR và dự án UDHR in Unicode' },
+    what: {
+      en: 'for the Universal Declaration of Human Rights in Khmer, H’Mông and Thái Đen.',
+      vi: 'với Tuyên ngôn Quốc tế Nhân quyền bằng tiếng Khmer, H’Mông và Thái Đen.',
+    },
+    url: 'https://github.com/eric-muller/udhr',
+    license: 'OHCHR',
+  },
 ];
 
 export const LACVIET_I18N = {
   en: {
     title: 'LacViet-MT',
-    subtitle: 'Towards Open, Script-Aware Machine Translation for Vietnamese Ethnic Languages',
-    lead: 'Vietnam is home to 54 ethnic groups across five language families, yet open parallel translation resources remain fragmented across isolated dictionaries and scripts. We present LacViet-MT, a transparent, leakage-free multilingual parallel corpus uniting 102,263 open pairs across 7 Vietnamese ethnic languages and 4 living writing systems.',
-    ctaHf: 'Dataset (Hugging Face) ↗',
-    ctaBrowse: 'Browse Subsets',
-    introHeading: 'Introduction',
-    b1Title: 'Underrepresented Scripts',
-    b1Body:
-      'Preserves native Unicode for Chăm Akhar Thrah, Tai Viet, and Khmer alongside Latin orthographies (Chăm Rumi, Tày, Ê-đê, Hrê, H’Mông) with synchronized cross-script splits.',
-    b2Title: 'Deterministic & Leakage-Free',
-    b2Body:
-      'Document-level atomic splitting (seed=20261211) removes 20,691 exact and near-duplicate pairs with 0 cross-split overlaps verified across 17 automated audit checks.',
-    b3Title: 'Automation Limits & Community Review',
-    b3Body:
-      'Compiled via a strictly deterministic pipeline with zero LLM-synthesized translations. Automated normalization cannot replace native speakers — local educators, ethnic communities, and linguists are warmly invited to audit, correct, and expand this open resource.',
+    subtitle: 'Giving the languages of Vietnam a place in machine translation',
+    ctaHf: 'Dataset on Hugging Face ↗',
+    ctaHelp: 'Speak one of these languages?',
 
-    bandOverview: 'Corpus Overview',
-    m1Label: 'Open Pairs',
-    m1Sub: '69,051 commercial · 33,212 NC',
-    m2Label: '7 Languages · 8 Subsets',
-    m2Sub: '4 language families',
-    m3Label: 'Cross-Split Leaks',
-    m3Sub: '20,691 duplicates removed',
-    m4Label: 'Writing Systems',
-    m4Sub: 'Latin · Akhar Thrah · Tai Viet · Khmer',
+    storyHeading: 'The story',
+    story1:
+      'Vietnam has 54 ethnic groups. Besides Vietnamese, they speak dozens of languages: Tày and Nùng in the northern mountains, Ê-đê, Gia Rai and Xơ Đăng in the Central Highlands, Khmer in the Mekong Delta, Thái along the rivers of the northwest. Some have scripts of their own, older than the Latin alphabet in Vietnam.',
+    story2:
+      'Many of these languages are spoken by only a few thousand people. Their children go to school in Vietnamese, and translation apps have never heard of them. When the last speakers of a village grow old, the proverbs and songs go quiet with them.',
+    story3:
+      'LacViet-MT is named after the Lạc Việt, the ancient people of the Red River delta. It brings together what can be shared openly, such as proverbs, songs, dictionary entries, scripture and everyday sentences, and pairs each one with its Vietnamese meaning. It is a first step towards translation tools, spell-checkers and learning apps for languages that have had none.',
+    quoteNote: 'A Thái Yo proverb from Quỳ Châu, Nghệ An, one of the lines in LacViet-MT.',
+    quoteGloss: 'A pot finds its lid; a maiden finds her man.',
 
-    sec2Note: 'Click any row below to inspect a verified test-split parallel sample.',
-    filterAll: 'All (8)',
-    filterNonLatin: 'Non-Latin Scripts (3)',
-    colSubset: 'Subset',
-    colLang: 'Language & Script',
-    colSplits: 'Train / Val / Test',
-    colTotal: 'Total',
-    colLicense: 'License',
-    sampleHeading: 'Test-Split Sample',
-    nextSample: 'Next sample',
-    compositionNote:
-      'Composition note: Chăm subsets are largely dictionary glosses (~93% ≤ 3 words + ~8.5k longer examples), Tày mixes ~70% lexicon entries with ~30% sentences/proverbs, and open Khmer reflects KH-Standard. Filter unit_type == "sentence" for sentence-level MT evaluation.',
+    numbersHeading: 'By the numbers',
+    sPairs: 'translation pairs',
+    sPairsSub: (s) => `${s.sentences.toLocaleString('en')} full sentences`,
+    sLangs: 'languages of Vietnam',
+    sLangsSub: 'each paired with Vietnamese',
+    sFamilies: 'language families',
+    sFamiliesSub: 'from Austroasiatic to Sino-Tibetan',
+    sScripts: 'writing systems',
+    sScriptsSub: 'Latin · Khmer · Tai Viet',
+    langsHint: 'Tap a language to hear it in its own words.',
+    pairsWord: 'pairs',
+    sampleEmpty: 'More examples in the dataset.',
 
-    bandAck: 'Acknowledgements',
-    sec4Intro:
-      'LacViet-MT exists only because educators, linguists, native speakers, and open-source maintainers published their corpora first. All upstream license boundaries are strictly respected across open_commercial (69,051 pairs), open_noncommercial (33,212 pairs), and reproducible_only (local SHA-256 scripts, never redistributed).',
-    colCreator: 'Upstream Creator & Repository',
-    colSubsets: 'Subset(s)',
-    colPairs: 'Pairs',
-    reproTitle: 'Additional restricted / reproducible-only sources (via local SHA-256 scripts only):',
+    claimsHeading: 'What LacViet-MT brings',
+    claims: [
+      [
+        'One open home for many languages.',
+        'To our knowledge, one of the widest open translation datasets for the languages of Vietnam, from Tày and Ê-đê with tens of thousands of lines to languages like Ơ Đu and Rơ Măm with a few dozen words.',
+      ],
+      [
+        'Collected, not generated.',
+        'Every pair comes from people: teachers, translators, dictionary volunteers, storytellers. No line was written by AI.',
+      ],
+      ['Native scripts kept as they are.', 'Khmer and Tai Viet stay in their own letters, not romanised.'],
+      ['Rights respected.', 'Every line keeps its source and licence. Material that is not ours to share stays out.'],
+    ],
 
-    footerBack: 'Back to Portfolio',
+    callHeading: 'A call to native speakers',
+    call1:
+      'Everything here was gathered and checked by machines and one student. It certainly has mistakes, and it is missing your language, your village’s words, your grandmother’s proverbs.',
+    call2:
+      'If you speak, teach or love one of these languages, a single correction or one new sentence matters more than anything a computer can do. Your name will be credited in the next release.',
+    callBtn: 'Leave a note on Hugging Face ↗',
+
+    ackHeading: 'Thank you',
+    ackIntro:
+      'LacViet-MT stands on the work of many people who wrote these languages down long before this project existed.',
+    footerBack: 'Back to portfolio',
   },
   vi: {
     title: 'LacViet-MT',
-    subtitle: 'Kho Ngữ Liệu Song Song Mở, Bảo Toàn Chữ Viết Cho Các Ngôn Ngữ Dân Tộc Việt Nam',
-    lead: 'Việt Nam có 54 dân tộc thuộc 5 ngữ hệ, nhưng tài nguyên dịch máy song song mở vẫn còn phân tán. LacViet-MT quy tụ 102.263 cặp câu mở, minh bạch và không rò rỉ dữ liệu thuộc 7 ngôn ngữ dân tộc thiểu số Việt Nam trên 4 hệ chữ viết đang sống.',
-    ctaHf: 'Dữ liệu (Hugging Face) ↗',
-    ctaBrowse: 'Xem các tập con',
-    introHeading: 'Giới thiệu',
-    b1Title: 'Bảo toàn hệ chữ viết bản địa',
-    b1Body:
-      'Giữ nguyên chuẩn Unicode cho chữ Chăm Akhar Thrah, Thái Việt (Tai Viet) và Khmer song song cùng các hệ chữ Latinh (Chăm Rumi, Tày, Ê-đê, Hrê, H’Mông) với cơ chế chia tập đồng bộ.',
-    b2Title: 'Tất định & Không rò rỉ dữ liệu',
-    b2Body:
-      'Chia tập nguyên tử theo tài liệu (seed=20261211), loại bỏ 20.691 cặp trùng lặp với 0 rò rỉ giữa các tập qua 17 kiểm tra tự động.',
-    b3Title: 'Giới hạn tự động hóa & Lời mời thẩm định',
-    b3Body:
-      'Xây dựng hoàn toàn bằng quy trình tự động tất định, không dùng LLM dịch tổng hợp. Chuẩn hóa tự động không thể thay thế người bản ngữ — rất mong các thầy cô, nhà ngôn ngữ học và cộng đồng địa phương cùng rà soát, hiệu đính và mở rộng.',
+    subtitle: 'Đưa tiếng nói các dân tộc Việt Nam vào máy dịch',
+    ctaHf: 'Dữ liệu trên Hugging Face ↗',
+    ctaHelp: 'Bạn nói tiếng dân tộc?',
 
-    bandOverview: 'Tổng Quan Ngữ Liệu',
-    m1Label: 'Cặp câu mở',
-    m1Sub: '69.051 thương mại · 33.212 phi TM',
-    m2Label: '7 Ngôn ngữ · 8 Tập',
-    m2Sub: '4 ngữ hệ Việt Nam',
-    m3Label: 'Rò rỉ giữa các tập',
-    m3Sub: 'Đã lọc 20.691 trùng lặp',
-    m4Label: 'Hệ chữ viết',
-    m4Sub: 'Latinh · Akhar Thrah · Tai Viet · Khmer',
+    storyHeading: 'Câu chuyện',
+    story1:
+      'Việt Nam có 54 dân tộc. Ngoài tiếng Việt, đồng bào nói hàng chục thứ tiếng khác: Tày, Nùng nơi núi rừng Việt Bắc; Ê-đê, Gia Rai, Xơ Đăng trên cao nguyên; Khmer ở miền Tây Nam Bộ; Thái dọc những dòng sông Tây Bắc. Có những dân tộc còn giữ chữ viết riêng, có tuổi đời lâu hơn cả chữ Quốc ngữ.',
+    story2:
+      'Nhiều thứ tiếng chỉ còn vài nghìn người nói. Con trẻ đến trường học bằng tiếng Việt, còn các ứng dụng dịch thì chưa từng biết đến những thứ tiếng ấy. Khi lớp người già trong bản không còn nữa, câu tục ngữ, lời hát cũng lặng dần theo.',
+    story3:
+      'LacViet-MT mang tên người Lạc Việt xưa của đồng bằng sông Hồng. Dự án gom lại những gì có thể chia sẻ công khai: tục ngữ, bài hát, mục từ điển, kinh sách, câu nói thường ngày. Mỗi câu được ghép với nghĩa tiếng Việt. Đây là bước đầu để có máy dịch, bộ soát chính tả và ứng dụng học tiếng cho những ngôn ngữ chưa từng có.',
+    quoteNote: 'Tục ngữ Thái Yo ở Quỳ Châu, Nghệ An, một trong những câu có trong LacViet-MT.',
+    quoteGloss: 'Nồi xứng vung; nàng xứng chàng.',
 
-    sec2Note: 'Chọn một dòng trong bảng để xem mẫu câu song ngữ thực tế từ tập kiểm thử.',
-    filterAll: 'Tất cả (8)',
-    filterNonLatin: 'Chữ phi Latinh (3)',
-    colSubset: 'Tập con',
-    colLang: 'Ngôn ngữ & Chữ viết',
-    colSplits: 'Train / Val / Test',
-    colTotal: 'Tổng',
-    colLicense: 'Giấy phép',
-    sampleHeading: 'Mẫu Câu Thực Tế',
-    nextSample: 'Xem mẫu khác',
-    compositionNote:
-      'Lưu ý thành phần: tập Chăm chủ yếu là mục từ điển (~93% ≤ 3 từ + ~8,5 nghìn câu ví dụ), Tày gồm ~70% mục từ điển và ~30% câu/tục ngữ, còn Khmer mở theo chuẩn KH-Standard. Nên lọc unit_type == "sentence" khi đánh giá dịch máy cấp độ câu.',
+    numbersHeading: 'Những con số',
+    sPairs: 'cặp câu song ngữ',
+    sPairsSub: (s) => `${s.sentences.toLocaleString('vi')} câu hoàn chỉnh`,
+    sLangs: 'ngôn ngữ ở Việt Nam',
+    sLangsSub: 'mỗi thứ tiếng đều ghép với tiếng Việt',
+    sFamilies: 'ngữ hệ',
+    sFamiliesSub: 'từ Nam Á đến Hán – Tạng',
+    sScripts: 'hệ chữ viết',
+    sScriptsSub: 'Latinh · Khmer · Thái (Tai Viet)',
+    langsHint: 'Chạm vào một thứ tiếng để nghe nó nói bằng chính lời mình.',
+    pairsWord: 'cặp',
+    sampleEmpty: 'Còn nhiều câu khác trong bộ dữ liệu.',
 
-    bandAck: 'Lời Tri Ân',
-    sec4Intro:
-      'LacViet-MT chỉ có thể hình thành nhờ các nhà nghiên cứu, thầy cô bản ngữ và cộng đồng mã nguồn mở đã công bố dữ liệu trước đó. Dự án tuân thủ chặt ranh giới giấy phép theo các tầng: open_commercial (69.051 cặp), open_noncommercial (33.212 cặp) và reproducible_only (chỉ hỗ trợ script SHA-256 cục bộ, không tái phân phối).',
-    colCreator: 'Tác giả & Kho nguồn',
-    colSubsets: 'Tập con',
-    colPairs: 'Số cặp',
-    reproTitle: 'Các nguồn hạn chế / tái lập riêng khác (chỉ qua script SHA-256 cục bộ):',
+    claimsHeading: 'LacViet-MT mang lại gì',
+    claims: [
+      [
+        'Một mái nhà chung cho nhiều thứ tiếng.',
+        'Theo hiểu biết của chúng tôi, đây là một trong những bộ dữ liệu dịch mở bao phủ nhiều ngôn ngữ Việt Nam nhất: từ Tày, Ê-đê với hàng chục nghìn câu, đến Ơ Đu, Rơ Măm chỉ vài chục từ.',
+      ],
+      [
+        'Sưu tầm, không sinh ra.',
+        'Mỗi cặp câu đều đến từ con người: thầy cô, dịch giả, người soạn từ điển, người kể chuyện. Không câu nào do AI viết.',
+      ],
+      ['Giữ nguyên chữ viết bản địa.', 'Chữ Khmer và chữ Thái (Tai Viet) được giữ đúng mặt chữ, không phiên âm Latinh.'],
+      ['Tôn trọng bản quyền.', 'Mỗi dòng đều ghi rõ nguồn và giấy phép. Những gì không được phép chia sẻ thì không đưa vào.'],
+    ],
 
-    footerBack: 'Quay lại Portfolio',
+    callHeading: 'Lời mời gửi người bản ngữ',
+    call1:
+      'Mọi thứ ở đây được gom và kiểm tra bằng máy và sức của một sinh viên. Chắc chắn còn sai sót, và còn thiếu tiếng của bạn, từ ngữ của bản bạn, câu tục ngữ của bà bạn.',
+    call2:
+      'Nếu bạn nói, dạy hay yêu một trong những thứ tiếng này, một chỗ sửa hay một câu mới cũng quý hơn mọi thứ máy móc làm được. Tên bạn sẽ được ghi nhận ở bản phát hành sau.',
+    callBtn: 'Để lại lời nhắn trên Hugging Face ↗',
+
+    ackHeading: 'Lời tri ân',
+    ackIntro:
+      'LacViet-MT được dựng lên trên công sức của rất nhiều người đã ghi chép những thứ tiếng này từ trước khi dự án ra đời.',
+    footerBack: 'Quay lại trang cá nhân',
   },
 };
