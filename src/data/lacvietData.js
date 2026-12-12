@@ -272,28 +272,32 @@ export const REPRODUCIBLE_SOURCES = [
 
 export const LACVIET_I18N = {
   en: {
-    eyebrow: 'Open Community Dataset · Vietnamese Ethnic Languages',
     title: 'LacViet-MT',
-    lead: 'An open, script-aware, leakage-free multilingual parallel corpus uniting public translation resources across 7 Vietnamese ethnic minority languages and 4 living scripts (Latin, Chăm Akhar Thrah, Tai Viet, and Khmer).',
-    ctaHf: 'Hugging Face Dataset ↗',
+    subtitle: 'Towards Open, Script-Aware Machine Translation for Vietnamese Ethnic Languages',
+    lead: 'Vietnam is home to 54 ethnic groups across five language families, yet open parallel translation resources remain fragmented across isolated dictionaries and scripts. We present LacViet-MT, a transparent, leakage-free multilingual parallel corpus uniting 102,263 open pairs across 7 Vietnamese ethnic languages and 4 living writing systems.',
+    ctaHf: 'Dataset (Hugging Face) ↗',
+    ctaBrowse: 'Browse Subsets',
+    introHeading: 'Introduction',
+    b1Title: 'Underrepresented Scripts',
+    b1Body:
+      'Preserves native Unicode for Chăm Akhar Thrah, Tai Viet, and Khmer alongside Latin orthographies (Chăm Rumi, Tày, Ê-đê, Hrê, H’Mông) with synchronized cross-script splits.',
+    b2Title: 'Deterministic & Leakage-Free',
+    b2Body:
+      'Document-level atomic splitting (seed=20261211) removes 20,691 exact and near-duplicate pairs with 0 cross-split overlaps verified across 17 automated audit checks.',
+    b3Title: 'Automation Limits & Community Review',
+    b3Body:
+      'Compiled via a strictly deterministic pipeline with zero LLM-synthesized translations. Automated normalization cannot replace native speakers — local educators, ethnic communities, and linguists are warmly invited to audit, correct, and expand this open resource.',
+
+    bandOverview: 'Corpus Overview',
     m1Label: 'Open Pairs',
     m1Sub: '69,051 commercial · 33,212 NC',
     m2Label: '7 Languages · 8 Subsets',
-    m2Sub: '4 families · 4 scripts',
+    m2Sub: '4 language families',
     m3Label: 'Cross-Split Leaks',
     m3Sub: '20,691 duplicates removed',
-    m4Label: 'Reproducible-Only',
-    m4Sub: 'Restricted sources (SHA-256)',
+    m4Label: 'Writing Systems',
+    m4Sub: 'Latin · Akhar Thrah · Tai Viet · Khmer',
 
-    sec1Title: 'Motivation & Transparency',
-    whyHeading: 'Why this resource',
-    whyBody:
-      'Vietnam is home to 54 ethnic groups across five language families, yet public parallel data remains fragmented across isolated dictionaries and scripts. LacViet-MT unifies verifiable public sources with document-level atomic splitting (seed=20261211), preserving native Unicode for Chăm Akhar Thrah, Tai Viet, and Khmer without lossy Romanization.',
-    honestHeading: 'Automation limits & native-speaker review',
-    honestBody:
-      'LacViet-MT was compiled via a strictly deterministic pipeline with zero LLM-synthesized translations. Automated normalization and deduplication cannot replace human linguistic judgment — native speakers, local teachers, and researchers are warmly invited to audit translations, flag dialectal errors, and help expand coverage beyond the initial 7 languages.',
-
-    sec2Title: 'Open Subsets & Sample Preview',
     sec2Note: 'Click any row below to inspect a verified test-split parallel sample.',
     filterAll: 'All (8)',
     filterNonLatin: 'Non-Latin Scripts (3)',
@@ -307,7 +311,7 @@ export const LACVIET_I18N = {
     compositionNote:
       'Composition note: Chăm subsets are largely dictionary glosses (~93% ≤ 3 words + ~8.5k longer examples), Tày mixes ~70% lexicon entries with ~30% sentences/proverbs, and open Khmer reflects KH-Standard. Filter unit_type == "sentence" for sentence-level MT evaluation.',
 
-    sec4Title: 'Acknowledgements & Licensing',
+    bandAck: 'Acknowledgements',
     sec4Intro:
       'LacViet-MT exists only because educators, linguists, native speakers, and open-source maintainers published their corpora first. All upstream license boundaries are strictly respected across open_commercial (69,051 pairs), open_noncommercial (33,212 pairs), and reproducible_only (local SHA-256 scripts, never redistributed).',
     colCreator: 'Upstream Creator & Repository',
@@ -318,28 +322,32 @@ export const LACVIET_I18N = {
     footerBack: 'Back to Portfolio',
   },
   vi: {
-    eyebrow: 'Kho Dữ Liệu Mở Cộng Đồng · Ngôn Ngữ Dân Tộc Việt Nam',
     title: 'LacViet-MT',
-    lead: 'Kho ngữ liệu song song đa ngôn ngữ mở, bảo toàn hệ chữ viết và không rò rỉ dữ liệu, quy tụ các nguồn công khai thuộc 7 ngôn ngữ dân tộc thiểu số Việt Nam trên 4 hệ chữ (Latinh, Chăm Akhar Thrah, Thái Việt và Khmer).',
-    ctaHf: 'Xem trên Hugging Face ↗',
+    subtitle: 'Kho Ngữ Liệu Song Song Mở, Bảo Toàn Chữ Viết Cho Các Ngôn Ngữ Dân Tộc Việt Nam',
+    lead: 'Việt Nam có 54 dân tộc thuộc 5 ngữ hệ, nhưng tài nguyên dịch máy song song mở vẫn còn phân tán. LacViet-MT quy tụ 102.263 cặp câu mở, minh bạch và không rò rỉ dữ liệu thuộc 7 ngôn ngữ dân tộc thiểu số Việt Nam trên 4 hệ chữ viết đang sống.',
+    ctaHf: 'Dữ liệu (Hugging Face) ↗',
+    ctaBrowse: 'Xem các tập con',
+    introHeading: 'Giới thiệu',
+    b1Title: 'Bảo toàn hệ chữ viết bản địa',
+    b1Body:
+      'Giữ nguyên chuẩn Unicode cho chữ Chăm Akhar Thrah, Thái Việt (Tai Viet) và Khmer song song cùng các hệ chữ Latinh (Chăm Rumi, Tày, Ê-đê, Hrê, H’Mông) với cơ chế chia tập đồng bộ.',
+    b2Title: 'Tất định & Không rò rỉ dữ liệu',
+    b2Body:
+      'Chia tập nguyên tử theo tài liệu (seed=20261211), loại bỏ 20.691 cặp trùng lặp với 0 rò rỉ giữa các tập qua 17 kiểm tra tự động.',
+    b3Title: 'Giới hạn tự động hóa & Lời mời thẩm định',
+    b3Body:
+      'Xây dựng hoàn toàn bằng quy trình tự động tất định, không dùng LLM dịch tổng hợp. Chuẩn hóa tự động không thể thay thế người bản ngữ — rất mong các thầy cô, nhà ngôn ngữ học và cộng đồng địa phương cùng rà soát, hiệu đính và mở rộng.',
+
+    bandOverview: 'Tổng Quan Ngữ Liệu',
     m1Label: 'Cặp câu mở',
     m1Sub: '69.051 thương mại · 33.212 phi TM',
     m2Label: '7 Ngôn ngữ · 8 Tập',
-    m2Sub: '4 ngữ hệ · 4 hệ chữ viết',
+    m2Sub: '4 ngữ hệ Việt Nam',
     m3Label: 'Rò rỉ giữa các tập',
     m3Sub: 'Đã lọc 20.691 trùng lặp',
-    m4Label: 'Nguồn tái lập riêng',
-    m4Sub: 'Nguồn hạn chế (SHA-256)',
+    m4Label: 'Hệ chữ viết',
+    m4Sub: 'Latinh · Akhar Thrah · Tai Viet · Khmer',
 
-    sec1Title: 'Mục Tiêu & Minh Bạch Dữ Liệu',
-    whyHeading: 'Lý do xây dựng',
-    whyBody:
-      'Việt Nam có 54 dân tộc thuộc 5 ngữ hệ, nhưng dữ liệu song ngữ mở vẫn còn phân tán. LacViet-MT chuẩn hóa các nguồn công khai minh bạch với cơ chế chia tập nguyên tử theo tài liệu (seed=20261211), giữ nguyên chuẩn Unicode cho chữ Chăm Akhar Thrah, Thái Việt và Khmer mà không làm mất chữ viết gốc.',
-    honestHeading: 'Giới hạn tự động hóa & lời mời thẩm định',
-    honestBody:
-      'LacViet-MT được xây dựng qua quy trình tự động tất định, hoàn toàn không dùng LLM dịch tổng hợp. Tuy nhiên, chuẩn hóa tự động không thể thay thế cảm thức ngôn ngữ của người bản ngữ — rất mong các thầy cô, nhà nghiên cứu và đồng bào địa phương cùng rà soát, góp ý sửa lỗi và mở rộng thêm nhiều ngôn ngữ khác.',
-
-    sec2Title: 'Các Tập Dữ Liệu Mở & Mẫu Song Ngữ',
     sec2Note: 'Chọn một dòng trong bảng để xem mẫu câu song ngữ thực tế từ tập kiểm thử.',
     filterAll: 'Tất cả (8)',
     filterNonLatin: 'Chữ phi Latinh (3)',
@@ -353,7 +361,7 @@ export const LACVIET_I18N = {
     compositionNote:
       'Lưu ý thành phần: tập Chăm chủ yếu là mục từ điển (~93% ≤ 3 từ + ~8,5 nghìn câu ví dụ), Tày gồm ~70% mục từ điển và ~30% câu/tục ngữ, còn Khmer mở theo chuẩn KH-Standard. Nên lọc unit_type == "sentence" khi đánh giá dịch máy cấp độ câu.',
 
-    sec4Title: 'Lời Tri Ân & Bản Quyền Nguồn',
+    bandAck: 'Lời Tri Ân',
     sec4Intro:
       'LacViet-MT chỉ có thể hình thành nhờ các nhà nghiên cứu, thầy cô bản ngữ và cộng đồng mã nguồn mở đã công bố dữ liệu trước đó. Dự án tuân thủ chặt ranh giới giấy phép theo các tầng: open_commercial (69.051 cặp), open_noncommercial (33.212 cặp) và reproducible_only (chỉ hỗ trợ script SHA-256 cục bộ, không tái phân phối).',
     colCreator: 'Tác giả & Kho nguồn',

@@ -85,10 +85,6 @@
         '<svg class="proj-nav-flag" viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" rx="2.5" fill="#da251d"/><polygon fill="#ffcd00" points="15,4.2 16.38,8.45 20.85,8.45 17.23,11.08 18.62,15.33 15,12.7 11.38,15.33 12.77,11.08 9.15,8.45 13.62,8.45"/></svg>';
     const CHEVRON_ICON =
         '<svg class="proj-nav-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>';
-    const SUN_ICON =
-        '<svg id="sun-icon" style="display:none" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>';
-    const MOON_ICON =
-        '<svg id="moon-icon" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>';
 
     function escapeHtml(str) {
         return String(str || '')
@@ -174,38 +170,6 @@
             }
         }
         return pinned;
-    }
-
-    function initThemeToggle(root) {
-        const storedTheme = localStorage.getItem('theme') || localStorage.getItem('paper-theme');
-        if (storedTheme === 'dark') {
-            document.documentElement.setAttribute('data-theme', 'dark');
-        }
-        const toggleBtn = root.querySelector('#theme-toggle');
-        const sunIcon = root.querySelector('#sun-icon');
-        const moonIcon = root.querySelector('#moon-icon');
-        if (!toggleBtn || !sunIcon || !moonIcon) return;
-
-        function syncIcon() {
-            const dark = document.documentElement.getAttribute('data-theme') === 'dark';
-            sunIcon.style.display = dark ? 'block' : 'none';
-            moonIcon.style.display = dark ? 'none' : 'block';
-        }
-
-        syncIcon();
-        toggleBtn.addEventListener('click', function () {
-            const dark = document.documentElement.getAttribute('data-theme') === 'dark';
-            if (dark) {
-                document.documentElement.removeAttribute('data-theme');
-                localStorage.setItem('theme', 'light');
-                localStorage.setItem('paper-theme', 'light');
-            } else {
-                document.documentElement.setAttribute('data-theme', 'dark');
-                localStorage.setItem('theme', 'dark');
-                localStorage.setItem('paper-theme', 'dark');
-            }
-            syncIcon();
-        });
     }
 
     function renderDropdownItems(listEl, projects, currentId, query) {
@@ -361,16 +325,11 @@
             '<div class="proj-nav-center">' +
             '<div class="proj-nav-list"></div>' +
             '</div>' +
-            '<div class="proj-nav-actions">' +
-            '<button id="theme-toggle" type="button" title="Toggle dark mode" aria-label="Toggle dark mode">' +
-            SUN_ICON +
-            MOON_ICON +
-            '</button>' +
-            '</div>' +
+            '<div class="proj-nav-actions"></div>' +
             '</nav>' +
             '</header>';
 
-        initThemeToggle(container);
+        document.documentElement.removeAttribute('data-theme');
 
         const centerEl = container.querySelector('.proj-nav-center');
         const listWrap = container.querySelector('.proj-nav-list');

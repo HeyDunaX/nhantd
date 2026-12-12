@@ -1,30 +1,19 @@
-/* Shared Project Page Navigation, Adaptive Dropdown & Theme Styles
- * Designed to scale cleanly from 1 project to 20+ A* projects without overflow.
+/* Shared Project Page Navigation & Adaptive Dropdown (MC2 Clean Light Style)
+ * Scales cleanly from 1 project to 20+ A* projects without overflow.
  */
 
 :root {
-    --pnav-height: 56px;
-    --pnav-bg: rgba(250, 246, 238, 0.92);
-    --pnav-surface: #faf6ee;
-    --pnav-surface-hover: #f5edd8;
-    --pnav-border: #d4b483;
-    --pnav-text: #2c1810;
-    --pnav-text-muted: #7a5636;
-    --pnav-accent: #c44030;
-    --pnav-accent-soft: rgba(196, 64, 48, 0.1);
-    --pnav-shadow: 0 12px 32px rgba(44, 24, 16, 0.14), 0 2px 6px rgba(44, 24, 16, 0.08);
-}
-
-html[data-theme="dark"] {
-    --pnav-bg: rgba(30, 20, 16, 0.92);
-    --pnav-surface: #271a14;
-    --pnav-surface-hover: #33231a;
-    --pnav-border: #6b4e3a;
-    --pnav-text: #f5edd8;
-    --pnav-text-muted: #c9ae8a;
-    --pnav-accent: #f05b47;
-    --pnav-accent-soft: rgba(240, 91, 71, 0.15);
-    --pnav-shadow: 0 14px 36px rgba(0, 0, 0, 0.45), 0 2px 8px rgba(0, 0, 0, 0.3);
+    --pnav-height: 54px;
+    --pnav-bg: rgba(255, 255, 255, 0.96);
+    --pnav-surface: #ffffff;
+    --pnav-surface-hover: #f5f5f5;
+    --pnav-border: #e8eaed;
+    --pnav-text: #363636;
+    --pnav-text-muted: #5f6368;
+    --pnav-accent: #111111;
+    --pnav-accent-soft: #f0f2f5;
+    --pnav-link-blue: #3273dc;
+    --pnav-shadow: 0 10px 28px rgba(10, 10, 10, 0.08), 0 1px 4px rgba(10, 10, 10, 0.04);
 }
 
 /* Shared inline icon helpers */
@@ -146,46 +135,23 @@ html[data-theme="dark"] {
     height: 0.78rem;
     border-radius: 2px;
     flex-shrink: 0;
-    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.15);
 }
 
 .proj-nav-link.is-highlighted {
-    color: #8e1e1b;
-    background: linear-gradient(135deg, rgba(182, 131, 53, 0.13), rgba(142, 30, 27, 0.1));
-    border: 1px solid rgba(182, 131, 53, 0.45);
-    font-weight: 700;
+    color: var(--pnav-text);
+    font-weight: 600;
 }
 
 .proj-nav-link.is-highlighted:hover {
-    color: #741513;
-    background: linear-gradient(135deg, rgba(182, 131, 53, 0.22), rgba(142, 30, 27, 0.16));
-    border-color: rgba(142, 30, 27, 0.55);
+    color: var(--pnav-accent);
+    background: var(--pnav-surface-hover);
 }
 
 .proj-nav-link.is-highlighted.is-active {
-    color: #fffaf0;
-    background: linear-gradient(135deg, #8e1e1b, #6f1514);
-    border-color: #c89643;
-    box-shadow: 0 2px 10px rgba(142, 30, 27, 0.28);
-}
-
-html[data-theme="dark"] .proj-nav-link.is-highlighted {
-    color: #f4d38a;
-    background: linear-gradient(135deg, rgba(217, 170, 91, 0.16), rgba(168, 38, 34, 0.2));
-    border-color: rgba(217, 170, 91, 0.42);
-}
-
-html[data-theme="dark"] .proj-nav-link.is-highlighted:hover {
-    color: #fff3d1;
-    background: linear-gradient(135deg, rgba(217, 170, 91, 0.24), rgba(168, 38, 34, 0.3));
-    border-color: rgba(226, 180, 94, 0.7);
-}
-
-html[data-theme="dark"] .proj-nav-link.is-highlighted.is-active {
-    color: #fff8e7;
-    background: linear-gradient(135deg, #98211e, #6b1514);
-    border-color: #e2b45e;
-    box-shadow: 0 2px 12px rgba(217, 170, 91, 0.2);
+    color: var(--pnav-accent);
+    background: var(--pnav-accent-soft);
+    font-weight: 700;
 }
 
 .proj-nav-link-text {
@@ -378,18 +344,12 @@ html[data-theme="dark"] .proj-nav-link.is-highlighted.is-active {
 }
 
 .proj-nav-item.is-highlighted {
-    border: 1px solid rgba(182, 131, 53, 0.32);
-    background: rgba(182, 131, 53, 0.06);
+    background: #fafafa;
 }
 
 .proj-nav-item.is-highlighted .proj-nav-venue {
-    border-color: rgba(142, 30, 27, 0.35);
-    color: #8e1e1b;
-}
-
-html[data-theme="dark"] .proj-nav-item.is-highlighted .proj-nav-venue {
-    border-color: rgba(217, 170, 91, 0.4);
-    color: #e2b45e;
+    border-color: var(--pnav-border);
+    color: var(--pnav-text-muted);
 }
 
 .proj-nav-item.is-active .proj-nav-item-title {
@@ -450,101 +410,27 @@ html[data-theme="dark"] .proj-nav-item.is-highlighted .proj-nav-venue {
     text-decoration: underline;
 }
 
-/* Right: Integrated theme toggle */
+/* Clean MC2-style Minimalist Light Academic Overrides */
 .proj-nav-actions {
     flex: 0 0 auto;
     display: flex;
     align-items: center;
+    min-width: 1px;
 }
 
-#theme-toggle {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    width: 36px;
-    height: 36px;
-    padding: 0;
-    border: 1px solid transparent;
-    border-radius: 8px;
-    background: transparent;
-    color: var(--pnav-text);
-    cursor: pointer;
-    transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease;
+.has-text-primary {
+    color: #363636 !important;
 }
 
-#theme-toggle:hover {
-    background: var(--pnav-surface-hover);
-    border-color: var(--pnav-border);
-    color: var(--pnav-accent);
+.box {
+    box-shadow: 0 2px 8px rgba(10, 10, 10, 0.05);
+    border: 1px solid #eceef0;
 }
 
-#theme-toggle svg {
-    display: block;
-}
-
-/* Shared Dark Mode for Bulma-based Project Pages (aligned with Lacquer Espresso palette) */
-html[data-theme="dark"] body {
-    background: #1e1410;
-    color: #f5edd8;
-}
-
-html[data-theme="dark"] .hero,
-html[data-theme="dark"] .section {
-    background: #1e1410;
-    color: #f5edd8;
-}
-
-html[data-theme="dark"] .title,
-html[data-theme="dark"] .subtitle,
-html[data-theme="dark"] .content,
-html[data-theme="dark"] .publication-authors {
-    color: #f5edd8;
-}
-
-html[data-theme="dark"] .content strong,
-html[data-theme="dark"] .content b,
-html[data-theme="dark"] .content h1,
-html[data-theme="dark"] .content h2,
-html[data-theme="dark"] .content h3,
-html[data-theme="dark"] .content h4 {
-    color: #faf6ee;
-}
-
-html[data-theme="dark"] .box,
-html[data-theme="dark"] .notification.is-light {
-    background: #271a14;
-    color: #f5edd8;
-    border: 1px solid #6b4e3a;
-    box-shadow: none;
-}
-
-html[data-theme="dark"] .table {
-    background: #271a14;
-    color: #f5edd8;
-}
-
-html[data-theme="dark"] .table thead th,
-html[data-theme="dark"] .table td {
-    color: #f5edd8;
-    border-color: #6b4e3a;
-}
-
-html[data-theme="dark"] .table.is-hoverable tbody tr:not(.is-selected):hover {
-    background-color: #33231a;
-}
-
-html[data-theme="dark"] .footer {
-    background: #170f0c;
-    color: #c9ae8a;
-}
-
-html[data-theme="dark"] a:not(.button):not(.proj-nav-home):not(.proj-nav-link):not(.proj-nav-item):not(.proj-nav-all-link) {
-    color: #f05b47;
-}
-
-html[data-theme="dark"] .has-text-primary,
-html[data-theme="dark"] .has-text-link {
-    color: #f05b47 !important;
+.footer {
+    background-color: #fafafa;
+    border-top: 1px solid #eceef0;
+    padding: 2.5rem 1.5rem;
 }
 
 /* Rich CMS body images & BibTeX block */
