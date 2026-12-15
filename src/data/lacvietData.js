@@ -142,6 +142,7 @@ export const LACVIET_I18N = {
     sScriptsSub: 'Latin · Khmer · Tai Viet',
     langsHint: 'Tap a language to hear it in its own words.',
     pairsWord: 'pairs',
+    nextSample: 'Next example',
     sampleEmpty: 'More examples in the dataset.',
 
     claimsHeading: 'What LacViet-MT brings',
@@ -197,6 +198,7 @@ export const LACVIET_I18N = {
     sScriptsSub: 'Latinh · Khmer · Thái (Tai Viet)',
     langsHint: 'Chạm vào một thứ tiếng để nghe nó nói bằng chính lời mình.',
     pairsWord: 'cặp',
+    nextSample: 'Mẫu khác',
     sampleEmpty: 'Còn nhiều câu khác trong bộ dữ liệu.',
 
     claimsHeading: 'LacViet-MT mang lại gì',

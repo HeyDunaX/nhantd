@@ -68,6 +68,17 @@ a:hover {
   text-decoration-color: currentColor;
 }
 
+:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+  border-radius: 3px;
+}
+
+::selection {
+  background: color-mix(in srgb, var(--primary) 18%, transparent);
+  color: var(--heading);
+}
+
 /* Container Layout */
 #container {
   max-width: 780px;
@@ -79,16 +90,20 @@ a:hover {
 /* Theme toggle button */
 #theme-toggle {
   position: absolute;
-  top: 24px;
-  right: 24px;
+  top: 20px;
+  right: 20px;
+  width: 36px;
+  height: 36px;
   background: none;
   border: none;
+  border-radius: 6px;
   color: var(--text-light);
-  padding: 4px;
+  padding: 0;
   cursor: pointer;
   display: flex;
   align-items: center;
   justify-content: center;
+  transition: color 140ms ease, background-color 140ms ease;
 }
 
 #theme-toggle svg {
@@ -98,6 +113,7 @@ a:hover {
 
 #theme-toggle:hover {
   color: var(--heading);
+  background: color-mix(in srgb, var(--text-main) 6%, transparent);
 }
 
 /* Header / Bio */
@@ -131,6 +147,7 @@ h1 {
   font-weight: 600;
   letter-spacing: -0.01em;
   line-height: 1.2;
+  text-wrap: balance;
 }
 
 .role-tag {
@@ -143,6 +160,7 @@ h1 {
 
 .bio-wrapper p {
   margin: 0 0 12px 0;
+  text-wrap: pretty;
 }
 
 .email-tag {
@@ -300,6 +318,7 @@ h1 {
   color: var(--heading);
   font-size: 1.04rem;
   line-height: 1.4;
+  text-wrap: balance;
 }
 
 .pub-venue {
@@ -325,6 +344,16 @@ ul {
 
 li {
   margin-bottom: 8px;
+  max-width: 66ch;
+  text-wrap: pretty;
+}
+
+p {
+  text-wrap: pretty;
+}
+
+.news-list li {
+  max-width: 64ch;
 }
 
 .news-list li::marker {

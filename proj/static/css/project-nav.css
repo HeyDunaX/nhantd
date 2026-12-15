@@ -418,8 +418,52 @@
     min-width: 1px;
 }
 
+a:not(.button):not(.proj-nav-home):not(.proj-nav-link):not(.proj-nav-item):not(.proj-nav-all-link) {
+    color: #255bb5;
+}
+
+a:not(.button):not(.proj-nav-home):not(.proj-nav-link):not(.proj-nav-item):not(.proj-nav-all-link):hover {
+    color: #1a4388;
+}
+
+:focus-visible {
+    outline: 2px solid #255bb5;
+    outline-offset: 2px;
+    border-radius: 4px;
+}
+
 .has-text-primary {
     color: #363636 !important;
+}
+
+.title,
+.subtitle {
+    text-wrap: balance;
+}
+
+.notification.is-light p,
+.content.has-text-centered p {
+    max-width: 64ch;
+    margin-inline: auto;
+    text-wrap: pretty;
+}
+
+.content ul li {
+    max-width: 66ch;
+    text-wrap: pretty;
+}
+
+.box p {
+    text-wrap: pretty;
+}
+
+.box p.mt-3 {
+    text-wrap: balance;
+}
+
+.box .title,
+.table {
+    font-variant-numeric: tabular-nums;
 }
 
 .box {

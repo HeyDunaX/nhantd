@@ -258,6 +258,7 @@ export function LacVietPage() {
                         className={`lv-chip${sub.id === activeSubset.id ? ' is-active' : ''}${
                           LACVIET_SAMPLES[sub.id] ? ' has-sample' : ''
                         }`}
+                        aria-pressed={sub.id === activeSubset.id}
                         style={{ '--w': Math.max(0.15, Math.log10(sub.total) / Math.log10(LACVIET_STATS.maxSubset)) }}
                         onClick={() => {
                           setSelectedId(sub.id);
@@ -280,8 +281,13 @@ export function LacVietPage() {
                   {activeSample ? ` · ${activeSample.note}` : ''}
                 </span>
                 {samples.length > 1 && (
-                  <button type="button" className="lv-sample__next" onClick={() => setSampleIdx((i) => i + 1)}>
-                    ↻
+                  <button
+                    type="button"
+                    className="lv-sample__next"
+                    aria-label={t.nextSample}
+                    onClick={() => setSampleIdx((i) => i + 1)}
+                  >
+                    {t.nextSample}
                   </button>
                 )}
               </div>

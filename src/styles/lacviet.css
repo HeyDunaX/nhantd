@@ -15,8 +15,10 @@
   --text-muted: #6b7280;
   --dark: #363636;
   --dark-hover: #242424;
-  --link: #3273dc;
-  --link-hover: #1d4ed8;
+  --link: #255bb5;
+  --link-hover: #1a4388;
+  --accent-crimson: #a6141c;
+  --chip-sub: #4c3537;
   --font-display: 'Google Sans', 'Noto Sans', -apple-system, BlinkMacSystemFont, sans-serif;
   --font-body: 'Noto Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
   --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
@@ -49,11 +51,23 @@ body {
 a {
   color: var(--link);
   text-decoration: none;
+  text-underline-offset: 0.18em;
 }
 
 a:hover {
   color: var(--link-hover);
   text-decoration: underline;
+}
+
+:focus-visible {
+  outline: 2px solid var(--link);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+::selection {
+  background: rgba(37, 91, 181, 0.16);
+  color: var(--text);
 }
 
 code {
@@ -282,7 +296,7 @@ code {
 }
 
 .lv-container--narrow {
-  max-width: 800px;
+  max-width: 680px;
   margin: 0 auto;
 }
 
@@ -293,6 +307,7 @@ code {
   font-weight: 700;
   line-height: 1.16;
   color: var(--text);
+  text-wrap: balance;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -307,12 +322,13 @@ code {
 
 .lv-subtitle {
   margin: 0 auto 18px;
-  max-width: 700px;
+  max-width: 640px;
   font-family: var(--font-display);
   font-size: clamp(1.1rem, 2.1vw, 1.38rem);
   font-weight: 400;
   line-height: 1.42;
   color: var(--text-body);
+  text-wrap: balance;
 }
 
 .lv-authors {
@@ -404,17 +420,21 @@ code {
   font-weight: 600;
   color: var(--text);
   text-align: center;
+  text-wrap: balance;
 }
 
 .lv-prose {
   font-size: 0.98rem;
   line-height: 1.75;
   color: var(--text-body);
-  text-align: justify;
+  text-align: left;
+  text-wrap: pretty;
 }
 
 .lv-prose p {
   margin: 0 0 14px;
+  max-width: 66ch;
+  text-wrap: pretty;
 }
 
 .lv-prose ul {
@@ -454,6 +474,7 @@ code {
   font-weight: 700;
   color: var(--text);
   line-height: 1.2;
+  font-variant-numeric: tabular-nums;
 }
 
 .lv-stat-box__label {
@@ -469,110 +490,11 @@ code {
   color: var(--text-muted);
 }
 
-/* Clean Minimal Filter Bar & Table Box */
-.lv-toolbar {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-  margin-bottom: 14px;
-}
-
 .lv-toolbar__hint {
   margin: 0;
   font-size: 0.86rem;
   color: var(--text-muted);
-}
-
-.lv-filters {
-  display: flex;
-  gap: 6px;
-}
-
-.lv-filter {
-  padding: 5px 13px;
-  border-radius: 9999px;
-  border: 1px solid var(--border);
-  background: var(--bg);
-  color: var(--text-body);
-  font-family: var(--font-display);
-  font-size: 0.82rem;
-  font-weight: 500;
-  cursor: pointer;
-  transition: background-color 120ms ease, color 120ms ease, border-color 120ms ease;
-}
-
-.lv-filter:hover {
-  background: var(--bg-band);
-}
-
-.lv-filter.is-active {
-  background: var(--dark);
-  border-color: var(--dark);
-  color: #ffffff;
-}
-
-.lv-box {
-  border-radius: 6px;
-  border: 1px solid var(--border);
-  background: var(--bg);
-  box-shadow: 0 2px 8px rgba(10, 10, 10, 0.04);
-  overflow-x: auto;
-}
-
-.lv-table {
-  width: 100%;
-  border-collapse: collapse;
-  font-size: 0.88rem;
-}
-
-.lv-table th {
-  text-align: left;
-  padding: 11px 14px;
-  font-family: var(--font-display);
-  font-size: 0.76rem;
-  font-weight: 600;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-  color: var(--text-muted);
-  background: var(--bg-subtle);
-  border-bottom: 1px solid var(--border);
-  white-space: nowrap;
-}
-
-.lv-table td {
-  padding: 11px 14px;
-  border-bottom: 1px solid var(--border-subtle);
-  vertical-align: top;
-}
-
-.lv-table td:first-child code {
-  white-space: nowrap;
-}
-
-.lv-table tbody tr:last-child td {
-  border-bottom: 0;
-}
-
-.lv-table tbody tr.is-selectable {
-  cursor: pointer;
-  transition: background-color 110ms ease;
-}
-
-.lv-table tbody tr.is-selectable:hover {
-  background: var(--bg-subtle);
-}
-
-.lv-table tbody tr.is-selected {
-  background: #f0f2f5;
-}
-
-.lv-table th.is-num,
-.lv-table td.is-num {
-  text-align: right;
-  font-family: var(--font-mono);
-  white-space: nowrap;
+  text-wrap: balance;
 }
 
 /* Clean Sample Preview Box */
@@ -627,30 +549,7 @@ code {
   border-top: 1px solid var(--border);
   font-size: 0.94rem;
   color: var(--text-body);
-}
-
-.lv-footnote {
-  margin: 14px 0 0;
-  font-size: 0.86rem;
-  color: var(--text-muted);
-  line-height: 1.6;
-}
-
-.lv-repro-box {
-  margin-top: 18px;
-  padding: 15px 18px;
-  border-radius: 6px;
-  background: var(--bg-subtle);
-  border: 1px solid var(--border);
-  font-size: 0.86rem;
-  color: var(--text-muted);
-  line-height: 1.65;
-}
-
-.lv-repro-box strong {
-  display: block;
-  color: var(--text);
-  margin-bottom: 4px;
+  text-wrap: pretty;
 }
 
 /* Clean Bulma-style Footer */
@@ -714,36 +613,39 @@ code {
   }
 }
 
-/* ---- Story quote ---- */
+/* ---- Story quote (typographic pull-quote, no side-tab bar) ---- */
 .lv-quote {
   margin: 28px auto;
-  padding: 22px 26px;
-  border-left: 4px solid #b5121b;
+  padding: 22px 24px;
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
   background: var(--bg-subtle);
-  border-radius: 0 10px 10px 0;
 }
 .lv-quote blockquote {
   margin: 0;
   font-family: var(--font-display);
-  font-size: 1.45rem;
+  font-size: 1.4rem;
   font-style: italic;
   color: var(--dark);
+  text-wrap: balance;
 }
 .lv-quote__vi {
   margin: 6px 0 10px;
-  font-size: 1.05rem;
+  font-size: 1.02rem;
   color: var(--text-body);
+  text-wrap: pretty;
 }
 .lv-quote figcaption {
-  font-size: 0.82rem;
+  font-size: 0.84rem;
   color: var(--text-muted);
+  text-wrap: pretty;
 }
 
 /* ---- Languages by family ---- */
 .lv-families {
   display: grid;
-  gap: 14px;
-  margin-bottom: 18px;
+  gap: 16px;
+  margin-bottom: 20px;
 }
 .lv-family__name {
   font-size: 0.78rem;
@@ -751,7 +653,7 @@ code {
   letter-spacing: 0.06em;
   text-transform: uppercase;
   color: var(--text-muted);
-  margin-bottom: 6px;
+  margin-bottom: 8px;
 }
 .lv-chips {
   display: flex;
@@ -762,34 +664,39 @@ code {
   display: inline-flex;
   align-items: baseline;
   gap: 6px;
+  min-height: 36px;
   padding: 6px 12px;
   border: 1px solid var(--border);
   border-radius: 999px;
-  background: rgba(181, 18, 27, calc(var(--w, 0.2) * 0.12));
+  background: rgba(181, 18, 27, calc(var(--w, 0.2) * 0.11));
   font: inherit;
   font-size: 0.9rem;
   color: var(--text);
   cursor: pointer;
-  transition: border-color 0.15s, background 0.15s;
+  transition: border-color 0.15s, background-color 0.15s, color 0.15s;
 }
 .lv-chip small {
-  font-size: 0.72rem;
-  color: var(--text-muted);
+  font-size: 0.74rem;
+  color: var(--chip-sub);
+  font-variant-numeric: tabular-nums;
 }
 .lv-chip.has-sample span::after {
   content: ' •';
-  color: #b5121b;
+  color: var(--accent-crimson);
 }
 .lv-chip:hover {
-  border-color: #b5121b;
+  border-color: var(--accent-crimson);
 }
 .lv-chip.is-active {
   border-color: var(--dark);
   background: var(--dark);
-  color: #fff;
+  color: #ffffff;
 }
 .lv-chip.is-active small {
-  color: #ddd;
+  color: #e5e7eb;
+}
+.lv-chip.is-active.has-sample span::after {
+  color: #fca5a5;
 }
 
 /* ---- Claims ---- */
@@ -801,7 +708,7 @@ code {
 .lv-claim {
   padding: 16px 18px;
   border: 1px solid var(--border);
-  border-radius: 10px;
+  border-radius: 8px;
   background: var(--bg);
 }
 .lv-claim strong {
@@ -809,23 +716,27 @@ code {
   margin-bottom: 6px;
   font-family: var(--font-display);
   color: var(--dark);
+  text-wrap: balance;
 }
 .lv-claim p {
   margin: 0;
   font-size: 0.92rem;
-  line-height: 1.6;
+  line-height: 1.62;
   color: var(--text-body);
+  text-wrap: pretty;
 }
 
 /* ---- Call to native speakers ---- */
 .lv-call {
   text-align: center;
-  font-size: 1.05rem;
+  font-size: 1.02rem;
   line-height: 1.75;
   color: var(--text-body);
 }
 .lv-call p {
-  margin: 0 0 14px;
+  margin: 0 auto 14px;
+  max-width: 60ch;
+  text-wrap: pretty;
 }
 .lv-call .lv-pill-btn {
   margin-top: 8px;
@@ -840,15 +751,22 @@ code {
   gap: 12px;
 }
 .lv-acks li {
-  line-height: 1.6;
+  line-height: 1.62;
   color: var(--text-body);
+  text-wrap: pretty;
 }
 .lv-acks a {
   font-weight: 600;
 }
 .lv-acks__lic {
   margin-left: 6px;
-  font-size: 0.75rem;
+  font-size: 0.76rem;
   color: var(--text-muted);
   white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
 }

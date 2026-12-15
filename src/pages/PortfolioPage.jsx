@@ -184,11 +184,14 @@ export function PortfolioPage() {
           </div>
         </header>
 
-        <nav className="tabs-nav" aria-label="Portfolio sections">
+        <nav className="tabs-nav" aria-label="Portfolio sections" role="tablist">
           {TABS.map((tab) => (
             <button
               key={tab.id}
               type="button"
+              role="tab"
+              aria-selected={activeTab === tab.id}
+              aria-controls={tab.id}
               className={`tab-btn${activeTab === tab.id ? ' active' : ''}`}
               onClick={() => handleSelectTab(tab.id)}
             >
@@ -211,7 +214,7 @@ export function PortfolioPage() {
 
         {/* TAB: OVERVIEW */}
         {activeTab === 'research' && (
-          <section id="research">
+          <section id="research" role="tabpanel">
             <h2 className="section-heading">Research Interests</h2>
             <ul>
               {(profile.research_interests || []).map((item) => (
@@ -250,7 +253,7 @@ export function PortfolioPage() {
 
         {/* TAB: PUBLICATIONS */}
         {activeTab === 'publications' && (
-          <section id="publications">
+          <section id="publications" role="tabpanel">
             {settings.equal_contribution_note && (
               <p style={{ fontSize: '0.95rem', color: 'var(--text-light)', marginBottom: 20 }}>
                 {settings.equal_contribution_note}
@@ -304,7 +307,7 @@ export function PortfolioPage() {
 
         {/* TAB: ACTIVITIES */}
         {activeTab === 'activities' && (
-          <section id="activities">
+          <section id="activities" role="tabpanel">
             <h2 className="section-heading">Open-Source Artifacts</h2>
             <ul>
               {fi && fi.enabled && (
@@ -360,7 +363,7 @@ export function PortfolioPage() {
 
         {/* TAB: MISCELLANEOUS */}
         {activeTab === 'miscellaneous' && (
-          <section id="miscellaneous">
+          <section id="miscellaneous" role="tabpanel">
             <h2 className="section-heading">Languages</h2>
             <ul>
               <li>
