@@ -1,11 +1,18 @@
 import React from 'react';
-import { createRoot } from 'react-dom/client';
+import { createRoot, hydrateRoot } from 'react-dom/client';
 import '../styles/portfolio.css';
 import { ThemeProvider } from '../components/ThemeProvider';
 import { PortfolioPage } from '../pages/PortfolioPage';
 
-createRoot(document.getElementById('root')).render(
+const rootEl = document.getElementById('root');
+const app = (
   <ThemeProvider>
     <PortfolioPage />
   </ThemeProvider>
 );
+
+if (rootEl.hasChildNodes()) {
+  hydrateRoot(rootEl, app);
+} else {
+  createRoot(rootEl).render(app);
+}

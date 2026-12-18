@@ -10,13 +10,6 @@ const TABS = [
   { id: 'miscellaneous', label: 'Miscellaneous' },
 ];
 
-function getInitialTab() {
-  if (typeof window === 'undefined') return 'research';
-  const hash = window.location.hash.replace('#', '').toLowerCase();
-  if (TABS.some((t) => t.id === hash)) return hash;
-  return 'research';
-}
-
 function renderAuthors(authors, myNamesSet) {
   if (!Array.isArray(authors) || authors.length === 0) return null;
   return authors.map((name, idx) => {
@@ -40,7 +33,9 @@ export function PortfolioPage() {
   const { profile, settings, papers, news } = cmsData;
   const fi = profile.featured_initiative;
 
-  const [activeTab, setActiveTab] = useState(getInitialTab);
+  // Start on 'research' so SSR output and initial hydration match identically,
+  // then sync any #hash tab immediately after mount.
+  const [activeTab, setActiveTab] = useState('research');
   const [showBackTop, setShowBackTop] = useState(false);
   const [scrollFlags, setScrollFlags] = useState({ scrollable: false, atTop: true, atBottom: true });
   const newsRef = useRef(null);
@@ -66,16 +61,17 @@ export function PortfolioPage() {
   );
 
   useEffect(() => {
-    const onHash = () => {
+    const syncHash = () => {
       const hash = window.location.hash.replace('#', '').toLowerCase();
       if (TABS.some((t) => t.id === hash)) setActiveTab(hash);
     };
     const onScroll = () => setShowBackTop(window.scrollY > 300);
-    window.addEventListener('hashchange', onHash);
-    window.addEventListener('scroll', onScroll, { passive: true });
+    syncHash();
     onScroll();
+    window.addEventListener('hashchange', syncHash);
+    window.addEventListener('scroll', onScroll, { passive: true });
     return () => {
-      window.removeEventListener('hashchange', onHash);
+      window.removeEventListener('hashchange', syncHash);
       window.removeEventListener('scroll', onScroll);
     };
   }, []);
@@ -212,197 +208,190 @@ export function PortfolioPage() {
           )}
         </nav>
 
+        {/* All 4 tab panels remain in static HTML so AI crawlers & search engines index everything */}
         {/* TAB: OVERVIEW */}
-        {activeTab === 'research' && (
-          <section id="research" role="tabpanel">
-            <h2 className="section-heading">Research Interests</h2>
-            <ul>
-              {(profile.research_interests || []).map((item) => (
-                <li key={item.title}>
-                  <b>{item.title}:</b> {item.description}
+        <section id="research" role="tabpanel" hidden={activeTab !== 'research'}>
+          <h2 className="section-heading">Research Interests</h2>
+          <ul>
+            {(profile.research_interests || []).map((item) => (
+              <li key={item.title}>
+                <b>{item.title}:</b> {item.description}
+              </li>
+            ))}
+          </ul>
+
+          <h2 className="section-heading">News</h2>
+          <div
+            ref={newsRef}
+            className={`news-scroller${scrollFlags.scrollable ? ' is-scrollable' : ''}${scrollFlags.atTop ? ' at-top' : ''}${scrollFlags.atBottom ? ' at-bottom' : ''}`}
+          >
+            <ul className="news-list">
+              {news.map((item) => (
+                <li key={item.id}>
+                  <b>[{item.date}]</b>{' '}
+                  <span dangerouslySetInnerHTML={{ __html: item.html }} />
                 </li>
               ))}
             </ul>
+          </div>
 
-            <h2 className="section-heading">News</h2>
-            <div
-              ref={newsRef}
-              className={`news-scroller${scrollFlags.scrollable ? ' is-scrollable' : ''}${scrollFlags.atTop ? ' at-top' : ''}${scrollFlags.atBottom ? ' at-bottom' : ''}`}
-            >
-              <ul className="news-list">
-                {news.map((item) => (
-                  <li key={item.id}>
-                    <b>[{item.date}]</b>{' '}
-                    <span dangerouslySetInnerHTML={{ __html: item.html }} />
-                  </li>
-                ))}
-              </ul>
-            </div>
-
-            <h2 className="section-heading">Contact</h2>
-            <p>
-              {profile.contact_institution}
-              {(profile.contact_emails || []).map((email) => (
-                <a key={email} className="email-tag" href={`mailto:${email}`}>
-                  {email}
-                </a>
-              ))}
-            </p>
-          </section>
-        )}
+          <h2 className="section-heading">Contact</h2>
+          <p>
+            {profile.contact_institution}
+            {(profile.contact_emails || []).map((email) => (
+              <a key={email} className="email-tag" href={`mailto:${email}`}>
+                {email}
+              </a>
+            ))}
+          </p>
+        </section>
 
         {/* TAB: PUBLICATIONS */}
-        {activeTab === 'publications' && (
-          <section id="publications" role="tabpanel">
-            {settings.equal_contribution_note && (
-              <p style={{ fontSize: '0.95rem', color: 'var(--text-light)', marginBottom: 20 }}>
-                {settings.equal_contribution_note}
-              </p>
-            )}
-            {papersByYear.map(([year, list]) => (
-              <React.Fragment key={year}>
-                <span className="year-tag">{year}</span>
-                {list.map((paper) => {
-                  const links = [];
-                  if (paper.project_page?.enabled) {
-                    links.push({ label: 'website', href: `./proj/${paper.slug}.html`, external: false });
-                  }
-                  if (paper.paper_url) {
-                    links.push({ label: 'paper', href: paper.paper_url, external: true });
-                  }
-                  if (paper.code_url) {
-                    links.push({ label: 'code', href: paper.code_url, external: true });
-                  }
-                  return (
-                    <div key={paper.slug} className="pub-card">
-                      <span className="pub-title">{paper.title}</span>
-                      <span className="pub-venue">{paper.venue_details || paper.venue}</span>
-                      <br />
-                      {renderAuthors(paper.authors, myNamesSet)}
-                      {links.length > 0 && (
-                        <>
-                          <br />
-                          {links.map((lk, idx) => (
-                            <React.Fragment key={lk.label}>
-                              {idx > 0 ? ' ' : ''}[
-                              <a
-                                href={lk.href}
-                                target={lk.external ? '_blank' : undefined}
-                                rel={lk.external ? 'noopener noreferrer' : undefined}
-                              >
-                                {lk.label}
-                              </a>
-                              ]
-                            </React.Fragment>
-                          ))}
-                        </>
-                      )}
-                    </div>
-                  );
-                })}
-              </React.Fragment>
-            ))}
-          </section>
-        )}
+        <section id="publications" role="tabpanel" hidden={activeTab !== 'publications'}>
+          {settings.equal_contribution_note && (
+            <p style={{ fontSize: '0.95rem', color: 'var(--text-light)', marginBottom: 20 }}>
+              {settings.equal_contribution_note}
+            </p>
+          )}
+          {papersByYear.map(([year, list]) => (
+            <React.Fragment key={year}>
+              <span className="year-tag">{year}</span>
+              {list.map((paper) => {
+                const links = [];
+                if (paper.project_page?.enabled) {
+                  links.push({ label: 'website', href: `./proj/${paper.slug}.html`, external: false });
+                }
+                if (paper.paper_url) {
+                  links.push({ label: 'paper', href: paper.paper_url, external: true });
+                }
+                if (paper.code_url) {
+                  links.push({ label: 'code', href: paper.code_url, external: true });
+                }
+                return (
+                  <div key={paper.slug} className="pub-card">
+                    <span className="pub-title">{paper.title}</span>
+                    <span className="pub-venue">{paper.venue_details || paper.venue}</span>
+                    <br />
+                    {renderAuthors(paper.authors, myNamesSet)}
+                    {links.length > 0 && (
+                      <>
+                        <br />
+                        {links.map((lk, idx) => (
+                          <React.Fragment key={lk.label}>
+                            {idx > 0 ? ' ' : ''}[
+                            <a
+                              href={lk.href}
+                              target={lk.external ? '_blank' : undefined}
+                              rel={lk.external ? 'noopener noreferrer' : undefined}
+                            >
+                              {lk.label}
+                            </a>
+                            ]
+                          </React.Fragment>
+                        ))}
+                      </>
+                    )}
+                  </div>
+                );
+              })}
+            </React.Fragment>
+          ))}
+        </section>
 
         {/* TAB: ACTIVITIES */}
-        {activeTab === 'activities' && (
-          <section id="activities" role="tabpanel">
-            <h2 className="section-heading">Open-Source Artifacts</h2>
-            <ul>
-              {fi && fi.enabled && (
-                <li>
-                  <b>{fi.nav_label || 'LacViet'}:</b> {fi.artifact_description || fi.description}
-                  <br />[
-                  <a href={fi.page_url || './proj/lacviet.html'}>project page</a>]
-                  {fi.secondary_url && (
-                    <>
-                      {' '}
-                      [
-                      <a href={fi.secondary_url} target="_blank" rel="noopener noreferrer">
-                        {fi.secondary_label || 'Hugging Face'}
-                      </a>
-                      ]
-                    </>
-                  )}
-                </li>
-              )}
-              {artifactPapers.map((p) => (
-                <li key={p.slug}>
-                  <b>{p.short_title || p.title}:</b> {p.artifact_description}
-                  <br />
-                  {p.code_url && (
-                    <>
-                      [
-                      <a href={p.code_url} target="_blank" rel="noopener noreferrer">
-                        GitHub
-                      </a>
-                      ]
-                    </>
-                  )}
-                  {p.project_page?.enabled && (
-                    <>
-                      {p.code_url ? ' ' : ''}[
-                      <a href={`./proj/${p.slug}.html`}>project website</a>]
-                    </>
-                  )}
-                </li>
-              ))}
-            </ul>
+        <section id="activities" role="tabpanel" hidden={activeTab !== 'activities'}>
+          <h2 className="section-heading">Open-Source Artifacts</h2>
+          <ul>
+            {fi && fi.enabled && (
+              <li>
+                <b>{fi.nav_label || 'LacViet'}:</b> {fi.artifact_description || fi.description}
+                <br />[
+                <a href={fi.page_url || './proj/lacviet.html'}>project page</a>]
+                {fi.secondary_url && (
+                  <>
+                    {' '}
+                    [
+                    <a href={fi.secondary_url} target="_blank" rel="noopener noreferrer">
+                      {fi.secondary_label || 'Hugging Face'}
+                    </a>
+                    ]
+                  </>
+                )}
+              </li>
+            )}
+            {artifactPapers.map((p) => (
+              <li key={p.slug}>
+                <b>{p.short_title || p.title}:</b> {p.artifact_description}
+                <br />
+                {p.code_url && (
+                  <>
+                    [
+                    <a href={p.code_url} target="_blank" rel="noopener noreferrer">
+                      GitHub
+                    </a>
+                    ]
+                  </>
+                )}
+                {p.project_page?.enabled && (
+                  <>
+                    {p.code_url ? ' ' : ''}[
+                    <a href={`./proj/${p.slug}.html`}>project website</a>]
+                  </>
+                )}
+              </li>
+            ))}
+          </ul>
 
-            <h2 className="section-heading">Honors &amp; Awards</h2>
-            <ul>
-              {(profile.awards || []).map((a, idx) => (
-                <li key={idx}>
-                  <b>{a.title}</b>, {a.detail}
-                </li>
-              ))}
-            </ul>
-          </section>
-        )}
+          <h2 className="section-heading">Honors &amp; Awards</h2>
+          <ul>
+            {(profile.awards || []).map((a, idx) => (
+              <li key={idx}>
+                <b>{a.title}</b>, {a.detail}
+              </li>
+            ))}
+          </ul>
+        </section>
 
         {/* TAB: MISCELLANEOUS */}
-        {activeTab === 'miscellaneous' && (
-          <section id="miscellaneous" role="tabpanel">
-            <h2 className="section-heading">Languages</h2>
-            <ul>
-              <li>
-                {(profile.languages || []).map((lang, idx) => (
-                  <React.Fragment key={lang}>
-                    {idx > 0 ? ' and ' : ''}
-                    <b>{lang}</b>
-                  </React.Fragment>
-                ))}
+        <section id="miscellaneous" role="tabpanel" hidden={activeTab !== 'miscellaneous'}>
+          <h2 className="section-heading">Languages</h2>
+          <ul>
+            <li>
+              {(profile.languages || []).map((lang, idx) => (
+                <React.Fragment key={lang}>
+                  {idx > 0 ? ' and ' : ''}
+                  <b>{lang}</b>
+                </React.Fragment>
+              ))}
+            </li>
+          </ul>
+
+          <h2 className="section-heading">Beyond Research</h2>
+          <ul>
+            {(profile.beyond_research || []).map((item) => (
+              <li key={item.title}>
+                <b>{item.title}:</b> {item.description}
+                {item.link_url && (
+                  <>
+                    {' '}
+                    <a href={item.link_url} target="_blank" rel="noopener noreferrer">
+                      {item.link_label || item.link_url}
+                    </a>
+                  </>
+                )}
               </li>
-            </ul>
+            ))}
+          </ul>
 
-            <h2 className="section-heading">Beyond Research</h2>
-            <ul>
-              {(profile.beyond_research || []).map((item) => (
-                <li key={item.title}>
-                  <b>{item.title}:</b> {item.description}
-                  {item.link_url && (
-                    <>
-                      {' '}
-                      <a href={item.link_url} target="_blank" rel="noopener noreferrer">
-                        {item.link_label || item.link_url}
-                      </a>
-                    </>
-                  )}
-                </li>
-              ))}
-            </ul>
-
-            <h2 className="section-heading">Exploring Next</h2>
-            <ul>
-              {(profile.exploring_next || []).map((item) => (
-                <li key={item.title}>
-                  <b>{item.title}:</b> {item.description}
-                </li>
-              ))}
-            </ul>
-          </section>
-        )}
+          <h2 className="section-heading">Exploring Next</h2>
+          <ul>
+            {(profile.exploring_next || []).map((item) => (
+              <li key={item.title}>
+                <b>{item.title}:</b> {item.description}
+              </li>
+            ))}
+          </ul>
+        </section>
 
         <footer>
           &copy; {profile.footer_year || 2026} {profile.name}.

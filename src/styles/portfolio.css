@@ -40,6 +40,10 @@ html.theme-anim *::after {
   box-sizing: border-box;
 }
 
+[hidden] {
+  display: none !important;
+}
+
 html {
   font-size: 17px;
   scroll-behavior: smooth;

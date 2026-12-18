@@ -1,11 +1,11 @@
-import React, { createContext, useContext, useEffect, useState, useCallback } from 'react';
+import React, { createContext, useContext, useEffect, useRef, useState, useCallback } from 'react';
 
 const ThemeContext = createContext({
   theme: 'light',
   toggleTheme: () => {},
 });
 
-function getInitialTheme() {
+function readClientTheme() {
   if (typeof window === 'undefined') return 'light';
   const stored =
     localStorage.getItem('theme') ||
@@ -18,9 +18,19 @@ function getInitialTheme() {
 }
 
 export function ThemeProvider({ children }) {
-  const [theme, setTheme] = useState(getInitialTheme);
+  // Always start with 'light' so SSR HTML and initial client hydration match cleanly.
+  // The inline <head> script handles dark data-theme before first paint (zero FOUC).
+  const [theme, setTheme] = useState('light');
+  const hydratedRef = useRef(false);
 
   useEffect(() => {
+    const initial = readClientTheme();
+    hydratedRef.current = true;
+    setTheme(initial);
+  }, []);
+
+  useEffect(() => {
+    if (!hydratedRef.current) return;
     const root = document.documentElement;
     if (theme === 'dark') {
       root.setAttribute('data-theme', 'dark');
@@ -29,7 +39,7 @@ export function ThemeProvider({ children }) {
     }
     const meta = document.querySelector('meta[name="theme-color"]');
     if (meta) {
-      meta.setAttribute('content', theme === 'dark' ? '#1e1410' : '#faf6ee');
+      meta.setAttribute('content', theme === 'dark' ? '#1b1a18' : '#fbfaf7');
     }
     try {
       localStorage.setItem('theme', theme);

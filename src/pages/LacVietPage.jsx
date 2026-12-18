@@ -28,10 +28,9 @@ function resolveVisibleProjects(projectNav) {
 }
 
 export function LacVietPage() {
-  const [lang, setLang] = useState(() => {
-    if (typeof window === 'undefined') return 'en';
-    return localStorage.getItem('lacviet-lang') === 'vi' ? 'vi' : 'en';
-  });
+  // Always start in 'en' so SSR static HTML matches initial client hydration cleanly.
+  const [lang, setLang] = useState('en');
+  const hydratedRef = useRef(false);
   const [selectedId, setSelectedId] = useState('thai_yo-vi');
   const [sampleIdx, setSampleIdx] = useState(0);
   const [moreOpen, setMoreOpen] = useState(false);
@@ -41,8 +40,18 @@ export function LacVietPage() {
   const t = LACVIET_I18N[lang] || LACVIET_I18N.en;
 
   useEffect(() => {
-    document.documentElement.lang = lang;
+    hydratedRef.current = true;
     document.documentElement.removeAttribute('data-theme');
+    try {
+      if (localStorage.getItem('lacviet-lang') === 'vi') {
+        setLang('vi');
+      }
+    } catch (_) {}
+  }, []);
+
+  useEffect(() => {
+    if (!hydratedRef.current) return;
+    document.documentElement.lang = lang;
     try {
       localStorage.setItem('lacviet-lang', lang);
     } catch (_) {}
@@ -83,7 +92,7 @@ export function LacVietPage() {
     LACVIET_STATS.subsets.find((sub) => sub.id === selectedId) || LACVIET_STATS.subsets[0];
   const samples = LACVIET_SAMPLES[activeSubset.id] || [];
   const activeSample = samples.length ? samples[sampleIdx % samples.length] : null;
-  const fmt = (n) => n.toLocaleString(lang === 'vi' ? 'vi' : 'en');
+  const fmt = (n) => n.toLocaleString(lang === 'vi' ? 'vi-VN' : 'en-US');
 
   return (
     <>

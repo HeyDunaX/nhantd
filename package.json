@@ -6,7 +6,7 @@
   "scripts": {
     "predev": "node scripts/build-cms.mjs --prepare",
     "dev": "vite",
-    "build": "node scripts/build-cms.mjs --prepare && vite build && node scripts/build-cms.mjs --finalize _site",
+    "build": "node scripts/build-cms.mjs --prepare && vite build && node scripts/build-cms.mjs --finalize _site && node scripts/prerender.mjs _site",
     "preview": "vite preview --outDir _site"
   },
   "dependencies": {
