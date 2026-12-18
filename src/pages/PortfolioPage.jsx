@@ -117,7 +117,7 @@ export function PortfolioPage() {
         </button>
       )}
 
-      <div id="container">
+      <main id="container">
         <button
           id="theme-toggle"
           type="button"
@@ -144,7 +144,7 @@ export function PortfolioPage() {
           )}
         </button>
 
-        <header className="profile-section">
+        <section className="profile-section" aria-label="Biography">
           <div className="portrait-wrapper">
             <img
               src={profile.portrait}
@@ -178,7 +178,7 @@ export function PortfolioPage() {
               ))}
             </div>
           </div>
-        </header>
+        </section>
 
         <nav className="tabs-nav" aria-label="Portfolio sections" role="tablist">
           {TABS.map((tab) => (
@@ -208,9 +208,9 @@ export function PortfolioPage() {
           )}
         </nav>
 
-        {/* All 4 tab panels remain in static HTML so AI crawlers & search engines index everything */}
+        {/* All 4 tab panels stay in raw HTML without `hidden` attribute so ChatGPT/Readability extractors read every section */}
         {/* TAB: OVERVIEW */}
-        <section id="research" role="tabpanel" hidden={activeTab !== 'research'}>
+        <section id="research" role="tabpanel" className={`tab-panel${activeTab === 'research' ? ' active' : ''}`}>
           <h2 className="section-heading">Research Interests</h2>
           <ul>
             {(profile.research_interests || []).map((item) => (
@@ -247,7 +247,7 @@ export function PortfolioPage() {
         </section>
 
         {/* TAB: PUBLICATIONS */}
-        <section id="publications" role="tabpanel" hidden={activeTab !== 'publications'}>
+        <section id="publications" role="tabpanel" className={`tab-panel${activeTab === 'publications' ? ' active' : ''}`}>
           {settings.equal_contribution_note && (
             <p style={{ fontSize: '0.95rem', color: 'var(--text-light)', marginBottom: 20 }}>
               {settings.equal_contribution_note}
@@ -299,7 +299,7 @@ export function PortfolioPage() {
         </section>
 
         {/* TAB: ACTIVITIES */}
-        <section id="activities" role="tabpanel" hidden={activeTab !== 'activities'}>
+        <section id="activities" role="tabpanel" className={`tab-panel${activeTab === 'activities' ? ' active' : ''}`}>
           <h2 className="section-heading">Open-Source Artifacts</h2>
           <ul>
             {fi && fi.enabled && (
@@ -353,7 +353,7 @@ export function PortfolioPage() {
         </section>
 
         {/* TAB: MISCELLANEOUS */}
-        <section id="miscellaneous" role="tabpanel" hidden={activeTab !== 'miscellaneous'}>
+        <section id="miscellaneous" role="tabpanel" className={`tab-panel${activeTab === 'miscellaneous' ? ' active' : ''}`}>
           <h2 className="section-heading">Languages</h2>
           <ul>
             <li>
@@ -396,7 +396,7 @@ export function PortfolioPage() {
         <footer>
           &copy; {profile.footer_year || 2026} {profile.name}.
         </footer>
-      </div>
+      </main>
     </>
   );
 }

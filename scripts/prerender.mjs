@@ -29,17 +29,72 @@ function stripHtmlTags(html) {
     .trim();
 }
 
-function injectIntoRoot(filePath, renderedHtml) {
+function injectHeadAndRoot(filePath, renderedHtml, headInject = '') {
   if (!fs.existsSync(filePath)) {
     throw new Error(`Missing built HTML file: ${filePath}`);
   }
-  const src = fs.readFileSync(filePath, 'utf8');
+  let out = fs.readFileSync(filePath, 'utf8');
   const target = '<div id="root"></div>';
-  if (!src.includes(target)) {
+  if (!out.includes(target)) {
     throw new Error(`Could not find ${target} in ${filePath}`);
   }
-  const out = src.replace(target, `<div id="root">${renderedHtml}</div>`);
+  out = out.replace(target, `<div id="root">${renderedHtml}</div>`);
+  if (headInject && out.includes('</head>')) {
+    out = out.replace('</head>', `${headInject}\n</head>`);
+  }
   fs.writeFileSync(filePath, out, 'utf8');
+}
+
+function safeJsonLd(obj) {
+  return JSON.stringify(obj).replace(/</g, '\\u003c');
+}
+
+function buildPortfolioJsonLd({ cmsData }) {
+  const { profile, papers } = cmsData;
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'Person',
+    name: profile.name,
+    alternateName: profile.short_name,
+    url: 'https://nhantran.id.vn/',
+    description: profile.meta_description,
+    jobTitle: `${profile.role_prefix} ${profile.role_org_name}`,
+    affiliation: {
+      '@type': 'CollegeOrUniversity',
+      name: profile.institution_name,
+      url: profile.institution_url,
+    },
+    email: (profile.contact_emails || []).map((e) => `mailto:${e}`),
+    sameAs: (profile.social_links || []).map((s) => s.url),
+    knowsAbout: (profile.research_interests || []).map((i) => i.title),
+    award: (profile.awards || []).map((a) => `${a.title}, ${a.detail}`),
+    subjectOf: (papers || []).map((p) => ({
+      '@type': 'ScholarlyArticle',
+      name: p.title,
+      datePublished: String(p.year || ''),
+      isPartOf: p.venue_details || p.venue,
+      author: (p.authors || []).map((a) => ({ '@type': 'Person', name: a })),
+      ...(p.paper_url ? { url: p.paper_url } : {}),
+    })),
+  };
+}
+
+function buildLacVietJsonLd({ cmsData, lacviet }) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'Dataset',
+    name: 'LacViet-MT',
+    description: `${lacviet.stats.pairs.toLocaleString('en-US')} open parallel translation pairs across ${lacviet.stats.languages} languages of Vietnam (${lacviet.stats.families} language families, ${lacviet.stats.scripts} writing systems).`,
+    url: 'https://nhantran.id.vn/proj/lacviet.html',
+    sameAs: lacviet.hfUrl,
+    creator: {
+      '@type': 'Person',
+      name: cmsData.profile.name,
+      url: 'https://nhantran.id.vn/',
+    },
+    isAccessibleForFree: true,
+    inLanguage: (lacviet.stats.subsets || []).map((s) => s.name),
+  };
 }
 
 function buildLlmsTxt({ cmsData, lacviet }) {
@@ -124,6 +179,7 @@ async function main() {
     server: { middlewareMode: true },
     appType: 'custom',
     logLevel: 'error',
+    optimizeDeps: { noDiscovery: true },
   });
 
   try {
@@ -132,8 +188,18 @@ async function main() {
     const lacvietHtml = mod.renderLacViet();
     const summaryData = mod.getSiteSummaryData();
 
-    injectIntoRoot(path.join(outDir, 'index.html'), portfolioHtml);
-    injectIntoRoot(path.join(outDir, 'proj', 'lacviet.html'), lacvietHtml);
+    const portfolioHead = [
+      '  <link rel="alternate" type="text/markdown" title="LLMs summary" href="./llms.txt">',
+      `  <script type="application/ld+json">${safeJsonLd(buildPortfolioJsonLd(summaryData))}</script>`,
+    ].join('\n');
+
+    const lacvietHead = [
+      '  <link rel="alternate" type="text/markdown" title="LLMs summary" href="../llms.txt">',
+      `  <script type="application/ld+json">${safeJsonLd(buildLacVietJsonLd(summaryData))}</script>`,
+    ].join('\n');
+
+    injectHeadAndRoot(path.join(outDir, 'index.html'), portfolioHtml, portfolioHead);
+    injectHeadAndRoot(path.join(outDir, 'proj', 'lacviet.html'), lacvietHtml, lacvietHead);
 
     fs.writeFileSync(path.join(outDir, 'llms.txt'), buildLlmsTxt(summaryData), 'utf8');
     fs.writeFileSync(path.join(outDir, 'robots.txt'), 'User-agent: *\nAllow: /\n', 'utf8');

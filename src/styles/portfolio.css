@@ -44,6 +44,14 @@ html.theme-anim *::after {
   display: none !important;
 }
 
+.tab-panel {
+  display: none;
+}
+
+.tab-panel.active {
+  display: block;
+}
+
 html {
   font-size: 17px;
   scroll-behavior: smooth;
