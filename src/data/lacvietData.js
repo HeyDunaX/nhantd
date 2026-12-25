@@ -21,10 +21,6 @@ export const LACVIET_SAMPLES = {
     { src: 'Mò xốm pang; nang xốm tão', vi: 'Nồi xứng vung; nàng xứng chàng.', note: 'Proverb · Pangloss' },
     { src: 'Hày xặc xẫy nà cảy ứn máy', vi: 'Khóc mãi đến sang canh gà gáy ướt giấc', note: 'Song · Pangloss' },
   ],
-  'tay-vi': [
-    { src: 'Sle ún lườn ún bản hết chin', vi: 'Để ấm nhà ấm bản làm ăn', note: 'Sentence · Tày corpus' },
-    { src: 'Lỉn đá cầu, lỉn trốn tìm, lỉn đánh quay', vi: 'Chơi đá cầu, chơi trốn tìm, chơi đánh quay', note: 'Sentence · Tày corpus' },
-  ],
   'ede-vi': [
     { src: 'Tet kuall hôt bah chông knăng', vi: 'Chim kéc kêu từ ngọn cây knăng', note: 'Sentence · Ê-đê corpus' },
     { src: 'Mdei bhiâo', vi: 'Nghỉ chốc lát.', note: 'Phrase · Ê-đê corpus' },
@@ -61,15 +57,6 @@ export const LACVIET_SAMPLES = {
 };
 
 export const ACKNOWLEDGEMENTS = [
-  {
-    who: { en: 'Native Tày teachers', vi: 'Các thầy cô người Tày' },
-    what: {
-      en: 'who wrote and checked the Tày sentences and proverbs with the author.',
-      vi: 'đã cùng tác giả viết và rà soát các câu, tục ngữ tiếng Tày.',
-    },
-    url: 'https://huggingface.co/datasets/HeyDunaX/tay-vietnamese-nmt',
-    license: 'CC BY-NC 4.0',
-  },
   {
     who: { en: 'NIRVLab', vi: 'NIRVLab' },
     what: { en: 'for the Ê-đê – Vietnamese corpus.', vi: 'với kho ngữ liệu Ê-đê – Việt.' },
@@ -123,7 +110,7 @@ export const LACVIET_I18N = {
 
     storyHeading: 'The story',
     story1:
-      'Vietnam has 54 ethnic groups. Besides Vietnamese, they speak dozens of languages: Tày and Nùng in the northern mountains, Ê-đê, Gia Rai and Xơ Đăng in the Central Highlands, Khmer in the Mekong Delta, Thái along the rivers of the northwest. Some have scripts of their own, older than the Latin alphabet in Vietnam.',
+      'Vietnam has 54 ethnic groups. Besides Vietnamese, they speak dozens of languages: Nùng and Mường in the northern mountains, Ê-đê, Gia Rai and Xơ Đăng in the Central Highlands, Khmer in the Mekong Delta, Thái along the rivers of the northwest. Some have scripts of their own, older than the Latin alphabet in Vietnam.',
     story2:
       'Many of these languages are spoken by only a few thousand people. Their children go to school in Vietnamese, and translation apps have never heard of them. When the last speakers of a village grow old, the proverbs and songs go quiet with them.',
     story3:
@@ -149,11 +136,11 @@ export const LACVIET_I18N = {
     claims: [
       [
         'One open home for many languages.',
-        'To our knowledge, one of the widest open translation datasets for the languages of Vietnam, from Tày and Ê-đê with tens of thousands of lines to languages like Ơ Đu and Rơ Măm with a few dozen words.',
+        'To our knowledge, one of the widest open translation datasets for the languages of Vietnam, from Ê-đê and Hrê with more than ten thousand lines each to languages like Ơ Đu and Rơ Măm with a few dozen words.',
       ],
       [
         'Collected, not generated.',
-        'Every pair comes from people: teachers, translators, dictionary volunteers, storytellers. No line was written by AI.',
+        'Every pair comes from people: translators, dictionary volunteers, storytellers. No line was written by AI.',
       ],
       ['Native scripts kept as they are.', 'Khmer and Tai Viet stay in their own letters, not romanised.'],
       ['Rights respected.', 'Every line keeps its source and licence. Material that is not ours to share stays out.'],
@@ -179,7 +166,7 @@ export const LACVIET_I18N = {
 
     storyHeading: 'Câu chuyện',
     story1:
-      'Việt Nam có 54 dân tộc. Ngoài tiếng Việt, đồng bào nói hàng chục thứ tiếng khác: Tày, Nùng nơi núi rừng Việt Bắc; Ê-đê, Gia Rai, Xơ Đăng trên cao nguyên; Khmer ở miền Tây Nam Bộ; Thái dọc những dòng sông Tây Bắc. Có những dân tộc còn giữ chữ viết riêng, có tuổi đời lâu hơn cả chữ Quốc ngữ.',
+      'Việt Nam có 54 dân tộc. Ngoài tiếng Việt, đồng bào nói hàng chục thứ tiếng khác: Nùng, Mường nơi núi rừng phía Bắc; Ê-đê, Gia Rai, Xơ Đăng trên cao nguyên; Khmer ở miền Tây Nam Bộ; Thái dọc những dòng sông Tây Bắc. Có những dân tộc còn giữ chữ viết riêng, có tuổi đời lâu hơn cả chữ Quốc ngữ.',
     story2:
       'Nhiều thứ tiếng chỉ còn vài nghìn người nói. Con trẻ đến trường học bằng tiếng Việt, còn các ứng dụng dịch thì chưa từng biết đến những thứ tiếng ấy. Khi lớp người già trong bản không còn nữa, câu tục ngữ, lời hát cũng lặng dần theo.',
     story3:
@@ -205,11 +192,11 @@ export const LACVIET_I18N = {
     claims: [
       [
         'Một mái nhà chung cho nhiều thứ tiếng.',
-        'Theo hiểu biết của chúng tôi, đây là một trong những bộ dữ liệu dịch mở bao phủ nhiều ngôn ngữ Việt Nam nhất: từ Tày, Ê-đê với hàng chục nghìn câu, đến Ơ Đu, Rơ Măm chỉ vài chục từ.',
+        'Theo hiểu biết của chúng tôi, đây là một trong những bộ dữ liệu dịch mở bao phủ nhiều ngôn ngữ Việt Nam nhất: từ Ê-đê, Hrê với hơn mười nghìn dòng mỗi thứ tiếng, đến Ơ Đu, Rơ Măm chỉ vài chục từ.',
       ],
       [
         'Sưu tầm, không sinh ra.',
-        'Mỗi cặp câu đều đến từ con người: thầy cô, dịch giả, người soạn từ điển, người kể chuyện. Không câu nào do AI viết.',
+        'Mỗi cặp câu đều đến từ con người: dịch giả, người soạn từ điển, người kể chuyện. Không câu nào do AI viết.',
       ],
       ['Giữ nguyên chữ viết bản địa.', 'Chữ Khmer và chữ Thái (Tai Viet) được giữ đúng mặt chữ, không phiên âm Latinh.'],
       ['Tôn trọng bản quyền.', 'Mỗi dòng đều ghi rõ nguồn và giấy phép. Những gì không được phép chia sẻ thì không đưa vào.'],

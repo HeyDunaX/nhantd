@@ -18,12 +18,12 @@
     "nav_icon": "vn-flag",
     "kicker": "Featured Open Community Dataset",
     "title": "LacViet-MT: Giving the languages of Vietnam a place in machine translation",
-    "description": "56,670 translation pairs across 34 languages of Vietnam and 3 writing systems — proverbs, songs, dictionaries and everyday sentences, each paired with Vietnamese. Collected from people, not generated; native speakers warmly invited to help.",
+    "description": "36,511 translation pairs across 33 languages of Vietnam and 3 writing systems — proverbs, songs, dictionaries and everyday sentences, each paired with Vietnamese. Collected from people, not generated; native speakers warmly invited to help.",
     "page_url": "./proj/lacviet.html",
     "cta_label": "Explore Story →",
     "secondary_label": "Hugging Face",
     "secondary_url": "https://huggingface.co/datasets/HeyDunaX/LacViet-MT",
-    "artifact_description": "An open dataset of 56,670 pairs for 34 languages of Vietnam (5 language families, Latin · Khmer · Tai Viet), built from openly licensed sources and welcoming native-speaker corrections."
+    "artifact_description": "An open dataset of 36,511 pairs for 33 languages of Vietnam (5 language families, Latin · Khmer · Tai Viet), built from openly licensed sources and welcoming native-speaker corrections."
   },
   "social_links": [
     {
